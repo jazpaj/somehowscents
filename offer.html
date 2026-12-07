@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The Somehow Five — Choose Any 5 Fragrances for $119.99 | Somehow Scents</title>
+  <meta name="description" content="Create your own bundle of five 30ml eaux de parfum for $119.99. Choose any five of our ten signature scents for women and men." />
+  <meta name="theme-color" content="#151413" />
+  <meta property="og:title" content="Choose Any 5 Luxury Fragrances — $119.99" />
+  <meta property="og:description" content="Five 30ml eaux de parfum, your choice of ten signature scents. Ships in a gift-ready box." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="somehowscents-assets/logo/favicon-64.png" />
+  <link rel="apple-touch-icon" href="somehowscents-assets/logo/apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    /* ---- Offer page extras (page-local) ---- */
+    /* footer arch ::before overhangs the viewport on mobile; clip keeps sticky working */
+    .site-footer { overflow-x: clip; }
+    .offer-hero .hero-copy h1 { margin-bottom: 6px; }
+    .offer-hero .hero-copy > p { max-width: 430px; }
+    .offer-hero .big-price { padding-right: 6px; }
+    .offer-hero .swash { overflow: visible; }
+    .offer-hero .feats { margin-top: 28px; gap: 30px; }
+    .offer-hero .cta-row { margin-top: 30px; }
+    .offer-hero .cta-row .btn { min-width: 220px; }
+    @media (max-width: 900px) {
+      .offer-hero .hero-copy { padding-top: 0; }
+      .offer-hero .feats { gap: 16px 22px; }
+    }
+    @media (max-width: 480px) {
+      .offer-hero .hero-copy .eyebrow { letter-spacing: .22em; font-size: 10px; }
+      .offer-hero .feats--row .feat { font-size: 12px; gap: 8px; }
+      .offer-hero .feats--row .feat .ic { width: 22px; height: 22px; }
+      .offer-hero .cta-row .btn { width: 100%; }
+    }
+
+    #picker { scroll-margin-top: 80px; }
+    .pick { outline-offset: 2px; }
+    .pick:focus-visible { outline: 2px solid var(--gold); }
+    .pick-name small { display: block; font-size: 9.5px; letter-spacing: .3em; color: var(--muted); font-weight: 400; margin-bottom: 2px; }
+    .pick .card-badge { background: rgba(248,247,245,.92); }
+    .pick-more { cursor: pointer; background: none; padding: 0 0 1px; }
+    .pick-more:hover { color: var(--ink); border-color: var(--gold); }
+    .pick.selected .pick-media .tile-bottle { transform: translateY(-3px); }
+    @media (max-width: 640px) {
+      .group-head { gap: 8px; }
+      .group-pill { font-size: 15px; padding: 2px 14px; }
+      .pick-info { padding: 12px 8px 14px; }
+      .pick-name { font-size: 13px; letter-spacing: .1em; }
+      .pick-keys { font-size: 12px; }
+      .pick-row .pick:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 6px); justify-self: center; }
+    }
+
+    .bb-visual .ghost { opacity: .22; }
+    .bb-copy h3 { font-weight: 400; }
+    .bundle-bar .btn[disabled] { filter: grayscale(.5); }
+    @media (max-width: 1080px) {
+      .bundle-bar { margin-top: 24px; }
+    }
+    @media (max-width: 600px) {
+      .bundle-bar { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); margin-bottom: 0; }
+      .bb-copy h3 { font-size: 20px; margin-bottom: 6px; }
+      .bb-dots { gap: 5px; }
+      .bb-count { font-size: 11.5px; }
+      .bundle-bar .btn { min-height: 48px; font-size: 14px; }
+    }
+
+    .offer-trust { margin-top: 10px; }
+    .trust-row .ic { flex: none; }
+    .trust-row b { font-weight: 500; }
+    @media (max-width: 600px) {
+      .trust-row { grid-template-columns: 1fr; gap: 18px; }
+      .trust-row > div + div { border-left: 0; }
+      .trust-row > div { padding: 0; }
+    }
+    .proof { margin-bottom: 30px; }
+    .proof-quote p + .who { color: var(--ink-2); }
+
+    .offer-faq { padding-top: 50px; padding-bottom: 70px; }
+    .offer-faq h2 { font-size: clamp(26px, 3vw, 36px); margin-top: 10px; }
+  </style>
+  <!-- Paste Meta Pixel / TikTok Pixel / GA4 base code here -->
+</head>
+<body class="has-bundle-bar">
+  <div id="sh-header" data-variant="dark"></div>
+
+  <main>
+    <section class="dark-hero offer-hero">
+      <div class="scene" id="hero-scene"></div>
+      <div class="bundle-tag" aria-hidden="true">Bundle<br>&amp; Save<small>PICK ANY<br>5 SCENTS</small></div>
+      <div class="wrap">
+        <div class="hero-copy">
+          <span class="eyebrow">The Somehow Five · Bundle Offer</span>
+          <h1>Choose Five 30ml<br>Fragrances for</h1>
+          <div class="big-price gold-text">$119.99
+            <svg class="swash" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="swashG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a98f5c" stop-opacity=".2"/><stop offset=".25" stop-color="#d5bf92"/><stop offset=".75" stop-color="#ecdcbc"/><stop offset="1" stop-color="#baa06b" stop-opacity=".4"/></linearGradient></defs>
+              <path d="M2 13 C 60 6, 150 3, 298 5 C 200 7, 110 10, 30 16 C 20 16.5, 8 15.5, 2 13Z" fill="url(#swashG)"/>
+            </svg>
+          </div>
+          <p>Curate your own bundle of 5 premium 30ml fragrances — a perfect mix of our best-selling scents for women and men.</p>
+          <div class="feats feats--row" id="hero-feats"></div>
+          <div class="cta-row"><a class="btn btn--champ" href="#picker">Start Building ↓</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="picker">
+      <div class="create-head">
+        <h2>Create Your Bundle</h2>
+        <p>Choose any 5 fragrances from our 10 signature scents.</p>
+      </div>
+
+      <div class="scent-group">
+        <div class="group-head"><h3>Women’s Scents (5)</h3><span class="group-pill">Elegant, feminine, and unforgettable.</span></div>
+        <div class="pick-row" data-gender="women" role="group" aria-label="Women’s scents"></div>
+      </div>
+      <div class="scent-group">
+        <div class="group-head"><h3>Men’s Scents (5)</h3><span class="group-pill">Bold, modern, and confidently refined.</span></div>
+        <div class="pick-row" data-gender="men" role="group" aria-label="Men’s scents"></div>
+      </div>
+
+      <div class="bundle-bar" id="bundle-bar">
+        <div class="bb-visual empty" id="bb-visual" aria-hidden="true"></div>
+        <div class="bb-copy">
+          <h3>Your Bundle</h3>
+          <p>Select 5 fragrances to unlock the bundle price.</p>
+          <div class="bb-dots"><span id="bb-dots" style="display:contents"></span><span class="bb-count" id="bb-count" aria-live="polite">0 of 5 selected</span></div>
+        </div>
+        <div class="bb-price">
+          <s id="bb-was">$240.00</s>
+          <strong id="bb-now">$119.99</strong>
+          <span class="save-pill" id="bb-save">SAVE 50%</span>
+        </div>
+        <button class="btn btn--gold" id="add-set" disabled>Select 5 More</button>
+      </div>
+
+      <div class="trust-row offer-trust" id="trust-row"></div>
+      <div id="proof-slot"></div>
+    </section>
+
+    <section class="offer-faq">
+      <div class="wrap narrow">
+        <div class="center" style="margin-bottom:26px"><span class="eyebrow">Questions</span><h2>Before you choose</h2></div>
+        <details class="acc"><summary>Can I choose the same scent more than once?</summary><div class="acc-body">Your bundle is five different scents — one 30ml bottle of each. It’s the easiest way to explore the collection. If you already have a favorite and want more of it, you can add extra bottles individually from any product page.</div></details>
+        <details class="acc"><summary>Can I mix men’s and women’s fragrances?</summary><div class="acc-body">Absolutely. All ten scents are available in the bundle, and plenty of our customers wear across collections. Fragrance has no rules.</div></details>
+        <details class="acc"><summary>How long does a 30ml bottle last?</summary><div class="acc-body">A 30ml bottle holds roughly 300 sprays. Worn daily at 3–4 sprays, that’s around two to three months per bottle — and you’ll have five.</div></details>
+        <details class="acc"><summary>Are these full-strength fragrances or samples?</summary><div class="acc-body">Every bottle in the bundle is a full-strength 30ml eau de parfum — the exact same juice as our 100ml bottles, with a fine-mist sprayer. Not vials, not testers.</div></details>
+        <details class="acc"><summary>How long do they last on skin?</summary><div class="acc-body">Our eaux de parfum are blended at a high concentration. Most wearers report 6–12 hours depending on the scent, skin type and climate. Each scent’s longevity is listed under “Notes &amp; details”.</div></details>
+        <details class="acc"><summary>When will my order ship?</summary><div class="acc-body">Orders ship within 1–2 business days. U.S. delivery typically takes 3–7 business days after dispatch. You’ll receive tracking by email. See <a href="shipping.html" style="border-bottom:1px solid">Shipping</a>.</div></details>
+        <details class="acc"><summary>Is this a subscription?</summary><div class="acc-body">No. The Somehow Five is a one-time purchase. You won’t be enrolled in anything or charged again.</div></details>
+        <details class="acc"><summary>Does it make a good gift?</summary><div class="acc-body">Yes. Every bundle ships in our signature gift-ready box, and we never include pricing in the package.</div></details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick view -->
+  <div class="modal-scrim" id="qv" role="dialog" aria-modal="true" aria-label="Scent details">
+    <div class="modal">
+      <button class="modal-close" aria-label="Close" data-qv-close>×</button>
+      <div class="modal-media" id="qv-media"></div>
+      <div class="modal-body" id="qv-body"></div>
+    </div>
+  </div>
+
+  <div id="sh-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/offer.js"></script>
+</body>
+</html>

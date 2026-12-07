@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Your Bag | Somehow Scents</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#f4f3f1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="somehowscents-assets/logo/favicon-64.png" />
+  <link rel="apple-touch-icon" href="somehowscents-assets/logo/apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <!-- Paste Meta Pixel / TikTok Pixel / GA4 base code here -->
+  <style>
+    .cart-hero { padding-bottom: 24px; }
+    .cart-summary { border: 1px solid var(--line); }
+    .cart-summary [data-checkout] { gap: 10px; }
+    .cart-assure { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 6px; }
+    .cart-assure span { color: var(--gold); margin-right: 4px; }
+    #cart-lines .line-item:last-child { border-bottom: 0; }
+    @media (max-width: 700px) { .cart-summary { padding: 22px; } }
+  </style>
+</head>
+<body>
+  <div id="sh-header"></div>
+  <main class="wrap" id="cart-page">
+    <header class="page-hero cart-hero"><span class="eyebrow">Checkout</span><h1>Your <em class="it">bag.</em></h1></header>
+    <div class="cart-page">
+      <div id="cart-lines"></div>
+      <aside class="cart-summary">
+        <h3>Order Summary</h3>
+        <div id="cart-summary-totals"></div>
+        <button class="btn btn--block btn--gold" data-checkout style="margin-top:20px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="1.5"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg> Secure Checkout</button>
+        <div class="notice checkout-notice">Checkout isn’t connected yet. Add your Shopify or Stripe checkout link in <code>assets/js/data.js → checkoutUrl</code>.</div>
+        <ul class="small cart-assure">
+          <li><span aria-hidden="true">✓</span> 30-day scent guarantee</li>
+          <li><span aria-hidden="true">✓</span> Ships in 1–2 business days</li>
+          <li><span aria-hidden="true">✓</span> Secure, encrypted payment</li>
+        </ul>
+        <p class="small" style="margin-top:16px">By placing an order you agree to our <a href="terms.html" style="text-decoration:underline">Terms of Service</a> and <a href="privacy.html" style="text-decoration:underline">Privacy Policy</a>.</p>
+      </aside>
+    </div>
+  </main>
+  <div id="sh-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

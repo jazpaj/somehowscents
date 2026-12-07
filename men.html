@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>For Him — Eau de Parfum | Somehow Scents</title>
+  <meta name="description" content="Shop Somehow Scents for him fragrances. Luxury eau de parfum in 30ml and 100ml, or pick any 5 for $119.99." />
+  <meta name="theme-color" content="#f4f3f1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="somehowscents-assets/logo/favicon-64.png" />
+  <link rel="apple-touch-icon" href="somehowscents-assets/logo/apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <!-- Paste Meta Pixel / TikTok Pixel / GA4 base code here -->
+  <style>
+    .promo-copy .price-line { margin-top: 18px; }
+    .promo-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+    .promo-visual { min-height: 340px; }
+    @media (max-width: 860px) { .promo-visual { min-height: 0; padding: 50px 24px 36px; } .promo-ctas .btn { width: 100%; } }
+  </style>
+</head>
+<body>
+  <div id="sh-header"></div>
+  <main class="wrap">
+    <header class="coll-hero">
+      <span class="eyebrow">For Him · Eau de Parfum</span>
+      <h1>Somehow, <em class="it">him.</em></h1>
+      <p class="lead">Five eaux de parfum built for presence — fresh and easy, smooth and magnetic, smoky and composed.</p>
+    </header>
+    <div class="coll-banner"><img src="somehowscents-assets/mens-collection.webp" alt="The Somehow men’s collection — five eau de parfum bottles" /></div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+
+    <section class="section--tight" style="padding:70px 0 100px">
+      <div class="promo reveal">
+        <div class="promo-copy">
+          <span class="eyebrow">The Somehow Five</span>
+          <h2>Want more than one?</h2>
+          <p style="color:#cdcac3;max-width:420px;margin:0">Choose any five different 30ml scents — his, hers, or both — for one price. That’s $24 a bottle.</p>
+          <div class="price-line">$119.99 <s>$240.00</s></div>
+          <div class="promo-ctas"><a class="btn btn--gold" href="offer.html">Bundle Offer — Build Your Set</a></div>
+        </div>
+        <div class="promo-visual" id="promo-visual"></div>
+      </div>
+    </section>
+  </main>
+  <div id="sh-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const { P, renderGrid, giftBox } = SH;
+      const list = P.filter((p) => p.gender === "men");
+      const grid = document.getElementById("grid");
+      const fams = ["All", ...new Set(list.map((p) => p.family))];
+      const f = document.getElementById("filters");
+      f.innerHTML = fams.map((x, i) => `<button class="chip${i ? "" : " active"}" data-f="${x}">${x}</button>`).join("");
+      f.addEventListener("click", (e) => {
+        const b = e.target.closest(".chip"); if (!b) return;
+        f.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === b));
+        renderGrid(grid, b.dataset.f === "All" ? list : list.filter((p) => p.family === b.dataset.f));
+      });
+      renderGrid(grid, list);
+      document.getElementById("promo-visual").innerHTML = giftBox(["somehow-familiar", "somehow-untamed", "somehow-midnight", "somehow-distant", "somehow-forbidden"]);
+      SH.track("ViewContent", { content_category: "men" });
+    });
+  </script>
+</body>
+</html>

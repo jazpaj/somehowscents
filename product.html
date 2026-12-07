@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Eau de Parfum | Somehow Scents</title>
+  <meta name="description" content="Luxury eau de parfum by Somehow Scents." />
+  <meta name="theme-color" content="#f4f3f1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="somehowscents-assets/logo/favicon-64.png" />
+  <link rel="apple-touch-icon" href="somehowscents-assets/logo/apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <!-- Paste Meta Pixel / TikTok Pixel / GA4 base code here -->
+  <style>
+    .upsell-thumb { width: 46px; flex: none; }
+    .upsell-thumb svg, .upsell-thumb img { width: 100%; height: auto; border-radius: 4px; }
+    .upsell-card { transition: border-color .2s, box-shadow .2s; }
+    .upsell-card:hover { border-color: var(--gold-2); box-shadow: 0 6px 18px rgba(165,142,96,.15); }
+    .upsell-go { color: var(--gold); white-space: nowrap; }
+    .pdp .specs div { align-items: center; }
+    @media (min-width: 901px) and (max-width: 1100px) { #related { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 701px) and (max-width: 900px) { #related { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div id="sh-header"></div>
+
+  <main class="wrap">
+    <div class="pdp" id="pdp"></div>
+  </main>
+
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">You may also like</span><h2>Complete the <em class="it">feeling.</em></h2></div>
+        <a class="link" href="offer.html">Or pick any 5 for $119.99</a>
+      </div>
+      <div class="grid grid--4" id="related"></div>
+    </div>
+  </section>
+
+  <div id="sh-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const { P, byId, C, bottle, tileScene, money, esc, meter, cart, toast, openDrawer, renderGrid, track } = SH;
+      const id = new URLSearchParams(location.search).get("id");
+      const p = byId[id] || P[0];
+      const coll = p.gender === "women" ? { href: "women.html", label: "For Her" } : { href: "men.html", label: "For Him" };
+      document.title = `${p.name} — ${p.family} Eau de Parfum | Somehow Scents`;
+      document.querySelector('meta[name="description"]').content = `${p.name}: ${p.description}`;
+
+      let size = C.sizes[0].id, qty = 1;
+      const perBottleInSet = (C.offer.price / C.offer.picks).toFixed(2);
+
+      document.getElementById("pdp").innerHTML = `
+        <div class="pdp-media">${tileScene(p)}</div>
+        <div>
+          <nav class="crumbs"><a href="index.html">Home</a> / <a href="${coll.href}">${coll.label}</a> / ${esc(p.name)}</nav>
+          <span class="eyebrow">${esc(p.family)} · Eau de Parfum</span>
+          <h1>${esc(p.name)}</h1>
+          <div class="tagline">${esc(p.tagline)}</div>
+          <p>${esc(p.description)}</p>
+          <div class="price" id="price">${money(C.sizes[0].price)}</div>
+
+          <span class="opt-label">Size</span>
+          <div class="sizes" id="sizes">
+            ${C.sizes.map((s, i) => `<button class="size${i ? "" : " active"}" data-size="${s.id}">${s.label}<small>${money(s.price)}</small></button>`).join("")}
+          </div>
+
+          <div class="qty-row">
+            <div class="qty"><button id="qminus" aria-label="Decrease quantity">−</button><span id="qval">1</span><button id="qplus" aria-label="Increase quantity">+</button></div>
+            <button class="btn" id="add" style="flex:1">Add to Bag</button>
+          </div>
+
+          <a class="upsell-card" href="offer.html?add=${p.id}">
+            <div class="upsell-thumb">${bottle(p, { label: false })}</div>
+            <div>
+              <strong>Get it in The Somehow Five — $${perBottleInSet}/bottle</strong>
+              <p>Pick ${esc(p.name)} + any 4 more — five different 30ml scents for ${money(C.offer.price)}. <span class="upsell-go">Build your set →</span></p>
+            </div>
+          </a>
+
+          <div class="notes">
+            <div><h4>Top</h4><p>${p.notes.top.map(esc).join(", ")}</p></div>
+            <div><h4>Heart</h4><p>${p.notes.heart.map(esc).join(", ")}</p></div>
+            <div><h4>Base</h4><p>${p.notes.base.map(esc).join(", ")}</p></div>
+          </div>
+          ${SH.ingredientsFor(p).length ? `<div class="ing-strip">${SH.ingredientsFor(p).map((i) => `<figure><img src="${i.img}" alt="${esc(i.label)}" loading="lazy" /><figcaption>${esc(i.label)}</figcaption></figure>`).join("")}</div>` : ""}
+
+          <div class="specs">
+            <div><span>Mood</span><span>${esc(p.mood)}</span></div>
+            <div><span>Intensity</span>${meter(p.intensity)}</div>
+            <div><span>Longevity</span><span>${esc(p.longevity)}</span></div>
+            <div><span>Wear it for</span><span>${esc(p.occasion)}</span></div>
+          </div>
+
+          <div style="margin-top:20px">
+            <details class="acc"><summary>How to wear</summary><div class="acc-body">Spray 2–4 times on pulse points — neck, wrists, behind the ears — from about 6 inches away. Don’t rub; let it settle. For more trail, mist once over clothing.</div></details>
+            <details class="acc"><summary>Ingredients</summary><div class="acc-body">Alcohol Denat., Parfum (Fragrance), Aqua (Water). May contain naturally occurring allergens such as Limonene, Linalool, Citronellol, Geraniol and Coumarin. Full ingredient list printed on packaging. For external use only. Patch-test if you have sensitive skin.</div></details>
+            <details class="acc"><summary>Shipping & Returns</summary><div class="acc-body">Free U.S. shipping on orders over $${C.freeShippingThreshold}. Ships in 1–2 business days. Not in love? Our 30-day scent guarantee has you covered — see <a href="returns.html" style="border-bottom:1px solid">Returns</a>.</div></details>
+          </div>
+        </div>`;
+
+      const priceEl = document.getElementById("price");
+      const update = () => {
+        const s = C.sizes.find((x) => x.id === size);
+        priceEl.textContent = money(s.price * qty);
+        document.getElementById("qval").textContent = qty;
+      };
+      document.getElementById("sizes").addEventListener("click", (e) => {
+        const b = e.target.closest(".size"); if (!b) return;
+        size = b.dataset.size;
+        document.querySelectorAll(".size").forEach((x) => x.classList.toggle("active", x === b));
+        update();
+      });
+      document.getElementById("qminus").onclick = () => { qty = Math.max(1, qty - 1); update(); };
+      document.getElementById("qplus").onclick = () => { qty = Math.min(10, qty + 1); update(); };
+      document.getElementById("add").onclick = () => {
+        cart.addSingle(p.id, size, qty);
+        toast(`${p.name} added to bag`);
+        openDrawer();
+      };
+
+      const related = P.filter((x) => x.gender === p.gender && x.id !== p.id).slice(0, 4);
+      renderGrid(document.getElementById("related"), related);
+      track("ViewContent", { content_ids: [p.id], content_type: "product", value: C.sizes[0].price, currency: C.currency });
+    });
+  </script>
+</body>
+</html>

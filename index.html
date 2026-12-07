@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Somehow Scents — Luxury Fragrances | Choose Any 5 for $119.99</title>
+  <meta name="description" content="Luxury eau de parfum for her and him. Ten signature scents — choose any five 30ml fragrances for $119.99 and build a collection that’s uniquely yours." />
+  <meta name="theme-color" content="#f2efeb" />
+  <meta property="og:title" content="Somehow Scents — Your Scent. Your Story. Your Five." />
+  <meta property="og:description" content="Ten signature fragrances, five for him and five for her. Choose any five 30ml scents for $119.99." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="somehowscents-assets/logo/favicon-64.png" />
+  <link rel="apple-touch-icon" href="somehowscents-assets/logo/apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <!-- Paste Meta Pixel / TikTok Pixel / GA4 base code here -->
+  <style>
+    /* ---- Home page extras (page-local) ---- */
+    .home-hero h1 { margin-top: 18px; }
+    .home-hero .cta-row .btn .ic { width: 16px; height: 16px; }
+
+    /* Offer card */
+    .offer-card .ribbon { width: 210px; right: -6px; top: -14px; filter: drop-shadow(0 6px 8px rgba(64,60,56, .18)); z-index: 1; }
+    .offer-card-visual { padding-top: 34px; padding-bottom: 34px; }
+    .offer-card-copy .btn { margin-top: 10px; }
+    .offer-card-copy .btn .ic { width: 16px; height: 16px; }
+
+    /* Category tiles: illustrated stand-in for photography */
+    .cat-tile .cat-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .cat-tile .cat-bottles { right: 92px; bottom: -22px; }
+    .cat-tile h3, .cat-tile p { z-index: 1; }
+    .cat-tile .circle-arrow { transition: background .3s, transform .4s var(--ease); }
+    .cat-tile:hover .circle-arrow { background: rgba(235,231,226, .14); transform: translateX(3px); }
+    .cat-tile .cat-art + .cat-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,15,14, .65) 0%, rgba(16,15,14, .15) 60%, rgba(16,15,14, 0) 100%); }
+
+    .coll-rows { margin-bottom: 44px; }
+    /* Stop .foot-arch's negative margin collapsing through the footer's margin-top
+       (otherwise the curved footer overlaps the trust row). Safe to drop once fixed in styles.css. */
+    .site-footer { display: flow-root; overflow-x: clip; } /* ::before is 130% wide and caused sideways scroll on phones */
+    .mini span { color: var(--ink); }
+    /* equal columns even when a name (UNFORGETTABLE) is wider than its cell; it overflows centered */
+    .mini-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .mini { min-width: 0; }
+    .mini span { white-space: nowrap; }
+
+    /* Reviews (only shown when C.reviews has entries) */
+    .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .review { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px; }
+    .review .stars { color: var(--gold); letter-spacing: .15em; }
+    .review p { font-family: var(--serif); font-size: 20px; line-height: 1.35; margin: 12px 0 16px; }
+    .review .who { font-size: 13px; color: var(--muted); }
+
+    @media (min-width: 901px) and (max-width: 1280px) {
+      /* widen the stage so the right-hand bottle isn't cropped on small laptops */
+      .home-hero .scene .scene-svg { top: auto; height: auto; aspect-ratio: 800 / 520; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000000 22%); mask-image: linear-gradient(180deg, transparent 0, #000000 22%); }
+    }
+    @media (max-width: 900px) {
+      .reviews { grid-template-columns: 1fr; }
+      /* fixed-ratio stage so both bottles stay in frame at any tablet/phone width */
+      .home-hero .scene { height: 340px; overflow: hidden; }
+      .home-hero .scene .scene-svg { left: auto; right: max(-8px, calc(50% - 300px)); width: 540px; max-width: none; }
+    }
+    @media (max-width: 760px) {
+      .cat-tile .cat-bottles { right: 64px; bottom: -26px; }
+      .cat-tile .cat-bottles svg { width: 50px; }
+      .cat-tile .cat-bottles svg:nth-child(2) { width: 62px; }
+      .cat-tile h3 { font-size: 30px; }
+    }
+    @media (max-width: 520px) {
+      .explore-head { margin-top: 60px; }
+      .hero-copy .cta-row .btn { flex: 1 1 100%; }
+      .feats { gap: 14px; justify-content: space-between; }
+      .feat { font-size: 13px; flex: 1; }
+      .offer-card .ribbon { width: 130px; }
+      .cat-tile .cat-bottles { display: none; }
+      .mini-row { gap: 4px; }
+      .mini span { font-size: 9px; letter-spacing: .03em; }
+      .mini svg { width: 82%; }
+      .trust-row > div { gap: 10px; padding: 4px 10px; font-size: 13.5px; }
+      .trust-row .ic { width: 28px; height: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="sh-header"></div>
+
+  <main>
+    <!-- 1. Hero -->
+    <section class="dark-hero home-hero">
+      <div class="scene" id="hero-scene"></div>
+      <div class="wrap">
+        <div class="hero-copy">
+          <span class="eyebrow">Luxury Fragrances</span>
+          <h1><span class="gold-text">Your Scent.<br>Your Story.<br>Your Five.</span></h1>
+          <p>Choose any five 30ml fragrances for $119.99 and create a collection that’s uniquely yours.</p>
+          <div class="cta-row">
+            <a class="btn btn--champ" href="offer.html" data-icon="arrow">Build Your Set – $119.99</a>
+            <a class="btn btn--outline-light" href="#collection">Shop All Fragrances</a>
+          </div>
+          <div class="feats">
+            <div class="feat" data-icon="diamond">Premium<br>Quality</div>
+            <div class="feat" data-icon="flask">Long-Lasting<br>Up to 8+ Hours</div>
+            <div class="feat" data-icon="plane">Travel-Ready<br>30ml</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Offer card -->
+    <div class="wrap">
+      <section class="offer-card reveal" aria-labelledby="offer-title">
+        <svg class="ribbon" viewBox="0 0 220 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="satinA" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#bda87e"/><stop offset=".3" stop-color="#e4dcd0"/>
+              <stop offset=".55" stop-color="#b6a176"/><stop offset=".8" stop-color="#e3d3b3"/><stop offset="1" stop-color="#9c875e"/>
+            </linearGradient>
+          </defs>
+          <path d="M60 -10 C 78 40, 150 34, 142 78 C 136 110, 96 104, 106 78 C 116 52, 168 66, 188 106 C 202 136, 212 170, 236 196" stroke="#806e4a" stroke-opacity=".25" stroke-width="20" fill="none" transform="translate(3 5)"/>
+          <path d="M60 -10 C 78 40, 150 34, 142 78 C 136 110, 96 104, 106 78 C 116 52, 168 66, 188 106 C 202 136, 212 170, 236 196" stroke="url(#satinA)" stroke-width="20" fill="none"/>
+          <path d="M60 -10 C 78 40, 150 34, 142 78 C 136 110, 96 104, 106 78 C 116 52, 168 66, 188 106 C 202 136, 212 170, 236 196" stroke="#f8f4ef" stroke-opacity=".55" stroke-width="2.5" fill="none" transform="translate(-4 -2)"/>
+        </svg>
+        <div class="offer-card-visual" id="offer-visual"></div>
+        <div class="offer-card-copy">
+          <span class="eyebrow">Signature Offer</span>
+          <h2 id="offer-title">Choose Any 5<br>Fragrances for $119.99</h2>
+          <p>Mix and match from our 10 signature scents — 5 for him, 5 for her.</p>
+          <a class="btn" href="offer.html" data-icon="arrow">Build Your Set Now</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3–6. Collection explorer -->
+    <section class="wrap" id="collection">
+      <div class="explore-head reveal">
+        <span class="eyebrow">Explore the Collection</span>
+        <h2>10 Signature Fragrances</h2>
+        <p>Two collections. One story — yours.</p>
+      </div>
+
+      <div class="cat-tiles reveal">
+        <a class="cat-tile cat-tile--men" href="men.html" id="tile-men">
+          <h3>For Men</h3>
+          <p>Bold. Refined. Distinct.</p>
+          <span class="circle-arrow" data-icon="arrow"></span>
+        </a>
+        <a class="cat-tile cat-tile--women" href="women.html" id="tile-women">
+          <h3>For Women</h3>
+          <p>Elegant. Confident. Alluring.</p>
+          <span class="circle-arrow" data-icon="arrow"></span>
+        </a>
+      </div>
+
+      <div class="coll-rows reveal">
+        <div class="coll-row">
+          <div class="row-title">Men’s Collection (5)</div>
+          <div class="mini-row" id="mini-men"></div>
+        </div>
+        <div class="coll-row">
+          <div class="row-title">Women’s Collection (5)</div>
+          <div class="mini-row" id="mini-women"></div>
+        </div>
+      </div>
+
+      <div class="ingredients reveal" id="ingredients">
+        <div class="ing-head"><span class="eyebrow">The Ingredients</span><h2>Crafted from <em class="it">rare, beautiful things.</em></h2></div>
+        <div class="ing-row" id="ing-row"></div>
+      </div>
+
+      <div class="trust-row reveal">
+        <div data-icon="diamond"><span>Premium<br>Eau de Parfum</span></div>
+        <div data-icon="truck"><span>Fast &amp; Reliable<br>Shipping</span></div>
+        <div data-icon="refresh"><span>30-Day<br>Returns</span></div>
+        <div data-icon="lock"><span>Secure<br>Checkout</span></div>
+      </div>
+    </section>
+
+    <!-- 7. Reviews: hidden until real reviews are added in data.js -->
+    <section class="section" id="reviews-section" hidden>
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">Worn &amp; Loved</span><h2>What people are <em class="it">noticing.</em></h2></div></div>
+        <div class="reviews" id="reviews"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="sh-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const { C, esc } = SH;
+      document.getElementById("ing-row").innerHTML = (C.ingredients || []).map((i) => `
+        <figure class="ing"><img src="${i.img}" alt="${esc(i.label)}" loading="lazy" /><figcaption><strong>${esc(i.label)}</strong><span>${esc(i.note)}</span></figcaption></figure>`).join("");
+    });
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const { ICON, heroScene, giftBox, bottle, P, byId, C, esc, observeReveal } = SH;
+      const $ = (s) => document.querySelector(s);
+
+      // Icons: prepend for features/trust/circles, append for buttons.
+      document.querySelectorAll("[data-icon]").forEach((el) => {
+        const ic = ICON[el.dataset.icon];
+        if (el.classList.contains("btn")) el.insertAdjacentHTML("beforeend", " " + ic);
+        else el.insertAdjacentHTML("afterbegin", ic);
+      });
+
+      // Hero + offer visuals
+      $("#hero-scene").innerHTML = heroScene(["somehow-untamed", "somehow-after-you"]);
+      $("#offer-visual").innerHTML = giftBox([
+        "somehow-familiar", "somehow-after-you", "somehow-in-love", "somehow-divine", "somehow-midnight",
+      ]);
+
+      // Category tiles: photo if provided, else illustrated backdrop + bottles
+      const tileBg = (g) => g === "men"
+        ? `<svg class="cat-bg" viewBox="0 0 600 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+             <defs><radialGradient id="cgM" cx="72%" cy="30%" r="55%"><stop offset="0" stop-color="#827356" stop-opacity=".55"/><stop offset="1" stop-color="#827356" stop-opacity="0"/></radialGradient></defs>
+             <rect width="600" height="150" fill="url(#cgM)"/>
+             <path d="M0 110 L60 78 L110 96 L180 58 L240 90 L300 66 L360 92 L430 50 L500 84 L560 64 L600 80 L600 150 L0 150Z" fill="#4e4c4a" opacity=".45"/>
+             <path d="M0 130 L80 104 L150 120 L230 94 L320 118 L400 98 L480 116 L560 100 L600 112 L600 150 L0 150Z" fill="#242322" opacity=".8"/>
+           </svg>`
+        : `<svg class="cat-bg" viewBox="0 0 600 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+             <defs><radialGradient id="cgW" cx="75%" cy="35%" r="55%"><stop offset="0" stop-color="#e2d7cc" stop-opacity=".55"/><stop offset="1" stop-color="#e2d7cc" stop-opacity="0"/></radialGradient></defs>
+             <rect width="600" height="150" fill="url(#cgW)"/>
+             <path d="M0 118 L70 92 L140 108 L220 80 L300 104 L380 86 L460 106 L540 90 L600 100 L600 150 L0 150Z" fill="#575351" opacity=".35"/>
+             <path d="M0 136 L100 118 L200 130 L310 112 L420 128 L520 116 L600 124 L600 150 L0 150Z" fill="#3a3836" opacity=".45"/>
+           </svg>`;
+      const tileArt = {
+        men: ["somehow-midnight", "somehow-familiar", "somehow-untamed"],
+        women: ["somehow-in-love", "somehow-after-you", "somehow-divine"],
+      };
+      ["men", "women"].forEach((g) => {
+        const tile = $("#tile-" + g);
+        const art = C.images && C.images[g]
+          ? `<img class="cat-art" src="${esc(C.images[g])}" alt="" loading="lazy" /><div class="cat-shade"></div>`
+          : tileBg(g) + `<div class="cat-bottles" aria-hidden="true">${tileArt[g].filter((id) => byId[id]).map((id) => bottle(byId[id], { label: false })).join("")}</div>`;
+        tile.insertAdjacentHTML("afterbegin", art);
+      });
+
+      // Mini collection rows
+      const mini = (p) => `<a class="mini" href="product.html?id=${p.id}">${bottle(p, { label: false })}<span>${esc(p.name).replace(/^Somehow\s+/i, "Somehow<br>")}</span></a>`;
+      $("#mini-men").innerHTML = P.filter((p) => p.gender === "men").map(mini).join("");
+      $("#mini-women").innerHTML = P.filter((p) => p.gender === "women").map(mini).join("");
+
+      // Reviews (real, verified only — see data.js)
+      if (C.reviews && C.reviews.length) {
+        $("#reviews-section").hidden = false;
+        $("#reviews").innerHTML = C.reviews.slice(0, 6).map((r) => `
+          <div class="review reveal"><div class="stars" aria-label="${r.rating} out of 5 stars">${"★".repeat(r.rating)}</div><p>“${esc(r.text)}”</p>
+          <div class="who">${esc(r.name)}${r.scent && byId[r.scent] ? " · " + esc(byId[r.scent].name) : ""} · Verified buyer</div></div>`).join("");
+      }
+
+      observeReveal();
+    });
+  </script>
+</body>
+</html>

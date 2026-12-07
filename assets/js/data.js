@@ -1,0 +1,169 @@
+/* =========================================================
+   SOMEHOW SCENTS — store configuration & catalog
+   Edit this file to change prices, copy, products, and
+   business details. Everything else reads from here.
+   ========================================================= */
+
+window.SH_CONFIG = {
+  brand: "Somehow Scents",
+  domain: "somehowscents.com",
+
+  // ---- Business details used in legal pages (FILL THESE IN) ----
+  legalName: "[Your Company Legal Name, LLC]",
+  address: "[Street Address], [City], [State] [ZIP], United States",
+  supportEmail: "care@somehowscents.com",
+  privacyEmail: "privacy@somehowscents.com",
+  governingState: "[State]",
+  policyUpdated: "December 8, 2026",
+
+  currency: "USD",
+  freeShippingThreshold: 75,
+  flatShipping: 6.95,
+
+  // ---- The ad offer ("The Somehow Five") ----
+  offer: {
+    name: "The Somehow Five",
+    picks: 5,
+    size: "30ml",
+    price: 119.99,
+  },
+
+  // ---- Individual pricing ----
+  sizes: [
+    { id: "30", label: "30ml", price: 48 },
+    { id: "100", label: "100ml", price: 128 },
+  ],
+
+  // ---- Checkout ----
+  // Paste a checkout URL (Shopify cart permalink, Stripe Payment Link, etc.)
+  // Leave empty to show the "checkout not connected" notice.
+  checkoutUrl: "",
+
+  // ---- Reviews ----
+  // Only add REAL, verified customer reviews here. The reviews section
+  // stays hidden while this list is empty.
+  // Example: { name: "Alex R.", rating: 5, scent: "somehow-familiar", text: "..." }
+  reviews: [],
+
+  // ---- Photography (optional) ----
+  // Drop your own images in assets/img/ and put the paths here.
+  // While empty, the site uses its built-in illustrated artwork.
+  images: {
+    // All photography lives in /somehowscents-assets
+    heroPhoto: "somehowscents-assets/hero-familiar-after-you.webp", // full hero image (bottles on the right)
+    hero: "somehowscents-assets/stone-background.webp",      // fallback hero backdrop
+    satin: "somehowscents-assets/satin-background.webp",     // bundle bar / promo backdrop
+    men: "somehowscents-assets/men-lifestyle.webp",          // "For Men" tile
+    women: "somehowscents-assets/women-lifestyle.webp",      // "For Women" tile
+    giftbox: "somehowscents-assets/five-fragrance-gift-box.webp",
+    mensCollection: "somehowscents-assets/mens-collection.webp",
+    womensCollection: "somehowscents-assets/womens-collection.webp",
+  },
+
+  // Ingredient photography, matched to note names on product pages
+  ingredients: [
+    { key: "bergamot", label: "Bergamot", img: "somehowscents-assets/bergamot.webp", note: "Bright Italian citrus that lifts every opening." },
+    { key: "jasmine", label: "Jasmine", img: "somehowscents-assets/jasmine.webp", note: "Night-blooming petals, rich and luminous." },
+    { key: "vanilla", label: "Vanilla", img: "somehowscents-assets/vanilla.webp", note: "Creamy, slow-cured warmth for the dry-down." },
+    { key: "amber", label: "Amber", img: "somehowscents-assets/amber.webp", note: "Resinous glow that makes a scent linger." },
+    { key: "oud", label: "Oud", img: "somehowscents-assets/oud.webp", note: "Deep, smoky woods for depth and intrigue." },
+  ],
+
+
+  social: {
+    instagram: "https://instagram.com/",
+    facebook: "https://facebook.com/",
+    tiktok: "https://tiktok.com/",
+    youtube: "https://youtube.com/",
+  },
+};
+
+/* ---------------------------------------------------------
+   CATALOG — 5 for her, 5 for him.
+   palette: [liquid light, liquid deep]   cap: "gold" | "black"
+   --------------------------------------------------------- */
+window.SH_PRODUCTS = [
+  // ========== HER ==========
+  {
+    id: "somehow-after-you", image: "somehowscents-assets/somehow-after-you.webp", keys: "Floral • Musk • Soft", name: "Somehow After You", gender: "women", family: "Floral Musk",
+    tagline: "The room still smells like them.", mood: "Soft, lingering, quietly devastating.",
+    description: "A skin-close bloom of white peony and pear blossom that softens into clean musk and warm cashmere wood. Designed to be noticed only when someone leans in — and remembered long after they’ve gone.",
+    notes: { top: ["Pear Blossom", "Pink Pepper"], heart: ["White Peony", "Jasmine Sambac"], base: ["White Musk", "Cashmere Wood", "Ambrette"] },
+    intensity: 3, longevity: "7–9 hrs", occasion: "Date night · Everyday",
+    palette: ["#f7d6d4", "#e4a7ab"], cap: "gold", bestseller: true,
+  },
+  {
+    id: "somehow-yours", image: "somehowscents-assets/somehow-yours.webp", keys: "Vanilla • Tonka • Creamy", name: "Somehow Yours", gender: "women", family: "Woody Vanilla",
+    tagline: "A promise you can wear.", mood: "Comforting, intimate, timeless.",
+    description: "Creamy tonka, Madagascan vanilla and blonde woods lifted by a whisper of iris and salted skin. The kind of scent people ask about — and you never quite want to tell them.",
+    notes: { top: ["Iris", "Sea Salt"], heart: ["Heliotrope", "Almond Milk"], base: ["Madagascan Vanilla", "Tonka Bean", "Blonde Woods"] },
+    intensity: 4, longevity: "9–11 hrs", occasion: "Signature · All seasons",
+    palette: ["#f6e0d8", "#ddb2a6"], cap: "gold",
+  },
+  {
+    id: "somehow-unforgettable", image: "somehowscents-assets/somehow-unforgettable.webp", keys: "Rose • Cherry • Praline", name: "Somehow Unforgettable", gender: "women", family: "Gourmand Rose",
+    tagline: "Dark rose, worn like a secret.", mood: "Sultry, plush, after-hours.",
+    description: "Black cherry and Turkish rose wrapped in praline, patchouli and smoked vanilla. A deep evening signature for the woman who arrives late and leaves an impression.",
+    notes: { top: ["Black Cherry", "Saffron"], heart: ["Turkish Rose", "Violet Leaf"], base: ["Praline", "Patchouli", "Smoked Vanilla"] },
+    intensity: 5, longevity: "10–12 hrs", occasion: "Evening · Fall & Winter",
+    palette: ["#ecc6c8", "#c48e98"], cap: "gold", bestseller: true,
+  },
+  {
+    id: "somehow-in-love", image: "somehowscents-assets/somehow-in-love.webp", keys: "Fruity • Floral • Fresh", name: "Somehow In Love", gender: "women", family: "Fruity Floral",
+    tagline: "Butterflies, bottled.", mood: "Bright, flirtatious, effortless.",
+    description: "Juicy lychee and blood orange open onto freesia and peony petals, settling into a soft trail of sheer musk and cedar. Light on its feet and impossible not to smile in.",
+    notes: { top: ["Lychee", "Blood Orange"], heart: ["Freesia", "Peony"], base: ["Sheer Musk", "Virginia Cedar"] },
+    intensity: 2, longevity: "6–8 hrs", occasion: "Daytime · Spring · Brunch",
+    palette: ["#f8cdb8", "#e79a7e"], cap: "gold",
+  },
+  {
+    id: "somehow-divine", image: "somehowscents-assets/somehow-divine.webp", keys: "Amber • Neroli • Warm", name: "Somehow Divine", gender: "women", family: "Amber Floral",
+    tagline: "Sunlight caught on bare shoulders.", mood: "Warm, glowing, radiant.",
+    description: "Orange blossom and solar neroli melt into honeyed amber and vanilla orchid. It wears like the last hour of light — golden, flattering, impossible to rush.",
+    notes: { top: ["Bergamot", "Neroli"], heart: ["Orange Blossom", "Tiaré Flower"], base: ["Amber", "Vanilla Orchid", "Sandalwood"] },
+    intensity: 3, longevity: "8–10 hrs", occasion: "Summer · Vacation · Special occasions",
+    palette: ["#f7e6c4", "#dcb984"], cap: "gold",
+  },
+
+  // ========== HIM ==========
+  {
+    id: "somehow-familiar", image: "somehowscents-assets/somehow-familiar.webp", keys: "Fresh • Lavender • Woody", name: "Somehow Familiar", gender: "men", family: "Aromatic Woody",
+    tagline: "You’ve never met. It feels like you have.", mood: "Magnetic, clean, confident.",
+    description: "Cool bergamot and cardamom over a heart of lavender and vetiver, grounded by ambroxan and smooth cedar. A modern signature that reads as instantly trustworthy — and strangely unforgettable.",
+    notes: { top: ["Calabrian Bergamot", "Green Cardamom"], heart: ["French Lavender", "Haitian Vetiver"], base: ["Ambroxan", "Atlas Cedar", "Grey Musk"] },
+    intensity: 3, longevity: "8–10 hrs", occasion: "Everyday · Office · Date",
+    palette: ["#3b3734", "#121110"], cap: "black", bestseller: true,
+  },
+  {
+    id: "somehow-untamed", image: "somehowscents-assets/somehow-untamed.webp", keys: "Smoky • Woody • Spicy", name: "Somehow Untamed", gender: "men", family: "Smoky Woody",
+    tagline: "What’s left after the fire.", mood: "Warm, rugged, grounded.",
+    description: "Birch smoke and pink peppercorn smoulder over guaiac wood and a soft amber glow. Fireside warmth with a polished edge — strength without the noise.",
+    notes: { top: ["Pink Peppercorn", "Elemi"], heart: ["Birch Smoke", "Guaiac Wood"], base: ["Vetiver", "Amber", "Labdanum"] },
+    intensity: 4, longevity: "9–11 hrs", occasion: "Evening · Cold weather",
+    palette: ["#4a423b", "#1d1916"], cap: "black",
+  },
+  {
+    id: "somehow-midnight", image: "somehowscents-assets/somehow-midnight.webp", keys: "Tobacco • Plum • Vanilla", name: "Somehow Midnight", gender: "men", family: "Oriental Spicy",
+    tagline: "Nothing good happens before midnight.", mood: "Dark, smooth, magnetic.",
+    description: "Black pepper and plum ignite over smoked tobacco leaf and benzoin, finished with soft leather and bourbon vanilla. Built for late nights, low light and close conversation.",
+    notes: { top: ["Black Pepper", "Plum"], heart: ["Tobacco Leaf", "Cinnamon Bark"], base: ["Soft Leather", "Benzoin", "Bourbon Vanilla"] },
+    intensity: 5, longevity: "10–12 hrs", occasion: "Night out · Fall & Winter",
+    palette: ["#2f4361", "#111a2a"], cap: "black", bestseller: true,
+  },
+  {
+    id: "somehow-distant", image: "somehowscents-assets/somehow-distant.webp", keys: "Marine • Citrus • Sage", name: "Somehow Distant", gender: "men", family: "Fresh Aquatic",
+    tagline: "Salt air, loose collar, nowhere to be.", mood: "Fresh, relaxed, sun-washed.",
+    description: "Sea spray and grapefruit zest crash into sage and mineral driftwood. Easy, salt-on-skin freshness that never tips into generic — the scent of a horizon you haven’t reached yet.",
+    notes: { top: ["Grapefruit", "Sea Spray"], heart: ["Clary Sage", "Geranium"], base: ["Driftwood", "Mineral Musk", "Ambergris Accord"] },
+    intensity: 2, longevity: "6–8 hrs", occasion: "Daytime · Summer · Gym",
+    palette: ["#e9d8ae", "#b99a5e"], cap: "black",
+  },
+  {
+    id: "somehow-forbidden", image: "somehowscents-assets/somehow-forbidden.webp", keys: "Leather • Oud • Amber", name: "Somehow Forbidden", gender: "men", family: "Amber Leather",
+    tagline: "Some rules were made for breaking.", mood: "Bold, opulent, dangerous.",
+    description: "Saffron and dark rum open onto a smouldering heart of leather and oud accord, sinking into resinous amber and labdanum. Rich, confident and meant to be noticed.",
+    notes: { top: ["Saffron", "Dark Rum"], heart: ["Leather", "Oud Accord"], base: ["Dark Amber", "Labdanum", "Patchouli"] },
+    intensity: 5, longevity: "10–12 hrs", occasion: "Evening · Special occasions",
+    palette: ["#a8643a", "#4a2614"], cap: "black",
+  },
+];
