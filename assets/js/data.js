@@ -204,7 +204,14 @@ window.SH_PRODUCTS = [
     palette: ["#4a423b", "#1d1916"], cap: "black",
   },
   {
-    id: "somehow-midnight", image: "somehowscents-assets/somehow-midnight.webp?v=2", square: true, keys: "Tobacco • Plum • Vanilla", name: "Somehow Midnight", gender: "men", family: "Oriental Spicy",
+    id: "somehow-midnight", image: "somehowscents-assets/somehow-midnight.webp?v=2", square: true,
+    gallery: [
+      { src: "somehowscents-assets/products/somehow-midnight-angled.webp", alt: "Somehow Midnight bottle lying at an angle on a warm clay background" },
+      { src: "somehowscents-assets/products/somehow-midnight-open.webp", alt: "Somehow Midnight with its black cap off, showing the gold spray nozzle" },
+      { src: "somehowscents-assets/products/somehow-midnight-label.webp", alt: "Close-up of the black and gold Somehow Midnight label: Eau de Parfum for men, 30 mL" },
+      { src: "somehowscents-assets/products/somehow-midnight-three-quarter.webp", alt: "Somehow Midnight bottle from a three-quarter angle" },
+    ],
+    keys: "Tobacco • Plum • Vanilla", name: "Somehow Midnight", gender: "men", family: "Oriental Spicy",
     tagline: "Nothing good happens before midnight.", mood: "Dark, smooth, magnetic.",
     description: "Black pepper and plum ignite over smoked tobacco leaf and benzoin, finished with soft leather and bourbon vanilla. Built for late nights, low light and close conversation.",
     notes: { top: ["Black Pepper", "Plum"], heart: ["Tobacco Leaf", "Cinnamon Bark"], base: ["Soft Leather", "Benzoin", "Bourbon Vanilla"] },
