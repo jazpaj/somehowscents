@@ -219,7 +219,14 @@ window.SH_PRODUCTS = [
     palette: ["#2f4361", "#111a2a"], cap: "black", bestseller: true,
   },
   {
-    id: "somehow-distant", image: "somehowscents-assets/somehow-distant.webp?v=2", square: true, keys: "Marine • Citrus • Sage", name: "Somehow Distant", gender: "men", family: "Fresh Aquatic",
+    id: "somehow-distant", image: "somehowscents-assets/somehow-distant.webp?v=2", square: true,
+    gallery: [
+      { src: "somehowscents-assets/products/somehow-distant-angled.webp", alt: "Somehow Distant bottle lying at an angle on a warm clay background" },
+      { src: "somehowscents-assets/products/somehow-distant-open.webp", alt: "Somehow Distant with its black cap off, showing the gold spray nozzle" },
+      { src: "somehowscents-assets/products/somehow-distant-label.webp", alt: "Close-up of the black and gold Somehow Distant label: Eau de Parfum for men, 30 mL" },
+      { src: "somehowscents-assets/products/somehow-distant-three-quarter.webp", alt: "Somehow Distant bottle from a three-quarter angle" },
+    ],
+    keys: "Marine • Citrus • Sage", name: "Somehow Distant", gender: "men", family: "Fresh Aquatic",
     tagline: "Salt air, loose collar, nowhere to be.", mood: "Fresh, relaxed, sun-washed.",
     description: "Sea spray and grapefruit zest crash into sage and mineral driftwood. Easy, salt-on-skin freshness that never tips into generic — the scent of a horizon you haven’t reached yet.",
     notes: { top: ["Grapefruit", "Sea Spray"], heart: ["Clary Sage", "Geranium"], base: ["Driftwood", "Mineral Musk", "Ambergris Accord"] },
