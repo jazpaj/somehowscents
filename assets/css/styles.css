@@ -637,6 +637,7 @@ details.acc .acc-body { padding: 0 0 22px; color: var(--ink-2); font-size: 15px;
 /* Product tiles: blurred fill + full bottle photo */
 .tile-blur { position: absolute; inset: -12%; width: 124%; height: 124%; object-fit: cover; filter: blur(22px) brightness(.85) saturate(1.1); }
 .tile-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .6s var(--ease); }
+.tile-photo--fill { object-fit: cover; object-position: 50% 55%; background: #8c6d5f; }
 .card:hover .tile-photo, .pick:hover .tile-photo { transform: scale(1.04); }
 .pick-media { aspect-ratio: 1 / 1; }
 .pick.selected .pick-media::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px var(--gold-2); pointer-events: none; }

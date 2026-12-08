@@ -127,7 +127,7 @@ window.SH_PRODUCTS = [
 
   // ========== HIM ==========
   {
-    id: "somehow-familiar", image: "somehowscents-assets/somehow-familiar.webp", keys: "Fresh • Lavender • Woody", name: "Somehow Familiar", gender: "men", family: "Aromatic Woody",
+    id: "somehow-familiar", image: "somehowscents-assets/somehow-familiar.webp?v=2", square: true, keys: "Fresh • Lavender • Woody", name: "Somehow Familiar", gender: "men", family: "Aromatic Woody",
     tagline: "You’ve never met. It feels like you have.", mood: "Magnetic, clean, confident.",
     description: "Cool bergamot and cardamom over a heart of lavender and vetiver, grounded by ambroxan and smooth cedar. A modern signature that reads as instantly trustworthy — and strangely unforgettable.",
     notes: { top: ["Calabrian Bergamot", "Green Cardamom"], heart: ["French Lavender", "Haitian Vetiver"], base: ["Ambroxan", "Atlas Cedar", "Grey Musk"] },
@@ -135,7 +135,7 @@ window.SH_PRODUCTS = [
     palette: ["#3b3734", "#121110"], cap: "black", bestseller: true,
   },
   {
-    id: "somehow-untamed", image: "somehowscents-assets/somehow-untamed.webp", keys: "Smoky • Woody • Spicy", name: "Somehow Untamed", gender: "men", family: "Smoky Woody",
+    id: "somehow-untamed", image: "somehowscents-assets/somehow-untamed.webp?v=2", square: true, keys: "Smoky • Woody • Spicy", name: "Somehow Untamed", gender: "men", family: "Smoky Woody",
     tagline: "What’s left after the fire.", mood: "Warm, rugged, grounded.",
     description: "Birch smoke and pink peppercorn smoulder over guaiac wood and a soft amber glow. Fireside warmth with a polished edge — strength without the noise.",
     notes: { top: ["Pink Peppercorn", "Elemi"], heart: ["Birch Smoke", "Guaiac Wood"], base: ["Vetiver", "Amber", "Labdanum"] },
@@ -143,7 +143,7 @@ window.SH_PRODUCTS = [
     palette: ["#4a423b", "#1d1916"], cap: "black",
   },
   {
-    id: "somehow-midnight", image: "somehowscents-assets/somehow-midnight.webp", keys: "Tobacco • Plum • Vanilla", name: "Somehow Midnight", gender: "men", family: "Oriental Spicy",
+    id: "somehow-midnight", image: "somehowscents-assets/somehow-midnight.webp?v=2", square: true, keys: "Tobacco • Plum • Vanilla", name: "Somehow Midnight", gender: "men", family: "Oriental Spicy",
     tagline: "Nothing good happens before midnight.", mood: "Dark, smooth, magnetic.",
     description: "Black pepper and plum ignite over smoked tobacco leaf and benzoin, finished with soft leather and bourbon vanilla. Built for late nights, low light and close conversation.",
     notes: { top: ["Black Pepper", "Plum"], heart: ["Tobacco Leaf", "Cinnamon Bark"], base: ["Soft Leather", "Benzoin", "Bourbon Vanilla"] },
@@ -151,7 +151,7 @@ window.SH_PRODUCTS = [
     palette: ["#2f4361", "#111a2a"], cap: "black", bestseller: true,
   },
   {
-    id: "somehow-distant", image: "somehowscents-assets/somehow-distant.webp", keys: "Marine • Citrus • Sage", name: "Somehow Distant", gender: "men", family: "Fresh Aquatic",
+    id: "somehow-distant", image: "somehowscents-assets/somehow-distant.webp?v=2", square: true, keys: "Marine • Citrus • Sage", name: "Somehow Distant", gender: "men", family: "Fresh Aquatic",
     tagline: "Salt air, loose collar, nowhere to be.", mood: "Fresh, relaxed, sun-washed.",
     description: "Sea spray and grapefruit zest crash into sage and mineral driftwood. Easy, salt-on-skin freshness that never tips into generic — the scent of a horizon you haven’t reached yet.",
     notes: { top: ["Grapefruit", "Sea Spray"], heart: ["Clary Sage", "Geranium"], base: ["Driftwood", "Mineral Musk", "Ambergris Accord"] },
@@ -159,7 +159,7 @@ window.SH_PRODUCTS = [
     palette: ["#e9d8ae", "#b99a5e"], cap: "black",
   },
   {
-    id: "somehow-forbidden", image: "somehowscents-assets/somehow-forbidden.webp", keys: "Leather • Oud • Amber", name: "Somehow Forbidden", gender: "men", family: "Amber Leather",
+    id: "somehow-forbidden", image: "somehowscents-assets/somehow-forbidden.webp?v=2", square: true, keys: "Leather • Oud • Amber", name: "Somehow Forbidden", gender: "men", family: "Amber Leather",
     tagline: "Some rules were made for breaking.", mood: "Bold, opulent, dangerous.",
     description: "Saffron and dark rum open onto a smouldering heart of leather and oud accord, sinking into resinous amber and labdanum. Rich, confident and meant to be noticed.",
     notes: { top: ["Saffron", "Dark Rum"], heart: ["Leather", "Oud Accord"], base: ["Dark Amber", "Labdanum", "Patchouli"] },

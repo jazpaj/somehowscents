@@ -435,6 +435,8 @@
 
   // Product tile backdrop: florals for her, stone landscape for him.
   function tileScene(p) {
+    if (p.image && p.square)
+      return `<img class="tile-photo tile-photo--fill" src="${p.image}" alt="${esc(p.name)}" loading="lazy" />`;
     if (p.image)
       return `<img class="tile-blur" src="${p.image}" alt="" aria-hidden="true" loading="lazy" /><img class="tile-photo" src="${p.image}" alt="${esc(p.name)}" loading="lazy" />`;
     const [l1, l2] = p.palette;
