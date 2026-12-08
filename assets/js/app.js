@@ -263,9 +263,12 @@
 
   function header(variant) {
     const here = location.pathname.split("/").pop() || "index.html";
-    const cur = (f) => (here === f ? ' aria-current="page"' : "");
+    // A product page belongs to its collection, so Women/Men stay highlighted there.
+    const pid = here === "product.html" ? new URLSearchParams(location.search).get("id") : null;
+    const section = pid ? `${(byId[pid] || P[0]).gender}.html` : here;
+    const cur = (f) => (here === f ? ' aria-current="page"' : section === f ? ' aria-current="true"' : "");
     const dd = (g) => `<div class="dd">${P.filter((p) => p.gender === g)
-      .map((p) => `<a href="product.html?id=${p.id}">${bottle(p, { label: false })}<span>${esc(p.name)}<small>${esc(p.family)}</small></span></a>`).join("")}
+      .map((p) => `<a href="product.html?id=${p.id}"${p.id === pid ? ' aria-current="page"' : ""}>${bottle(p, { label: false })}<span>${esc(p.name)}<small>${esc(p.family)}</small></span></a>`).join("")}
       <a class="dd-all" href="${g}.html">Shop all ${g === "women" ? "women’s" : "men’s"} ${ICON.arrow}</a></div>`;
     return `
     <div class="announce">
@@ -301,12 +304,12 @@
         </div>
       </div>
       <nav class="mobile-nav" aria-label="Mobile">
-        <a href="offer.html" class="mn-offer">Build Your Set — ${money(C.offer.price)}</a>
-        <a href="women.html">Women</a>
-        <a href="men.html">Men</a>
-        <a href="about.html">About</a>
-        <a href="faq.html">FAQ</a>
-        <a href="contact.html">Contact</a>
+        <a href="offer.html" class="mn-offer"${cur("offer.html")}>Build Your Set — ${money(C.offer.price)}</a>
+        <a href="women.html"${cur("women.html")}>Women</a>
+        <a href="men.html"${cur("men.html")}>Men</a>
+        <a href="about.html"${cur("about.html")}>About</a>
+        <a href="faq.html"${cur("faq.html")}>FAQ</a>
+        <a href="contact.html"${cur("contact.html")}>Contact</a>
       </nav>
     </header>`;
   }

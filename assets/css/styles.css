@@ -932,3 +932,16 @@ body { overflow-x: clip; }
 /* stronger fade so captions stay legible over bright photos (lime, jasmine) */
 .ing::after { background: linear-gradient(180deg, rgba(12,11,10,0) 28%, rgba(12,11,10,.55) 58%, rgba(12,11,10,.92) 100%); }
 .ing figcaption { text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+
+/* ===================== Navbar: current page ===================== */
+.nav > a[aria-current]:not(.nav-pill), .nav-item > a[aria-current] { color: var(--gold); }
+.nav > a[aria-current]:not(.nav-pill)::after, .nav-item > a[aria-current]::after { right: 0; height: 1.5px; background: var(--gold); }
+.site-header--dark .nav > a[aria-current]:not(.nav-pill), .site-header--dark .nav-item > a[aria-current] { color: var(--gold-2); }
+.site-header--dark .nav > a[aria-current]:not(.nav-pill)::after, .site-header--dark .nav-item > a[aria-current]::after { background: var(--gold-2); }
+.nav-pill[aria-current] { background: #0c0b0a; color: var(--gold-2); box-shadow: inset 0 0 0 1px var(--gold-2); }
+.nav-pill[aria-current]:hover { filter: none; }
+.dd a[aria-current] { background: var(--sand); }
+.dd a[aria-current] span { color: var(--gold); }
+.mobile-nav a[aria-current] { color: var(--gold); font-weight: 500; position: relative; padding-left: 14px; }
+.mobile-nav a[aria-current]::before { content: ""; position: absolute; left: 0; top: 50%; width: 5px; height: 5px; background: currentColor; transform: translateY(-50%) rotate(45deg); }
+.site-header--dark .mobile-nav a[aria-current] { color: var(--gold-2); }
