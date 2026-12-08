@@ -1012,3 +1012,13 @@ html.popup-lock { overflow: hidden; }
 }
 .hero-title .ht-line { display: block; }
 .hero-title em { font-style: italic; font-weight: 500; letter-spacing: -.01em; padding-right: .06em; }
+
+/* Header icons: finer line weight, gold count badge only when the bag has items */
+.header-actions .icon-btn .ic { width: 22px; height: 22px; stroke-width: 1.15; }
+.header-actions .cart-count {
+  top: 3px; right: 1px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px;
+  background: var(--gold); color: #fff; font-size: 9.5px; font-weight: 500; letter-spacing: 0; line-height: 1;
+  box-shadow: 0 0 0 2px var(--ivory, #f4f1ea);
+}
+.header-actions .cart-count[hidden] { display: none; }
+.site-header--dark .header-actions .cart-count { background: var(--gold-2); color: #0c0b0a; box-shadow: 0 0 0 2px #151413; }
