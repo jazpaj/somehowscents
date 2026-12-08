@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("#bb-count").textContent = `${n} of ${MAX} selected`;
 
     addBtn.disabled = n !== MAX;
-    addBtn.innerHTML = n === MAX ? `${CART} Add to Cart` : `Select ${left} More`;
+    addBtn.innerHTML = n === MAX ? `${CART} Add to Bag` : `Select ${left} More`;
   }
 
   function toggle(id) {
@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
     else if (picks.length >= MAX) { toast("Your bundle is full — unselect one to swap."); return; }
     else picks.push(id);
     sync();
-    if (i === -1 && picks.length === MAX) toast("Bundle complete — add it to your cart.");
+    if (i === -1 && picks.length === MAX) toast("Bundle complete — add it to your bag.");
   }
 
   /* ---------- Events ---------- */
@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
     picks.length = 0;
     sync();
     openDrawer();
-    toast(`${C.offer.name} added to your cart`);
+    toast(`${C.offer.name} added to your bag`);
   });
 
   /* ---------- Quick view ---------- */

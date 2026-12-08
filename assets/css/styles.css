@@ -1022,3 +1022,8 @@ html.popup-lock { overflow: hidden; }
 }
 .header-actions .cart-count[hidden] { display: none; }
 .site-header--dark .header-actions .cart-count { background: var(--gold-2); color: #0c0b0a; box-shadow: 0 0 0 2px #151413; }
+.co-summary-toggle summary b { font-weight: inherit; }
+.co-summary-toggle .co-hide, .co-summary-toggle[open] .co-show { display: none; }
+.co-summary-toggle[open] .co-hide { display: inline; }
+#contact-note[hidden] { display: none; }
+.cart-page[hidden], .cart-empty[hidden] { display: none; }

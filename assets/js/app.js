@@ -163,10 +163,10 @@
           <div class="li-name">${esc(C.offer.name)}</div>
           <div class="li-meta">5 × ${C.offer.size} — ${list}</div>
           <div class="qty qty--sm">
-            <button aria-label="Decrease" data-qty="${i.key}" data-d="-1">−</button><span>${i.qty}</span>
-            <button aria-label="Increase" data-qty="${i.key}" data-d="1">+</button>
+            <button aria-label="Decrease quantity of ${esc(C.offer.name)}" data-qty="${i.key}" data-d="-1">−</button><span>${i.qty}</span>
+            <button aria-label="Increase quantity of ${esc(C.offer.name)}" data-qty="${i.key}" data-d="1">+</button>
           </div>
-          <button class="li-remove" data-remove="${i.key}">Remove</button>
+          <button class="li-remove" data-remove="${i.key}" aria-label="Remove ${esc(C.offer.name)} from bag">Remove</button>
         </div>
         <div class="li-price">${money(i.unit * i.qty)}</div>
       </div>`;
@@ -180,10 +180,10 @@
           <a class="li-name" href="product.html?id=${p.id}">${esc(p.name)}</a>
           <div class="li-meta">Eau de Parfum · ${size.label}</div>
           <div class="qty qty--sm">
-            <button aria-label="Decrease" data-qty="${i.key}" data-d="-1">−</button><span>${i.qty}</span>
-            <button aria-label="Increase" data-qty="${i.key}" data-d="1">+</button>
+            <button aria-label="Decrease quantity of ${esc(p.name)} ${size.label}" data-qty="${i.key}" data-d="-1">−</button><span>${i.qty}</span>
+            <button aria-label="Increase quantity of ${esc(p.name)} ${size.label}" data-qty="${i.key}" data-d="1">+</button>
           </div>
-          <button class="li-remove" data-remove="${i.key}">Remove</button>
+          <button class="li-remove" data-remove="${i.key}" aria-label="Remove ${esc(p.name)} ${size.label} from bag">Remove</button>
         </div>
         <div class="li-price">${money(i.unit * i.qty)}</div>
       </div>`;
@@ -229,14 +229,17 @@
     // full cart page
     const page = $("#cart-page");
     if (page) {
-      const list = $("#cart-lines");
-      const sum = $("#cart-summary-totals");
-      if (!cart.items.length) {
-        page.querySelector(".cart-page").innerHTML = `<div style="grid-column:1/-1">${emptyHTML()}</div>`;
-      } else {
-        list.innerHTML = shipProgressHTML() + cart.items.map(lineItemHTML).join("");
-        sum.innerHTML = totalsHTML();
-      }
+      // Keep the layout in place and switch between it and the empty state,
+      // so the page recovers if items are added again without a reload.
+      const layout = page.querySelector(".cart-page");
+      let empty = page.querySelector(".cart-empty");
+      if (!empty) { empty = document.createElement("div"); empty.className = "cart-empty"; layout.after(empty); }
+      const has = cart.items.length > 0;
+      layout.hidden = !has; empty.hidden = has;
+      if (has) {
+        $("#cart-lines").innerHTML = shipProgressHTML() + cart.items.map(lineItemHTML).join("");
+        $("#cart-summary-totals").innerHTML = totalsHTML();
+      } else empty.innerHTML = emptyHTML();
     }
   }
 
@@ -586,7 +589,9 @@
     document.addEventListener("click", (e) => {
       const t = e.target.closest("[data-open-cart],[data-close-cart],[data-qty],[data-remove],[data-checkout],[data-quick-add],[data-search],.menu-toggle");
       if (!t) return;
-      if (t.matches("[data-open-cart]")) openDrawer();
+      // Opening one panel closes the others, so they never stack
+      if (!t.matches(".menu-toggle")) closeMenu();
+      if (t.matches("[data-open-cart]")) { $("#search-panel")?.classList.remove("open"); openDrawer(); }
       else if (t.matches("[data-close-cart]")) closeDrawer();
       else if (t.matches("[data-qty]")) {
         const it = cart.items.find((i) => i.key === t.dataset.qty);
@@ -607,7 +612,11 @@
         t.setAttribute("aria-expanded", nav.classList.contains("open"));
       }
     });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDrawer(); $("#search-panel")?.classList.remove("open"); } });
+    function closeMenu() {
+      const nav = $(".mobile-nav"), tg = $(".menu-toggle");
+      if (nav?.classList.contains("open")) { nav.classList.remove("open"); tg?.setAttribute("aria-expanded", "false"); }
+    }
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDrawer(); closeMenu(); $("#search-panel")?.classList.remove("open"); } });
     const si = $("#search-input");
     if (si) si.addEventListener("input", () => {
       const q = si.value.trim().toLowerCase();

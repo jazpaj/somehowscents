@@ -180,7 +180,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
     if (C.checkoutUrl) { location.href = C.checkoutUrl; return; }
-    showNotice(`Payments aren’t connected yet. Add your Shopify domain and Storefront token in <code>assets/js/data.js → shopify</code> to enable the payment step.`);
+    // Shown to shoppers until a payment provider is connected (data.js → shopify)
+    console.warn("Payments not connected: add shopify.domain and shopify.storefrontToken in assets/js/data.js");
+    showNotice(`Online payment is opening soon. To place this order now, email <a href="mailto:${esc(C.supportEmail)}?subject=${encodeURIComponent("Order request")}">${esc(C.supportEmail)}</a> and we’ll send you a secure payment link. Your bag is saved.`);
   });
 
   track("InitiateCheckout", { value: cart.subtotal(), currency: C.currency, num_items: cart.count() });
