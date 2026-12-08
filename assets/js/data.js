@@ -234,7 +234,14 @@ window.SH_PRODUCTS = [
     palette: ["#e9d8ae", "#b99a5e"], cap: "black",
   },
   {
-    id: "somehow-forbidden", image: "somehowscents-assets/somehow-forbidden.webp?v=2", square: true, keys: "Leather • Oud • Amber", name: "Somehow Forbidden", gender: "men", family: "Amber Leather",
+    id: "somehow-forbidden", image: "somehowscents-assets/somehow-forbidden.webp?v=2", square: true,
+    gallery: [
+      { src: "somehowscents-assets/products/somehow-forbidden-angled.webp", alt: "Somehow Forbidden bottle lying at an angle on a warm clay background" },
+      { src: "somehowscents-assets/products/somehow-forbidden-open.webp", alt: "Somehow Forbidden with its black cap off, showing the gold spray nozzle" },
+      { src: "somehowscents-assets/products/somehow-forbidden-label.webp", alt: "Close-up of the black and gold Somehow Forbidden label: Eau de Parfum for men, 30 mL" },
+      { src: "somehowscents-assets/products/somehow-forbidden-three-quarter.webp", alt: "Somehow Forbidden bottle from a three-quarter angle" },
+    ],
+    keys: "Leather • Oud • Amber", name: "Somehow Forbidden", gender: "men", family: "Amber Leather",
     tagline: "Some rules were made for breaking.", mood: "Bold, opulent, dangerous.",
     description: "Saffron and dark rum open onto a smouldering heart of leather and oud accord, sinking into resinous amber and labdanum. Rich, confident and meant to be noticed.",
     notes: { top: ["Saffron", "Dark Rum"], heart: ["Leather", "Oud Accord"], base: ["Dark Amber", "Labdanum", "Patchouli"] },
