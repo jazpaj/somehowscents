@@ -773,3 +773,41 @@ details.acc--faq .acc-body strong { font-weight: 500; color: var(--ink); }
 }
 .faq-layout > * { min-width: 0; }
 details.acc--faq summary .q { min-width: 0; }
+
+/* ===================== Page banners: black & gold =====================
+   Applies to collection, help, policy and cart banners. The homepage hero
+   and the Build Your Set hero use their own styles and are untouched. */
+.page-hero, .coll-hero {
+  position: relative; isolation: isolate; color: #f4efe6; border-bottom: 0;
+  background:
+    radial-gradient(45% 90% at 82% 50%, rgba(201,176,127,.14), transparent 72%),
+    radial-gradient(35% 80% at 8% 0%, rgba(201,176,127,.07), transparent 72%),
+    #0c0b0a;
+  /* full-bleed even when the banner sits inside .wrap, without sideways scroll */
+  box-shadow: 0 0 0 100vmax #0c0b0a; clip-path: inset(0 -100vmax);
+  padding-top: 84px; padding-bottom: 64px;
+}
+.page-hero::before, .coll-hero::before { /* monogram watermark */
+  content: ""; position: absolute; z-index: -1; top: 12%; bottom: 12%; right: max(3%, 24px); aspect-ratio: 171 / 240;
+  background: url("../../somehowscents-assets/logo/logo-mark.webp") center / contain no-repeat; opacity: .13; pointer-events: none;
+}
+.page-hero::after, .coll-hero::after { /* hairline gold rule */
+  content: ""; position: absolute; left: 50%; bottom: 0; height: 1px; width: min(100vw, 1600px); transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(201,176,127,.15) 20%, #c9b07f 50%, rgba(201,176,127,.15) 80%, transparent);
+}
+.page-hero .eyebrow, .coll-hero .eyebrow { color: var(--gold-2); display: inline-flex; align-items: center; gap: 12px; }
+.page-hero .eyebrow::before, .coll-hero .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold-2); }
+.page-hero h1, .coll-hero h1 { color: #faf6ef; }
+.page-hero h1 em.it, .coll-hero h1 em.it { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+.page-hero p, .page-hero .lead, .coll-hero .lead { color: #cfc6b6; }
+.page-hero a:not(.btn) { color: var(--champ); border-bottom: 1px solid rgba(201,176,127,.5); }
+.page-hero ::selection, .coll-hero ::selection { background: rgba(201,176,127,.35); color: #fff; }
+.coll-hero { margin-bottom: 44px; }
+.coll-hero + .coll-banner { margin-top: 0; }
+.cart-hero { padding-bottom: 54px; margin-bottom: 36px; }
+@media (max-width: 700px) {
+  .page-hero, .coll-hero { padding-top: 56px; padding-bottom: 44px; }
+  .page-hero::before, .coll-hero::before { top: 18%; bottom: 18%; right: -10px; opacity: .09; }
+}
+@media (min-width: 701px) { .page-hero:not(.cart-hero)::before { right: max(24px, calc(50% - 600px)); } }
+body { overflow-x: clip; }
