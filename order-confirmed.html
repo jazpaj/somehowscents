@@ -67,7 +67,6 @@
         <span class="eyebrow">Order ${esc(o.number)} · ${date}</span>
         <h1>Thank you, <em class="it">${esc(a.firstName)}.</em></h1>
         <p>Your order is placed. ${o.test ? `Order details for <strong>${esc(o.email)}</strong> are below.` : `A confirmation is on its way to <strong>${esc(o.email)}</strong>.`}</p>
-        ${o.test ? `<p class="oc-test">Test order: payments aren’t connected yet, so nothing was charged and this order wasn’t sent to the store.</p>` : ""}
       </section>
 
       <div class="oc-grid">
