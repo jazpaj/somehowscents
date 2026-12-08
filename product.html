@@ -144,7 +144,14 @@
           });
           count.textContent = `${i + 1} / ${gallery.length}`;
           thumbs.forEach((t, k) => t.setAttribute("aria-pressed", k === i));
-          thumbs[i].scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+          // Keep the active thumbnail visible in the row (it scrolls sideways on phones).
+          // Scroll only the row: scrollIntoView would also move the whole page.
+          const row = thumbs[i].parentElement, t = thumbs[i];
+          if (row.scrollWidth > row.clientWidth) {
+            const left = t.offsetLeft - row.offsetLeft, right = left + t.offsetWidth;
+            if (left < row.scrollLeft) row.scrollTo({ left, behavior: "smooth" });
+            else if (right > row.scrollLeft + row.clientWidth) row.scrollTo({ left: right - row.clientWidth, behavior: "smooth" });
+          }
         };
         thumbs.forEach((t) => t.addEventListener("click", () => show(+t.dataset.i)));
         main.addEventListener("keydown", (e) => {
