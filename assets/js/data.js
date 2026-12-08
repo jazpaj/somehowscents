@@ -81,11 +81,11 @@ window.SH_CONFIG = {
 
   // Ingredient photography, matched to note names on product pages
   ingredients: [
-    { key: "bergamot", label: "Bergamot", img: "somehowscents-assets/bergamot.webp", note: "Bright Italian citrus that lifts every opening." },
-    { key: "jasmine", label: "Jasmine", img: "somehowscents-assets/jasmine.webp", note: "Night-blooming petals, rich and luminous." },
-    { key: "vanilla", label: "Vanilla", img: "somehowscents-assets/vanilla.webp", note: "Creamy, slow-cured warmth for the dry-down." },
-    { key: "amber", label: "Amber", img: "somehowscents-assets/amber.webp", note: "Resinous glow that makes a scent linger." },
-    { key: "oud", label: "Oud", img: "somehowscents-assets/oud.webp", note: "Deep, smoky woods for depth and intrigue." },
+    { key: "bergamot", label: "Bergamot", img: "somehowscents-assets/bergamot.webp?v=2", pos: "62% 50%", note: "Bright Italian citrus that lifts every opening." },
+    { key: "jasmine", label: "Jasmine", img: "somehowscents-assets/jasmine.webp?v=2", pos: "44% 45%", note: "Night-blooming petals, rich and luminous." },
+    { key: "vanilla", label: "Vanilla", img: "somehowscents-assets/vanilla.webp?v=2", pos: "70% 50%", note: "Creamy, slow-cured warmth for the dry-down." },
+    { key: "amber", label: "Amber", img: "somehowscents-assets/amber.webp?v=2", pos: "55% 55%", note: "Resinous glow that makes a scent linger." },
+    { key: "oud", label: "Oud", img: "somehowscents-assets/oud.webp?v=2", pos: "60% 50%", note: "Deep, smoky woods for depth and intrigue." },
   ],
 
 

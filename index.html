@@ -213,7 +213,7 @@
     document.addEventListener("DOMContentLoaded", () => {
       const { C, esc } = SH;
       document.getElementById("ing-row").innerHTML = (C.ingredients || []).map((i) => `
-        <figure class="ing"><img src="${i.img}" alt="${esc(i.label)}" loading="lazy" /><figcaption><strong>${esc(i.label)}</strong><span>${esc(i.note)}</span></figcaption></figure>`).join("");
+        <figure class="ing"><img src="${i.img}" alt="${esc(i.label)}" loading="lazy" style="object-position:${i.pos || "50% 50%"}" /><figcaption><strong>${esc(i.label)}</strong><span>${esc(i.note)}</span></figcaption></figure>`).join("");
     });
   </script>
   <script>

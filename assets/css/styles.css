@@ -929,3 +929,6 @@ body { overflow-x: clip; }
   .field-row--3 .field:first-child { grid-column: 1 / -1; }
   .co-sec-head h2 { font-size: 23px; }
 }
+/* stronger fade so captions stay legible over bright photos (lime, jasmine) */
+.ing::after { background: linear-gradient(180deg, rgba(12,11,10,0) 28%, rgba(12,11,10,.55) 58%, rgba(12,11,10,.92) 100%); }
+.ing figcaption { text-shadow: 0 1px 8px rgba(0,0,0,.6); }

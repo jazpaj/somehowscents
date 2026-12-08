@@ -90,7 +90,7 @@
             <div><h4>Heart</h4><p>${p.notes.heart.map(esc).join(", ")}</p></div>
             <div><h4>Base</h4><p>${p.notes.base.map(esc).join(", ")}</p></div>
           </div>
-          ${SH.ingredientsFor(p).length ? `<div class="ing-strip">${SH.ingredientsFor(p).map((i) => `<figure><img src="${i.img}" alt="${esc(i.label)}" loading="lazy" /><figcaption>${esc(i.label)}</figcaption></figure>`).join("")}</div>` : ""}
+          ${SH.ingredientsFor(p).length ? `<div class="ing-strip">${SH.ingredientsFor(p).map((i) => `<figure><img src="${i.img}" alt="${esc(i.label)}" loading="lazy" style="object-position:${i.pos || "50% 50%"}" /><figcaption>${esc(i.label)}</figcaption></figure>`).join("")}</div>` : ""}
 
           <div class="specs">
             <div><span>Mood</span><span>${esc(p.mood)}</span></div>
