@@ -14,7 +14,7 @@ T = {
   "{UPDATED}": '<span data-cfg="policyUpdated">December 8, 2026</span>',
 }
 
-def page(slug, title, desc, eyebrow, h1, body, intro=""):
+def page(slug, title, desc, eyebrow, h1, body, intro="", head="", raw=False):
     for k, v in T.items():
         body = body.replace(k, v); intro = intro.replace(k, v)
     html = f'''<!DOCTYPE html>
@@ -31,6 +31,7 @@ def page(slug, title, desc, eyebrow, h1, body, intro=""):
   <link rel="icon" type="image/png" href="somehowscents-assets/logo/favicon-64.png" />
   <link rel="apple-touch-icon" href="somehowscents-assets/logo/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/css/styles.css" />
+  {head}
   <!-- Paste Meta Pixel / TikTok Pixel / GA4 base code here -->
 </head>
 <body>
@@ -41,9 +42,7 @@ def page(slug, title, desc, eyebrow, h1, body, intro=""):
       <h1>{h1}</h1>
       {intro}
     </div></header>
-    <article class="wrap narrow prose">
-{body}
-    </article>
+    {('<div class="wrap">' + body + '</div>') if raw else ('<article class="wrap narrow prose">' + chr(10) + body + chr(10) + '    </article>')}
   </main>
   <div id="sh-footer"></div>
   <script src="assets/js/data.js"></script>
@@ -112,33 +111,140 @@ page("contact", "Contact Us", "Get in touch with the Somehow Scents care team.",
 """)
 
 # ---------------------------------------------------------------- FAQ
-page("faq", "FAQ", "Answers to common questions about Somehow Scents fragrances, orders, shipping and returns.",
-"Help Center", "Frequently asked <em class=\"it\">questions.</em>", """
-<h2>The Somehow Five</h2>
-<details class="acc"><summary>What is The Somehow Five?</summary><div class="acc-body">A build-your-own set: choose five different fragrances from our collection of ten, each in a 30ml eau de parfum, for $119.99 — about $24 a bottle. Mix women’s and men’s scents however you like; each scent can appear once per set.</div></details>
-<details class="acc"><summary>Can I change my picks after ordering?</summary><div class="acc-body">If your order hasn’t shipped yet, email us right away and we’ll do our best to update it. Once it has shipped, we can’t change it — but our 30-day scent guarantee still applies.</div></details>
-<details class="acc"><summary>Can I combine the set with a discount code?</summary><div class="acc-body">The Somehow Five is already specially priced, so it can’t be combined with other promotions unless the promotion says otherwise.</div></details>
+# Questions live here as data, so the page, its search and its Google
+# FAQ markup (JSON-LD) always stay in sync. Keep every answer true.
+import json, re
+FAQ = [
+ ("five", "The Somehow Five", [
+  ("What is The Somehow Five?",
+   "Our build-your-own set: choose <strong>five different fragrances</strong> from our ten, each a full 30ml eau de parfum, for <strong>$119.99</strong> — about $24 a bottle instead of $48. Mix women’s and men’s scents however you like. <a href=\"offer.html\">Build your set</a>."),
+  ("Are these full bottles or samples?",
+   "Full bottles. Every bottle in the set is a 30ml eau de parfum with a fine-mist sprayer — the same fragrance as our 100ml size. Not vials, not testers."),
+  ("Can I pick the same scent twice?",
+   "No — each set holds five different scents, one bottle of each. If you already have a favourite and want more of it, add extra bottles individually from its product page."),
+  ("Does shipping cost extra?",
+   "No. The Somehow Five ships free within the U.S., as does any order of $75 or more."),
+  ("Is it a subscription?",
+   "No. It’s a one-time purchase. You won’t be enrolled in anything or charged again."),
+  ("Does it make a good gift?",
+   "Yes. Every set arrives in our signature black gift box, and we never include prices in the package."),
+  ("Can I change my picks after ordering?",
+   "If your order hasn’t shipped, email {EMAIL} as soon as possible and we’ll do our best to update it. Once it ships we can’t change it — but our 30-day Scent Guarantee still applies."),
+  ("Can I combine it with a discount code?",
+   "The Somehow Five is already specially priced, so it can’t be combined with other promotions unless a promotion says otherwise."),
+ ]),
+ ("choosing", "Choosing a scent", [
+  ("How do I choose a fragrance I can’t smell?",
+   "Start with what you already like. Each product page lists the top, heart and base notes, an intensity rating, typical longevity and when it’s best worn. If you love fresh, clean scents, look at citrus, aquatic and aromatic families; if you prefer warm and cosy, look at vanilla, amber and woody ones. Not sure? The Somehow Five lets you try five at once, and our Scent Guarantee covers you if one isn’t right."),
+  ("What’s the difference between the women’s and men’s collections?",
+   "Mostly tradition. The women’s scents lean floral, fruity and gourmand; the men’s lean woody, aromatic and fresh. Fragrance has no rules — wear whichever you love."),
+  ("Should I choose 30ml or 100ml?",
+   "30ml (about 300 sprays) is ideal for trying a scent or rotating several. 100ml (about 1,000 sprays) is better value for a signature scent you wear every day."),
+  ("What do top, heart and base notes mean?",
+   "They describe how a fragrance changes on skin. Top notes are what you smell first, for 10–30 minutes. Heart notes come through after that and last a few hours. Base notes are the warm, lasting finish you’ll still notice at the end of the day."),
+ ]),
+ ("wear", "Wearing & caring", [
+  ("What concentration are your fragrances?",
+   "Every Somehow scent is an eau de parfum (EDP). EDPs contain more fragrance oil than an eau de toilette, so they last longer and project more."),
+  ("How long does the scent last on skin?",
+   "Most people get 6–12 hours, depending on the scent, skin type and climate. Each product page shows its estimated longevity."),
+  ("How should I apply it?",
+   "Spray 2–4 times on pulse points — neck, wrists, behind the ears — from about 15cm (6 inches) away. Don’t rub your wrists together; it breaks down the top notes. Applying to moisturised skin helps it last longer, and one spray on clothing adds trail."),
+  ("Are your fragrances copies of designer perfumes?",
+   "No. Every Somehow scent is an original composition. We’re not affiliated with, and don’t claim to replicate, any other brand."),
+  ("I have sensitive skin. Is it safe for me?",
+   "Fragrance contains aromatic compounds that can irritate some people. The full ingredient list is printed on each box. Patch-test on your inner arm first, and stop using it if irritation occurs. Don’t apply to broken skin, and keep away from eyes."),
+  ("How should I store my fragrance?",
+   "Keep it capped and away from sunlight, heat and humidity — a drawer or closet is ideal, a bathroom is not. Stored well, fragrance typically stays at its best for three years or more."),
+ ]),
+ ("orders", "Orders & payment", [
+  ("Which payment methods do you accept?",
+   "All major credit and debit cards, plus any digital wallets shown at checkout. Payments are processed by PCI-compliant providers over an encrypted connection; we never see or store your full card number."),
+  ("Can I cancel my order?",
+   "Email {EMAIL} within 2 hours of ordering and we’ll cancel it if it hasn’t been processed yet. After that, you can return it under our <a href=\"returns.html\">returns policy</a>."),
+  ("I didn’t receive a confirmation email.",
+   "Check your spam or promotions folder first. If it isn’t there, email {EMAIL} with the name and email used at checkout and we’ll confirm your order."),
+ ]),
+ ("shipping", "Shipping", [
+  ("When will my order ship?",
+   "Orders placed on business days ship within <strong>1–2 business days</strong>. You’ll get a tracking link by email as soon as it leaves our warehouse."),
+  ("How long does delivery take, and what does it cost?",
+   "Standard Ground takes 3–7 business days after dispatch and costs $6.95 — free on orders of $75+ and on The Somehow Five. Expedited Ground takes 2–4 business days for $14.95. See our <a href=\"shipping.html\">Shipping Policy</a> for details."),
+  ("Do you ship internationally?",
+   "Not yet — we ship within the United States only. Perfume is classed as a flammable liquid in transport, which limits air and international shipping."),
+  ("My tracking says delivered, but I can’t find it.",
+   "Check with neighbours and your building’s mail area, and give it 48 hours — carriers sometimes mark packages delivered early. If it still hasn’t appeared, email {EMAIL} within 14 days and we’ll open a claim with the carrier."),
+ ]),
+ ("returns", "Returns & guarantee", [
+  ("What if I don’t like a scent?",
+   "You’re covered by our 30-day Scent Guarantee. If you’ve opened a fragrance and it isn’t for you, contact us within 30 days of delivery for an exchange or a refund for that bottle, as long as it’s at least 70% full. It can be used once per customer, for up to two bottles per order. <a href=\"returns.html\">Read the full policy</a>."),
+  ("Can I return an unopened item?",
+   "Yes. Unopened items in their original sealed packaging can be returned within 30 days of delivery for a refund to your original payment method."),
+  ("How are bottles from The Somehow Five refunded?",
+   "Individual bottles from a set are refunded at the set’s per-bottle price of $24.00 ($119.99 ÷ 5). Unopened sets can be returned in full."),
+  ("My order arrived damaged or incorrect.",
+   "We’re sorry. Email {EMAIL} within 7 days of delivery with your order number and a photo, and we’ll replace it or refund you in full — including shipping."),
+ ]),
+]
 
-<h2>Our fragrances</h2>
-<details class="acc"><summary>What concentration are your fragrances?</summary><div class="acc-body">Every Somehow scent is an eau de parfum (EDP), which typically contains a higher percentage of fragrance oil than an eau de toilette and wears longer on skin.</div></details>
-<details class="acc"><summary>How long do they last?</summary><div class="acc-body">Most wearers get 6–12 hours depending on the scent, skin chemistry and climate. Each product page lists an estimated longevity. Applying to moisturized skin helps.</div></details>
-<details class="acc"><summary>Are your fragrances “dupes” of designer perfumes?</summary><div class="acc-body">No. Every Somehow scent is an original composition. We’re not affiliated with, and don’t claim to replicate, any other brand.</div></details>
-<details class="acc"><summary>Are they vegan and cruelty-free?</summary><div class="acc-body">Yes. We use no animal-derived ingredients and never test on animals. Our formulas are made without parabens and phthalates.</div></details>
-<details class="acc"><summary>I have sensitive skin. Is it safe for me?</summary><div class="acc-body">Fragrances contain aromatic compounds that can irritate some people. The full ingredient list is on each box. We recommend a patch test on your inner arm and discontinuing use if irritation occurs. Don’t apply to broken skin and keep away from eyes.</div></details>
-<details class="acc"><summary>How should I store my fragrance?</summary><div class="acc-body">Keep bottles capped, away from direct sunlight, heat and humidity — a drawer or closet is ideal, not the bathroom. Stored well, a fragrance typically stays beautiful for 3+ years.</div></details>
+def _slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60]
+_plain = lambda h: re.sub(r"<[^>]+>", "", h.replace("{EMAIL}", "care@somehowscents.com"))
+_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": _plain(a)}}
+    for _, _, qs in FAQ for q, a in qs]}
+FAQ_HEAD = '<script type="application/ld+json">' + json.dumps(_ld, ensure_ascii=False) + '</script>'
 
-<h2>Orders & shipping</h2>
-<details class="acc"><summary>When will my order ship?</summary><div class="acc-body">Orders placed on business days ship within 1–2 business days. You’ll get a tracking link by email. Full details on our <a href="shipping.html">Shipping page</a>.</div></details>
-<details class="acc"><summary>Do you ship internationally?</summary><div class="acc-body">Right now we ship within the United States only. Fragrance is regulated as a flammable good, which limits international and air shipping. We’re working on it.</div></details>
-<details class="acc"><summary>Can I cancel my order?</summary><div class="acc-body">Email us within 2 hours of ordering and we’ll cancel it if it hasn’t been processed. After that, you can return it under our returns policy.</div></details>
-<details class="acc"><summary>Is my payment secure?</summary><div class="acc-body">Yes. Payments are processed by PCI-compliant payment providers over encrypted connections. We never see or store your full card number.</div></details>
+_nav = "".join(f'<a href="#{k}" data-faq-cat="{k}">{t}<span>{len(qs)}</span></a>' for k, t, qs in FAQ)
+_secs = ""
+for k, t, qs in FAQ:
+    items = "".join(
+        f'<details class="acc acc--faq" id="{_slug(q)}"><summary><span class="q">{q}</span><i aria-hidden="true"></i></summary><div class="acc-body">{a}</div></details>'
+        for q, a in qs)
+    _secs += f'<section class="faq-sec" id="{k}" data-faq-sec><h2>{t}</h2>{items}</section>'
 
-<h2>Returns</h2>
-<details class="acc"><summary>What if I don’t like a scent?</summary><div class="acc-body">You’re covered by our 30-day scent guarantee. Read the full details on our <a href="returns.html">Returns & Refunds page</a>.</div></details>
-<details class="acc"><summary>My order arrived damaged.</summary><div class="acc-body">We’re sorry! Email {EMAIL} within 7 days of delivery with your order number and a photo, and we’ll send a replacement at no cost.</div></details>
+FAQ_BODY = f'''
+<div class="faq-layout">
+  <aside class="faq-nav">
+    <label class="faq-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="faq-q" placeholder="Search questions" aria-label="Search questions" autocomplete="off" /></label>
+    <nav aria-label="FAQ topics">{_nav}</nav>
+  </aside>
+  <div class="faq-main">
+    {_secs}
+    <p class="faq-empty" id="faq-empty" hidden>No questions match that search. Try another word, or <a href="contact.html">ask us directly</a>.</p>
+    <div class="faq-help">
+      <div><span class="eyebrow">Still curious?</span><h3>We’re here to help.</h3><p>Write to us and a real person will reply within 1–2 business days.</p></div>
+      <div class="faq-help-cta"><a class="btn btn--gold" href="contact.html">Contact us</a>{{EMAIL}}</div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {{
+  const input = document.getElementById("faq-q"), empty = document.getElementById("faq-empty");
+  const items = [...document.querySelectorAll(".acc--faq")], secs = [...document.querySelectorAll("[data-faq-sec]")];
+  const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+  input.addEventListener("input", () => {{
+    const words = norm(input.value).split(/\\s+/).filter(Boolean);
+    let shown = 0;
+    items.forEach((d) => {{
+      const hit = words.every((w) => norm(d.textContent).includes(w));
+      d.hidden = !hit; if (hit) shown++;
+      if (words.length && hit) d.open = norm(d.querySelector(".q").textContent).includes(words.join(" "));
+    }});
+    secs.forEach((s) => (s.hidden = !s.querySelector(".acc--faq:not([hidden])")));
+    empty.hidden = shown > 0;
+  }});
+  const openHash = () => {{ const el = location.hash && document.getElementById(location.hash.slice(1)); if (el && el.tagName === "DETAILS") {{ el.open = true; el.scrollIntoView({{ block: "center" }}); }} }};
+  openHash(); window.addEventListener("hashchange", openHash);
+  const links = [...document.querySelectorAll("[data-faq-cat]")];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {{ if (e.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.dataset.faqCat === e.target.id)); }}), {{ rootMargin: "-30% 0px -60% 0px" }});
+  secs.forEach((s) => io.observe(s));
+}})();
+</script>'''
 
-<p style="margin-top:40px">Still have a question? <a href="contact.html">Contact our team</a>.</p>
-""")
+page("faq", "FAQ", "Answers about The Somehow Five, choosing a scent, wear and care, shipping and our 30-day Scent Guarantee.",
+"Help Center", "Questions, <em class=\"it\">answered.</em>", FAQ_BODY,
+intro='<p class="lead">Everything you need to know about our fragrances, The Somehow Five, delivery and our 30-day Scent Guarantee.</p>',
+head=FAQ_HEAD, raw=True)
 
 # ---------------------------------------------------------------- SHIPPING
 page("shipping", "Shipping Policy", "Somehow Scents shipping times, rates and delivery information.",
