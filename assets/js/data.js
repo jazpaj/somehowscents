@@ -38,6 +38,25 @@ window.SH_CONFIG = {
   // Paste a checkout URL (Shopify cart permalink, Stripe Payment Link, etc.)
   // Leave empty to show the "checkout not connected" notice.
   checkoutUrl: "",
+  expeditedShipping: 14.95,
+
+  // ---- Shopify (recommended way to take payment) ----
+  // checkout.html collects contact + delivery details, then hands the cart to
+  // Shopify's secure hosted payment page. Card details are never typed on this site.
+  // 1. In Shopify, install the free "Headless" sales channel and copy its
+  //    PUBLIC Storefront API access token (cart/checkout permissions enabled).
+  // 2. Paste your store domain and that public token below.
+  // 3. Map each product/size to its Shopify variant ID (the number in the admin URL).
+  //    "five" is a single Shopify product for The Somehow Five priced at $119.99.
+  shopify: {
+    domain: "",            // e.g. "somehow-scents.myshopify.com"
+    storefrontToken: "",   // public Storefront API token (safe to expose; NOT the Admin token)
+    variants: {
+      // "somehow-familiar|30": "44012345678901",
+      // "somehow-familiar|100": "44012345678902",
+      // "five": "44012345679999",
+    },
+  },
 
   // ---- Reviews ----
   // Only add REAL, verified customer reviews here. The reviews section

@@ -242,9 +242,7 @@
 
   function checkout() {
     if (!cart.items.length) return;
-    track("InitiateCheckout", { value: cart.subtotal(), currency: C.currency, num_items: cart.count() });
-    if (C.checkoutUrl) { window.location.href = C.checkoutUrl; return; }
-    $$(".checkout-notice").forEach((n) => n.classList.add("show"));
+    window.location.href = "checkout.html"; // InitiateCheckout fires on the checkout page
   }
 
   /* ---------------- Drawer + toast ---------------- */
@@ -384,7 +382,6 @@
         <div class="totals-slot"></div>
         <button class="btn btn--block btn--gold" data-checkout style="margin-top:16px">${ICON.lock} Secure Checkout</button>
         <a class="small center" href="cart.html" style="display:block;margin-top:12px;text-decoration:underline">View full bag</a>
-        <div class="notice checkout-notice">Checkout isn’t connected yet. Add your Shopify or Stripe checkout link in <code>assets/js/data.js → checkoutUrl</code>.</div>
       </div>
     </aside>
     <div class="toast" role="status" aria-live="polite"></div>`;
