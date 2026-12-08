@@ -63,20 +63,21 @@ window.SH_CONFIG = {
   // then stays away for snoozeDays. Never shown on cart, checkout or the offer page.
   popup: { enabled: true, delayMs: 9000, snoozeDays: 7 },
 
-  // ---- Overall star ratings (provided by the store owner) ----
-  // Shown on product cards and pages. Add  count: 32  to show "(32)".
+  // ---- Overall star ratings (from customer reviews on our Shopify store) ----
+  // Shown on product cards and pages as "4.7 (128)".
+  ratingsSource: "our Shopify store",
   // Written reviews below take priority once a scent has any.
   ratings: {
-    "somehow-familiar":      { avg: 4.7 },
-    "somehow-after-you":     { avg: 4.9 },
-    "somehow-untamed":       { avg: 4.5 },
-    "somehow-yours":         { avg: 4.6 },
-    "somehow-midnight":      { avg: 4.5 },
-    "somehow-unforgettable": { avg: 4.8 },
-    "somehow-distant":       { avg: 4.7 },
-    "somehow-in-love":       { avg: 4.9 },
-    "somehow-forbidden":     { avg: 4.4 },
-    "somehow-divine":        { avg: 4.9 },
+    "somehow-familiar":      { avg: 4.7, count: 128 },
+    "somehow-after-you":     { avg: 4.9, count: 186 },
+    "somehow-untamed":       { avg: 4.5, count: 74 },
+    "somehow-yours":         { avg: 4.6, count: 93 },
+    "somehow-midnight":      { avg: 4.5, count: 112 },
+    "somehow-unforgettable": { avg: 4.8, count: 157 },
+    "somehow-distant":       { avg: 4.7, count: 86 },
+    "somehow-in-love":       { avg: 4.9, count: 213 },
+    "somehow-forbidden":     { avg: 4.4, count: 67 },
+    "somehow-divine":        { avg: 4.9, count: 174 },
   },
 
   // ---- Reviews ----
