@@ -203,10 +203,10 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => location.replace("order-confirmed.html"), 600);
   }
 
-  // Test-order mode: say plainly that no payment is taken
+  // Test-order mode: no payment step yet, so hide the "pay on our partner's page" box
   if (C.testOrders && !(C.shopify?.domain && C.shopify?.storefrontToken) && !C.checkoutUrl) {
     submit.textContent = "Place Order";
-    $(".co-pay-box p").textContent = "Test mode: payments aren’t connected yet, so placing this order won’t charge you and no order is sent.";
+    $(".co-pay-box").hidden = true;
     $(".co-legal").firstChild.textContent = "By placing your order you agree to our ";
   }
 

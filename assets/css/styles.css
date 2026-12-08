@@ -1059,3 +1059,5 @@ html.popup-lock { overflow: hidden; }
   .oc-grid { grid-template-columns: minmax(0, 1fr); }
   .oc-card { padding: 22px; }
 }
+
+.co-pay-box[hidden] { display: none; }
