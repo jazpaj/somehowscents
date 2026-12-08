@@ -26,6 +26,20 @@
     <article class="wrap narrow prose">
 
 <p>Questions about a scent, an order or a return? Our team answers every message personally, usually within one business day (Monday–Friday, 9am–5pm ET).</p>
+<section class="track-card" id="track" aria-labelledby="track-h">
+  <h2 id="track-h">Track your order</h2>
+  <p>Enter the tracking number from your shipping email and we’ll open the carrier’s tracking page.</p>
+  <form class="form track-form" id="track-form" novalidate>
+    <div class="track-row">
+      <label>Tracking number<input name="tn" id="track-tn" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 9400 1000 0000 0000 0000 00" aria-describedby="track-note"/></label>
+      <label>Carrier<select name="carrier" id="track-carrier"><option value="auto">Detect automatically</option><option value="usps">USPS</option><option value="ups">UPS</option><option value="fedex">FedEx</option><option value="dhl">DHL Express</option></select></label>
+      <button class="btn btn--gold" type="submit">Track</button>
+    </div>
+    <p class="notice" id="track-note" role="status"></p>
+  </form>
+  <p class="small track-help">No tracking number yet? Orders ship within 1–2 business days, and tracking can take up to 24 hours to show activity. <a href="#contact-form">Ask us about your order</a>.</p>
+</section>
+<script src="assets/js/track.js?v=2" defer></script>
 <div class="callout">
   <strong>Email:</strong> <a data-cfg-mail="supportEmail" href="mailto:care@somehowscents.com">care@somehowscents.com</a><br/>
   <strong>Mailing address:</strong> <span data-cfg="legalName">[Your Company Legal Name, LLC]</span>, <span data-cfg="address">[Business Address]</span><br/>

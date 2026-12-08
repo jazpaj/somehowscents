@@ -79,6 +79,20 @@ page("about", "Our Story", "The story behind Somehow Scents — modern luxury fr
 page("contact", "Contact Us", "Get in touch with the Somehow Scents care team.",
 "Client Care", "We’re here to <em class=\"it\">help.</em>", """
 <p>Questions about a scent, an order or a return? Our team answers every message personally, usually within one business day (Monday–Friday, 9am–5pm ET).</p>
+<section class="track-card" id="track" aria-labelledby="track-h">
+  <h2 id="track-h">Track your order</h2>
+  <p>Enter the tracking number from your shipping email and we’ll open the carrier’s tracking page.</p>
+  <form class="form track-form" id="track-form" novalidate>
+    <div class="track-row">
+      <label>Tracking number<input name="tn" id="track-tn" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 9400 1000 0000 0000 0000 00" aria-describedby="track-note"/></label>
+      <label>Carrier<select name="carrier" id="track-carrier"><option value="auto">Detect automatically</option><option value="usps">USPS</option><option value="ups">UPS</option><option value="fedex">FedEx</option><option value="dhl">DHL Express</option></select></label>
+      <button class="btn btn--gold" type="submit">Track</button>
+    </div>
+    <p class="notice" id="track-note" role="status"></p>
+  </form>
+  <p class="small track-help">No tracking number yet? Orders ship within 1–2 business days, and tracking can take up to 24 hours to show activity. <a href="#contact-form">Ask us about your order</a>.</p>
+</section>
+<script src="assets/js/track.js?v=2" defer></script>
 <div class="callout">
   <strong>Email:</strong> {EMAIL}<br/>
   <strong>Mailing address:</strong> {LEGAL}, {ADDR}<br/>
@@ -96,6 +110,7 @@ page("contact", "Contact Us", "Get in touch with the Somehow Scents care team.",
   </label>
   <label>Message<textarea name="message" required></textarea></label>
   <div><button class="btn btn--gold" type="submit">Send Message</button></div>
+  <p class="notice show" id="contact-note" role="status" hidden></p>
   <p class="small">By submitting, you agree that we may use your details to respond to you, as described in our <a href="privacy.html">Privacy Policy</a>.</p>
 </form>
 <script>
@@ -106,6 +121,10 @@ page("contact", "Contact Us", "Get in touch with the Somehow Scents care team.",
     var subject = "[" + f.get("topic") + "] " + (f.get("order") ? "Order " + f.get("order") + " — " : "") + f.get("name");
     var body = f.get("message") + "\\n\\n— " + f.get("name") + " (" + f.get("email") + ")";
     location.href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    // Phones without a mail app set up do nothing on mailto, so always say what happened
+    var note = document.getElementById("contact-note");
+    note.innerHTML = "Your email app should now open with your message ready to send. If it doesn’t, email us at <a href=\\"mailto:" + to + "\\" style=\\"border-bottom:1px solid\\">" + to + "</a>.";
+    note.hidden = false;
   });
 </script>
 """)
