@@ -69,7 +69,7 @@
       ? `<stop offset="0" stop-color="#59554f"/><stop offset=".3" stop-color="#ccb689"/><stop offset=".55" stop-color="#e9d9b8"/><stop offset=".8" stop-color="#a9905e"/><stop offset="1" stop-color="#4d4a45"/>`
       : `<stop offset="0" stop-color="#050505"/><stop offset=".35" stop-color="#2b2b2b"/><stop offset=".6" stop-color="#3d3d3d"/><stop offset="1" stop-color="#050505"/>`;
     const text = full
-      ? `<text x="60" y="80" text-anchor="middle" font-family="Bodoni Moda, Didot, Georgia, serif" font-size="6" fill="${sub}">SomehowScents™</text>
+      ? `<text x="60" y="80" text-anchor="middle" font-family="Bodoni Moda, Didot, Georgia, serif" font-size="6" fill="${sub}">Somehow Scents™</text>
          <text x="60" y="103" text-anchor="middle" font-family="Bodoni Moda, Didot, Georgia, serif" font-size="9.5" letter-spacing="1.2" fill="${ink}">SOMEHOW</text>
          <text x="60" y="116" text-anchor="middle" font-family="Bodoni Moda, Didot, Georgia, serif" font-size="${fs.toFixed(1)}" letter-spacing="1" fill="${ink}">${esc(name)}</text>
          <text x="60" y="140" text-anchor="middle" font-family="Jost, Arial, sans-serif" font-size="3.8" letter-spacing="1.3" fill="${sub}">EAU DE PARFUM</text>
@@ -259,7 +259,7 @@
   }
 
   /* ---------------- Layout: header + footer ---------------- */
-  const logo = (cls = "") => `<a class="logo ${cls}" href="index.html" aria-label="Somehow Scents home"><img class="logo-mark" src="somehowscents-assets/logo/logo-mark.webp" alt="" width="171" height="240" /><img class="logo-word" src="somehowscents-assets/logo/logo-wordmark.webp" alt="SomehowScents" width="828" height="110" /></a>`;
+  const logo = (cls = "") => `<a class="logo ${cls}" href="index.html" aria-label="Somehow Scents home"><img class="logo-mark" src="somehowscents-assets/logo/logo-mark.webp" alt="" width="171" height="240" /><img class="logo-word" src="somehowscents-assets/logo/logo-wordmark.webp?v=2" alt="Somehow Scents" width="854" height="110" /></a>`;
 
   function header(variant) {
     const here = location.pathname.split("/").pop() || "index.html";
@@ -324,7 +324,7 @@
       </svg>
       <div class="wrap foot-main">
         <div class="foot-brand">
-          <a class="foot-logo" href="index.html"><img src="somehowscents-assets/logo/logo-full.webp" alt="SomehowScents" width="720" height="481" loading="lazy" /></a>
+          <a class="foot-logo" href="index.html"><img src="somehowscents-assets/logo/logo-full.webp?v=2" alt="Somehow Scents" width="744" height="481" loading="lazy" /></a>
           <p>Luxury fragrances for everyday moments and lasting impressions.</p>
           <div class="socials">
             <a href="${s.instagram}" aria-label="Instagram" target="_blank" rel="noopener">${ICON.instagram}</a>
@@ -363,7 +363,7 @@
       </div>
       <div class="wrap">
         <div class="foot-bottom">
-          <div>© ${y} Somehowscents.com. All rights reserved.</div>
+          <div>© ${y} Somehow Scents. All rights reserved.</div>
           <nav class="legal-links" aria-label="Legal">
             <a href="terms.html">Terms of Service</a>
             <a href="privacy.html">Privacy Policy</a>
@@ -455,7 +455,7 @@
   function giftBox(ids) {
     if (C.images.giftbox) return `<img class="giftbox-photo" src="${C.images.giftbox}" alt="The Somehow Five gift box with five 30ml fragrances" loading="lazy" />`;
     return `<div class="giftbox">
-      <div class="gb-lid"><span class="gb-s">S</span><span class="gb-word">SomehowScents™</span></div>
+      <div class="gb-lid"><span class="gb-s">S</span><span class="gb-word">Somehow Scents™</span></div>
       <div class="gb-tray">${ids.map((id) => bottle(byId[id], { label: false })).join("")}</div>
     </div>`;
   }
