@@ -66,7 +66,7 @@
             <span class="pdp-count" id="pdp-count" aria-hidden="true">1 / ${gallery.length}</span>
           </div>
           <div class="pdp-thumbs" role="group" aria-label="Choose a photo">
-            ${gallery.map((g, i) => `<button type="button" class="pdp-thumb" data-i="${i}" aria-label="Show photo ${i + 1} of ${gallery.length}" aria-pressed="${i === 0}"><img src="${g.src}" alt="" loading="lazy" decoding="async" /></button>`).join("")}
+            ${gallery.map((g, i) => `<button type="button" class="pdp-thumb" data-i="${i}" aria-label="Show photo ${i + 1} of ${gallery.length}" aria-pressed="${i === 0}"><img src="${g.src}" alt="" decoding="async" /></button>`).join("")}
           </div>
         </div>` : `<div class="pdp-media">${tileScene(p)}</div>`}
         <div>

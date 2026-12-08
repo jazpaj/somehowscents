@@ -189,7 +189,14 @@ window.SH_PRODUCTS = [
     palette: ["#3b3734", "#121110"], cap: "black", bestseller: true,
   },
   {
-    id: "somehow-untamed", image: "somehowscents-assets/somehow-untamed.webp?v=2", square: true, keys: "Smoky • Woody • Spicy", name: "Somehow Untamed", gender: "men", family: "Smoky Woody",
+    id: "somehow-untamed", image: "somehowscents-assets/somehow-untamed.webp?v=2", square: true,
+    gallery: [
+      { src: "somehowscents-assets/products/somehow-untamed-angled.webp", alt: "Somehow Untamed bottle lying at an angle on a warm clay background" },
+      { src: "somehowscents-assets/products/somehow-untamed-open.webp", alt: "Somehow Untamed with its black cap off, showing the gold spray nozzle" },
+      { src: "somehowscents-assets/products/somehow-untamed-label.webp", alt: "Close-up of the black and gold Somehow Untamed label: Eau de Parfum for men, 30 mL" },
+      { src: "somehowscents-assets/products/somehow-untamed-three-quarter.webp", alt: "Somehow Untamed bottle from a three-quarter angle" },
+    ],
+    keys: "Smoky • Woody • Spicy", name: "Somehow Untamed", gender: "men", family: "Smoky Woody",
     tagline: "What’s left after the fire.", mood: "Warm, rugged, grounded.",
     description: "Birch smoke and pink peppercorn smoulder over guaiac wood and a soft amber glow. Fireside warmth with a polished edge — strength without the noise.",
     notes: { top: ["Pink Peppercorn", "Elemi"], heart: ["Birch Smoke", "Guaiac Wood"], base: ["Vetiver", "Amber", "Labdanum"] },
