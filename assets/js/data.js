@@ -50,7 +50,7 @@ window.SH_CONFIG = {
   // While empty, the site uses its built-in illustrated artwork.
   images: {
     // All photography lives in /somehowscents-assets
-    heroPhoto: "somehowscents-assets/hero-familiar-after-you.webp", // full hero image (bottles on the right)
+    heroPhoto: "somehowscents-assets/hero-familiar-after-you.webp?v=2", // full hero image (bottles on the right)
     hero: "somehowscents-assets/stone-background.webp",      // fallback hero backdrop
     satin: "somehowscents-assets/satin-background.webp",     // bundle bar / promo backdrop
     men: "somehowscents-assets/men-lifestyle.webp",          // "For Men" tile
