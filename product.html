@@ -64,7 +64,7 @@
           <span class="eyebrow">${esc(p.family)} · Eau de Parfum</span>
           <h1>${esc(p.name)}</h1>
           <div class="tagline">${esc(p.tagline)}</div>
-          ${(() => { const r = SH.ratingFor(p.id); return `<a class="pdp-rating" href="#pdp-reviews">${SH.stars(r.avg, { count: r.count, empty: "No reviews yet" })}</a>`; })()}
+          ${(() => { const r = SH.ratingFor(p.id); return `<div class="pdp-rating">${SH.stars(r.avg, { count: r.count, empty: "No reviews yet" })}</div>`; })()}
           <p>${esc(p.description)}</p>
           <div class="price" id="price">${money(C.sizes[0].price)}</div>
 
@@ -109,8 +109,6 @@
             <details class="acc"><summary>Shipping & Returns</summary><div class="acc-body">Free U.S. shipping on orders over $${C.freeShippingThreshold}. Ships in 1–2 business days. Not in love? Our 30-day scent guarantee has you covered — see <a href="returns.html" style="border-bottom:1px solid">Returns</a>.</div></details>
           </div>
         </div>`;
-
-      document.querySelector(".pdp-rating").addEventListener("click", () => { document.getElementById("pdp-reviews").open = true; });
 
       const priceEl = document.getElementById("price");
       const update = () => {

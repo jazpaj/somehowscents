@@ -960,7 +960,6 @@ body { overflow-x: clip; }
 .stars--sm .stars-track svg { width: 12px; height: 12px; }
 .card-rating { margin-top: 2px; }
 .pdp-rating { display: inline-flex; margin: -6px 0 18px; }
-.pdp-rating:hover .stars-count { text-decoration: underline; text-underline-offset: 3px; }
 .pdp-review { padding: 14px 0; border-bottom: 1px solid var(--line); }
 .pdp-review:last-child { border-bottom: 0; }
 .pdp-review p { margin: 8px 0 4px; }
