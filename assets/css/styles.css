@@ -1109,3 +1109,13 @@ html.popup-lock { overflow: hidden; }
     .pdp-gallery { width: min(100%, max(380px, calc((100dvh - 187px) / 1.2))); }
   }
 }
+
+/* Form dropdowns (Contact page): same custom chevron as checkout, equal field heights */
+.form input:not([type="checkbox"]):not([type="radio"]), .form select { height: 52px; }
+.form select {
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a857c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 16px center / 16px no-repeat;
+  padding: 0 46px 0 14px;
+}
+.form input:focus, .form textarea:focus, .form select:focus { outline: 0; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,176,127,.22); }
+.track-row .btn { height: 52px; min-height: 0; }
