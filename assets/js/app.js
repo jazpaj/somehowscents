@@ -16,6 +16,8 @@
 
   /* ---------------- Tracking hook (Meta / TikTok / GA) ---------------- */
   function track(event, data = {}) {
+    // Privacy Policy promise: no ad events for browsers sending Global Privacy Control
+    if (navigator.globalPrivacyControl) return;
     try {
       if (window.fbq) window.fbq("track", event, data);
       if (window.ttq) window.ttq.track(event, data);

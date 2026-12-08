@@ -14,7 +14,7 @@ window.SH_CONFIG = {
   supportEmail: "care@somehowscents.com",
   privacyEmail: "privacy@somehowscents.com",
   governingState: "[State]",
-  policyUpdated: "December 8, 2026",
+  policyUpdated: "December 9, 2026",
 
   currency: "USD",
   freeShippingThreshold: 75,

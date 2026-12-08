@@ -11,7 +11,7 @@ T = {
   "{EMAIL}": '<a data-cfg-mail="supportEmail" href="mailto:care@somehowscents.com">care@somehowscents.com</a>',
   "{PEMAIL}": '<a data-cfg-mail="privacyEmail" href="mailto:privacy@somehowscents.com">privacy@somehowscents.com</a>',
   "{STATE}": '<span data-cfg="governingState">[State]</span>',
-  "{UPDATED}": '<span data-cfg="policyUpdated">December 8, 2026</span>',
+  "{UPDATED}": '<span data-cfg="policyUpdated">December 9, 2026</span>',
 }
 
 def page(slug, title, desc, eyebrow, h1, body, intro="", head="", raw=False):
@@ -90,7 +90,7 @@ page("contact", "Contact Us", "Get in touch with the Somehow Scents care team.",
     </div>
     <p class="notice" id="track-note" role="status"></p>
   </form>
-  <p class="small track-help">No tracking number yet? Orders ship within 1–2 business days, and tracking can take up to 24 hours to show activity. <a href="#contact-form">Ask us about your order</a>.</p>
+  <p class="small track-help">No tracking number yet? We dispatch orders in 1–2 business days, and the carrier’s tracking may need a day before it shows movement. <a href="#contact-form">Ask us about your order</a>.</p>
 </section>
 <script src="assets/js/track.js?v=2" defer></script>
 <div class="callout">
@@ -172,37 +172,37 @@ FAQ = [
   ("Are your fragrances copies of designer perfumes?",
    "No. Every Somehow scent is an original composition. We’re not affiliated with, and don’t claim to replicate, any other brand."),
   ("I have sensitive skin. Is it safe for me?",
-   "Fragrance contains aromatic compounds that can irritate some people. The full ingredient list is printed on each box. Patch-test on your inner arm first, and stop using it if irritation occurs. Don’t apply to broken skin, and keep away from eyes."),
+   "Fragrance contains aromatic compounds that can irritate some people. The full ingredient list is on the packaging. Patch-test on your inner arm first, and stop using it if irritation occurs. Don’t apply to broken skin, and keep away from eyes."),
   ("How should I store my fragrance?",
    "Keep it capped and away from sunlight, heat and humidity — a drawer or closet is ideal, a bathroom is not. Stored well, fragrance typically stays at its best for three years or more."),
  ]),
  ("orders", "Orders & payment", [
   ("Which payment methods do you accept?",
-   "All major credit and debit cards, plus any digital wallets shown at checkout. Payments are processed by PCI-compliant providers over an encrypted connection; we never see or store your full card number."),
+   "Most major credit and debit cards, along with whichever digital wallets appear at checkout. Payments are processed by PCI-compliant providers over an encrypted connection; we never see or store your full card number."),
   ("Can I cancel my order?",
-   "Email {EMAIL} within 2 hours of ordering and we’ll cancel it if it hasn’t been processed yet. After that, you can return it under our <a href=\"returns.html\">returns policy</a>."),
+   "Email {EMAIL} within 2 hours of ordering. If it hasn’t been processed yet, we’ll cancel it and refund you in full. After that, it ships as normal and you can send it back under our <a href=\"returns.html\">returns policy</a>."),
   ("I didn’t receive a confirmation email.",
    "Check your spam or promotions folder first. If it isn’t there, email {EMAIL} with the name and email used at checkout and we’ll confirm your order."),
  ]),
  ("shipping", "Shipping", [
   ("When will my order ship?",
-   "Orders placed on business days ship within <strong>1–2 business days</strong>. You’ll get a tracking link by email as soon as it leaves our warehouse."),
+   "We dispatch orders in <strong>1–2 business days</strong> (Monday to Friday, excluding federal holidays). As soon as your parcel is on its way, we email you a tracking link."),
   ("How long does delivery take, and what does it cost?",
    "Standard Ground takes 3–7 business days after dispatch and costs $6.95 — free on orders of $75+ and on The Somehow Five. Expedited Ground takes 2–4 business days for $14.95. See our <a href=\"shipping.html\">Shipping Policy</a> for details."),
   ("Do you ship internationally?",
-   "Not yet — we ship within the United States only. Perfume is classed as a flammable liquid in transport, which limits air and international shipping."),
-  ("My tracking says delivered, but I can’t find it.",
-   "Check with neighbours and your building’s mail area, and give it 48 hours — carriers sometimes mark packages delivered early. If it still hasn’t appeared, email {EMAIL} within 14 days and we’ll open a claim with the carrier."),
+   "Not yet — for now we deliver to U.S. addresses only. Perfume is classed as a flammable liquid in transport, which limits air and international shipping."),
+  ("Tracking says delivered, but there’s no parcel.",
+   "Ask your neighbours, check your building’s mail room, then give it 48 hours — carriers sometimes scan parcels as delivered a little early. Still missing? Email {EMAIL} no later than 14 days after the delivery date and we’ll file a claim with the carrier."),
  ]),
  ("returns", "Returns & guarantee", [
   ("What if I don’t like a scent?",
    "You’re covered by our 30-day Scent Guarantee. If you’ve opened a fragrance and it isn’t for you, contact us within 30 days of delivery for an exchange or a refund for that bottle, as long as it’s at least 70% full. It can be used once per customer, for up to two bottles per order. <a href=\"returns.html\">Read the full policy</a>."),
   ("Can I return an unopened item?",
-   "Yes. Unopened items in their original sealed packaging can be returned within 30 days of delivery for a refund to your original payment method."),
+   "Yes. Sealed, unused items can be returned for 30 days from the day they arrive, and we’ll refund what you paid for them to the card or wallet you used."),
   ("How are bottles from The Somehow Five refunded?",
    "Individual bottles from a set are refunded at the set’s per-bottle price of $24.00 ($119.99 ÷ 5). Unopened sets can be returned in full."),
   ("My order arrived damaged or incorrect.",
-   "We’re sorry. Email {EMAIL} within 7 days of delivery with your order number and a photo, and we’ll replace it or refund you in full — including shipping."),
+   "We’re sorry. Email {EMAIL} no later than 7 days after delivery. Tell us your order number and attach a picture, and we’ll replace the item free — or refund it in full, shipping included, if you’d rather."),
  ]),
 ]
 
@@ -269,7 +269,7 @@ head=FAQ_HEAD, raw=True)
 page("shipping", "Shipping Policy", "Somehow Scents shipping times, rates and delivery information.",
 "Policies", "Shipping <em class=\"it\">policy.</em>", """
 <h2>Processing time</h2>
-<p>Orders are processed and shipped within <strong>1–2 business days</strong> (Monday–Friday, excluding U.S. federal holidays). Orders placed after 12pm ET on a Friday, or over a weekend, begin processing the next business day. During launches, holidays and major promotions, processing may take up to 4 business days; we’ll post a notice on the site when that’s the case.</p>
+<p>We pack and dispatch orders in <strong>1–2 business days</strong>. Business days are Monday to Friday, not counting U.S. federal holidays. An order placed after 12pm ET on a Friday, or at the weekend, is picked up on the following Monday (or the next business day after a holiday). Around launches, holidays and big promotions this can stretch to 4 business days — when it does, we’ll say so on the site.</p>
 
 <h2>Rates & delivery estimates</h2>
 <table>
@@ -277,7 +277,8 @@ page("shipping", "Shipping Policy", "Somehow Scents shipping times, rates and de
   <tr><td>Standard Ground</td><td>3–7 business days</td><td>$6.95 — or <strong>free</strong> on orders of $75+ and on The Somehow Five</td></tr>
   <tr><td>Expedited Ground</td><td>2–4 business days</td><td>$14.95</td></tr>
 </table>
-<p class="small">*Delivery estimates begin once your order ships and are provided by the carrier; they aren’t guaranteed. Weather, carrier volume and remote addresses can cause delays outside our control.</p>
+<p class="small">*Estimates start from dispatch, come from the carrier and aren’t guaranteed. Weather, carrier volume and remote addresses can add time that’s outside our control.</p>
+<p>Sales tax, where it applies, is calculated at checkout and shown before you pay.</p>
 
 <h2>Where we ship</h2>
 <p>We currently ship to all 50 U.S. states, Washington D.C., and U.S. territories where ground service is available. Because perfume contains alcohol and is classified as a flammable liquid in transport, it must travel by ground. As a result:</p>
@@ -288,25 +289,28 @@ page("shipping", "Shipping Policy", "Somehow Scents shipping times, rates and de
 </ul>
 
 <h2>Tracking</h2>
-<p>You’ll receive a confirmation email when your order is placed and a shipping email with tracking once it leaves our warehouse. Tracking can take up to 24 hours to show activity.</p>
+<p>We email you an order confirmation at checkout, then a second email with your tracking number once the parcel is on its way. The carrier’s tracking may need a day before it shows movement. You can also follow your parcel from our <a href="contact.html#track">order tracking</a> tool.</p>
+
+<h2>Changing or cancelling an order</h2>
+<p>We start packing quickly, so email {EMAIL} within <strong>2 hours</strong> of ordering if you need to cancel or change something. We’ll do it if your order hasn’t been processed yet. Once it has shipped, it can’t be changed — but you can still return it under our <a href="returns.html">Returns policy</a>.</p>
 
 <h2>Address accuracy</h2>
-<p>Please double-check your shipping address at checkout. If you notice an error, email {EMAIL} as soon as possible — we can update it only before the order ships. We aren’t responsible for orders delivered to an incorrect address provided at checkout; returned-to-sender packages can be reshipped once the shipping fee is paid again.</p>
+<p>Please check your delivery address carefully before paying. If you spot a mistake, email {EMAIL} straight away; we can correct it up until the order ships. We can’t be responsible for parcels delivered to an incorrect address entered at checkout. If a parcel comes back to us as undeliverable, we can send it out again once the shipping cost is paid a second time.</p>
 
 <h2>Lost, stolen or delayed packages</h2>
-<p>If tracking shows your package was delivered but you can’t find it, please check with neighbors and your building’s mail area, and wait 48 hours — carriers sometimes mark packages delivered early. If it still hasn’t turned up, contact us within <strong>14 days</strong> of the delivery date and we’ll open a claim with the carrier and work with you on a resolution. Risk of loss passes to you when the carrier delivers your order to the address you provided.</p>
+<p>Tracking says “delivered” but there’s no parcel? Check with neighbours and your building’s mail room, then give it 48 hours — carriers sometimes scan parcels as delivered a little early. If it still hasn’t appeared, contact us no later than <strong>14 days</strong> after the delivery date. We’ll file a claim with the carrier and work with you on a fair resolution. Risk of loss passes to you once the carrier delivers to the address you gave us.</p>
 
 <h2>Damaged in transit</h2>
-<p>Fragrance is glass. If anything arrives broken or leaking, email {EMAIL} within <strong>7 days</strong> of delivery with your order number and a photo of the item and packaging. We’ll send a replacement at no charge.</p>
+<p>Our bottles are glass, and accidents happen. If something arrives broken or leaking, email {EMAIL} no later than <strong>7 days</strong> after delivery. Include your order number plus a photo of the item and the box it came in. We’ll send a replacement free of charge, or refund you in full if you prefer.</p>
 """ + UPD)
 
 # ---------------------------------------------------------------- RETURNS
 page("returns", "Returns & Refunds", "The Somehow Scents 30-day scent guarantee, returns, exchanges and refund policy.",
 "Policies", "Returns & <em class=\"it\">refunds.</em>", """
-<div class="callout"><strong>The short version:</strong> You have 30 days from delivery to return unopened items for a full refund, or to use our one-time Scent Guarantee on an opened fragrance you don’t love.</div>
+<div class="callout"><strong>The short version:</strong> Unopened items can come back within 30 days of arriving for a full refund of what you paid for them, or to use our one-time Scent Guarantee on an opened fragrance you don’t love.</div>
 
 <h2>Unopened items</h2>
-<p>Unused items in their original sealed packaging may be returned within <strong>30 days of delivery</strong> for a refund to the original payment method, minus original shipping charges (if any).</p>
+<p>Unused items still in their original sealed packaging can be returned for <strong>30 days</strong> from the day they’re delivered. We refund the full price you paid for the item to the card or wallet you used. Original shipping charges aren’t refunded unless the return is because of our mistake.</p>
 
 <h2>The 30-day Scent Guarantee (opened items)</h2>
 <p>Choosing a fragrance online is personal, so we let you try it. If you’ve opened a fragrance and it isn’t right for you, contact us within 30 days of delivery and we’ll offer an exchange for a different scent or a refund for that item, provided:</p>
@@ -333,14 +337,17 @@ page("returns", "Returns & Refunds", "The Somehow Scents 30-day scent guarantee,
 <p>For some Scent Guarantee claims, we may simply ask for a photo of the bottle instead of requiring you to ship it back.</p>
 
 <h2>Refund timing</h2>
-<p>Once we receive and inspect your return (or approve a photo-based claim), we’ll email you and issue your refund within <strong>5 business days</strong> to your original payment method. Your bank may take an additional 3–10 business days to post it.</p>
+<p>When your return arrives and has been checked (or we’ve approved a photo-based claim), we’ll email you and send the refund within <strong>5 business days</strong>, back to the card or wallet you paid with. Banks can take a further 3–10 business days to show it on your statement.</p>
+
+<h2>Cancelling an order</h2>
+<p>Need to cancel? Email {EMAIL} within 2 hours of ordering. If the order hasn’t been processed yet, we’ll cancel it and refund you in full. After that, it ships as normal and you can return it under this policy.</p>
 
 <h2>Damaged or incorrect items</h2>
-<p>If your order arrives damaged, defective or incorrect, email us within 7 days of delivery with photos. We’ll replace it or refund you in full, including shipping, and cover return costs.</p>
+<p>If your order turns up damaged, faulty or not what you ordered, let us know no later than 7 days after delivery and attach photos. We’ll send a replacement, or refund you in full including shipping if you prefer, and we’ll cover any return postage.</p>
 
 <h2>Items that can’t be returned</h2>
 <ul>
-  <li>Gift cards</li>
+  <li>Gift cards (if we offer them)</li>
   <li>Items marked “Final Sale” at the time of purchase</li>
   <li>Items purchased from unauthorized resellers</li>
   <li>Opened items outside the Scent Guarantee terms above</li>
@@ -374,7 +381,7 @@ page("terms", "Terms of Service", "The terms that govern use of somehowscents.co
 <p>All Somehow fragrances are original compositions. Any reference to a mood, style or fragrance family is descriptive and does not imply affiliation with or endorsement by any other brand.</p>
 
 <h2 id="t4">4. Pricing & availability</h2>
-<p>Prices are in U.S. dollars and don’t include taxes or shipping unless stated. Prices, products and promotions can change at any time. “Compare” or “value” amounts reflect the sum of our own individual list prices for the same items. If a product is listed at an incorrect price because of an error, we may cancel orders at that price — we’ll notify you and refund any amount charged.</p>
+<p>Prices are in U.S. dollars and don’t include taxes or shipping unless stated. Applicable sales tax is calculated at checkout. Prices, products and promotions can change at any time. “Compare” or “value” amounts reflect the sum of our own individual list prices for the same items. If a product is listed at an incorrect price because of an error, we may cancel orders at that price — we’ll notify you and refund any amount charged.</p>
 
 <h2 id="t5">5. Orders</h2>
 <p>Your order is an offer to buy. Your confirmation email confirms we received it — not that we accepted it. We accept your order when we ship it. We may limit quantities, or refuse or cancel any order (for example, for suspected fraud, resale activity, pricing errors or stock issues). If we cancel after charging you, we’ll refund you in full.</p>
@@ -388,16 +395,16 @@ page("terms", "Terms of Service", "The terms that govern use of somehowscents.co
 <p>We accept the payment methods shown at checkout. Payments are handled by third-party processors under their own terms; we don’t store full card numbers. You authorize us and our processors to charge your selected payment method for the order total, including taxes and shipping. You confirm you’re authorized to use that payment method.</p>
 
 <h2 id="t8">8. Shipping, title & risk</h2>
-<p>We ship within the United States as described in our <a href="shipping.html">Shipping Policy</a>. Delivery dates are estimates. Title and risk of loss pass to you when the carrier delivers your order to the address you provided.</p>
+<p>Orders are delivered to U.S. addresses only, as set out in our <a href="shipping.html">Shipping Policy</a>. Delivery dates are estimates. Title and risk of loss pass to you when the carrier delivers your order to the address you provided.</p>
 
 <h2 id="t9">9. Returns & refunds</h2>
 <p>Our <a href="returns.html">Returns & Refunds policy</a> is part of these Terms.</p>
 
 <h2 id="t10">10. Accounts</h2>
-<p>If you create an account, keep your login details confidential and let us know right away about any unauthorized use. You’re responsible for activity under your account. We may suspend or close accounts that violate these Terms.</p>
+<p>We don’t currently offer customer accounts; you can check out as a guest. If we add accounts later and you create one, keep your login details confidential and let us know right away about any unauthorized use. You’re responsible for activity under your account. We may suspend or close accounts that violate these Terms.</p>
 
 <h2 id="t11">11. Email & text messages</h2>
-<p>If you sign up for marketing emails, you can unsubscribe at any time using the link in any message. If you opt in to marketing texts, you agree to receive recurring automated marketing messages at the number provided. Consent is not a condition of purchase. Message frequency varies; message and data rates may apply. Reply STOP to cancel or HELP for help. Carriers aren’t liable for delayed or undelivered messages.</p>
+<p>If you sign up for marketing emails, you can unsubscribe at any time using the link in any message. If we offer marketing texts and you opt in, you agree to receive recurring automated marketing messages at the number provided. Consent is not a condition of purchase. Message frequency varies; message and data rates may apply. Reply STOP to cancel or HELP for help. Carriers aren’t liable for delayed or undelivered messages.</p>
 
 <h2 id="t12">12. Reviews & content you share</h2>
 <p>If you submit reviews, photos, comments or other content, you confirm it’s yours, it’s truthful and reflects your honest experience, and it doesn’t violate anyone’s rights or the law. You grant us a non-exclusive, worldwide, royalty-free, perpetual license to use, reproduce, display and adapt that content (including your first name and last initial) in connection with our business and marketing. We may moderate or remove content at our discretion, but we won’t edit reviews to change their meaning or selectively suppress negative reviews.</p>
@@ -412,7 +419,7 @@ page("terms", "Terms of Service", "The terms that govern use of somehowscents.co
 <p>To the fullest extent permitted by law, the Services are provided “as is” and “as available.” Except for any express warranties we make, we disclaim all implied warranties, including merchantability, fitness for a particular purpose and non-infringement. We don’t guarantee the Site will be uninterrupted or error-free. Nothing on the Site is medical advice.</p>
 
 <h2 id="t16">16. Limitation of liability</h2>
-<p>To the fullest extent permitted by law, Somehow and its owners, employees and suppliers won’t be liable for any indirect, incidental, special, consequential or punitive damages, or for lost profits or data, arising from your use of the Services or products. Our total liability for any claim relating to the Services or a product will not exceed the amount you paid us for the product giving rise to the claim. Some jurisdictions don’t allow certain limitations, so some of these may not apply to you.</p>
+<p>To the fullest extent permitted by law, Somehow and its owners, employees and suppliers won’t be liable for any special, indirect, punitive, incidental or consequential damages, or for lost profits or data, arising from your use of the Services or products. Our total liability for any claim relating to the Services or a product will not exceed the amount you paid us for the product giving rise to the claim. Some jurisdictions don’t allow certain limitations, so some of these may not apply to you.</p>
 <p>You agree to indemnify and hold us harmless from claims and expenses (including reasonable attorneys’ fees) arising from your breach of these Terms or misuse of the Services.</p>
 
 <h2 id="t17">17. Dispute resolution & arbitration</h2>
@@ -431,17 +438,17 @@ page("terms", "Terms of Service", "The terms that govern use of somehowscents.co
 # ---------------------------------------------------------------- PRIVACY
 page("privacy", "Privacy Policy", "How Somehow Scents collects, uses and protects your personal information.",
 "Legal", "Privacy <em class=\"it\">policy.</em>", """
-<p>This policy explains what personal information {LEGAL} (“Somehow,” “we,” “us”) collects when you visit somehowscents.com, shop with us, or receive our messages, how we use it, and the choices you have. We don’t sell your personal information for money. We do use advertising cookies and pixels, which some state laws treat as “sharing” or “targeted advertising” — you can opt out as explained below.</p>
+<p>This policy covers the personal information {LEGAL} (“Somehow,” “we,” “us”) collects when you browse somehowscents.com, buy from us or get messages from us. It explains what we do with that information and how you stay in control of it. We never sell your personal information for money. If we use advertising cookies or pixels, some state laws count that as “sharing” or “targeted advertising” — you can opt out as explained below.</p>
 <nav class="toc">
-<a href="#p1">Information we collect</a><a href="#p2">How we use it</a><a href="#p3">Cookies & pixels</a><a href="#p4">How we share it</a><a href="#your-choices">Your choices</a><a href="#p6">State privacy rights</a><a href="#p7">Retention & security</a><a href="#p8">Children</a><a href="#p9">Changes & contact</a>
+<a href="#p1">Information we collect</a><a href="#p2">How we use it</a><a href="#p3">Cookies, storage & pixels</a><a href="#p4">How we share it</a><a href="#your-choices">Your choices</a><a href="#p6">State privacy rights</a><a href="#p7">Retention & security</a><a href="#p8">Children</a><a href="#p10">Other sites</a><a href="#p9">Changes & contact</a>
 </nav>
 
 <h2 id="p1">Information we collect</h2>
 <h3>Information you give us</h3>
 <ul>
-  <li><strong>Order details:</strong> name, shipping and billing address, email, phone, products purchased. Payment card data is collected directly by our payment processors; we receive only limited details such as card type and last four digits.</li>
-  <li><strong>Account & preferences:</strong> login details, scent preferences, wishlist and order history.</li>
-  <li><strong>Communications:</strong> messages you send us, reviews, survey answers, and sign-ups for email or SMS.</li>
+  <li><strong>Order details:</strong> your name, email, delivery address, phone number (optional, for delivery updates) and what you bought. Card details are entered on our payment provider’s secure page and go straight to them; we only receive limited details such as card type and the last four digits.</li>
+  <li><strong>Sign-ups:</strong> your email address if you join our list, and whether you ticked the box to hear about new scents and offers at checkout.</li>
+  <li><strong>Communications:</strong> messages you send us through the contact form or by email, reviews and survey answers.</li>
 </ul>
 <h3>Information collected automatically</h3>
 <ul>
@@ -463,9 +470,19 @@ page("privacy", "Privacy Policy", "How Somehow Scents collects, uses and protect
   <li>To comply with legal obligations and enforce our <a href="terms.html">Terms</a>.</li>
 </ul>
 
-<h2 id="p3">Cookies, pixels & analytics</h2>
-<p>We and our partners use cookies, pixels, SDKs and similar tools to keep your bag working, remember your preferences, measure site performance, and measure and personalize advertising. These may include tools from Meta (Facebook/Instagram), TikTok, Google and our e-commerce and email platforms. These partners may collect information about your activity on our Site and across other sites over time.</p>
-<p>You can control cookies through your browser settings and, where offered, our cookie preference tools. Blocking some cookies may affect how the Site works (for example, your bag). Learn more about interest-based advertising at <a href="https://optout.aboutads.info" rel="noopener" target="_blank">optout.aboutads.info</a> and <a href="https://www.networkadvertising.org/choices/" rel="noopener" target="_blank">networkadvertising.org/choices</a>.</p>
+<h2 id="p3">Cookies, browser storage & pixels</h2>
+<h3>What the Site stores in your browser</h3>
+<p>To make the shop work, the Site saves a few small items in your own browser. They stay on your device and aren’t used for advertising:</p>
+<table>
+  <tr><th>What</th><th>Why</th><th>How long</th></tr>
+  <tr><td>Your bag</td><td>Keeps the items you’ve added when you move between pages or come back later</td><td>Until you empty your bag or clear your browser data</td></tr>
+  <tr><td>Sign-up pop-up</td><td>Remembers that you closed it, so it doesn’t keep reappearing</td><td>7 days</td></tr>
+  <tr><td>Checkout details</td><td>Keeps what you typed at checkout if you go back to your bag</td><td>Until you close the tab</td></tr>
+  <tr><td>Last order</td><td>Shows your order confirmation page</td><td>Until you close the tab</td></tr>
+</table>
+<h3>Advertising & analytics tools</h3>
+<p>We may use cookies, pixels and similar tools from partners such as Meta (Facebook/Instagram), TikTok, Google and our e-commerce and email platforms to understand how the Site is used and to measure and personalize our ads. When these tools are active, those partners may collect information about your activity on our Site and on other sites over time. If your browser sends a Global Privacy Control signal, the Site doesn’t send advertising events about your visit to these partners.</p>
+<p>You can block or delete cookies and stored data in your browser settings; doing so may empty your bag. Learn more about interest-based advertising at <a href="https://optout.aboutads.info" rel="noopener" target="_blank">optout.aboutads.info</a> and <a href="https://www.networkadvertising.org/choices/" rel="noopener" target="_blank">networkadvertising.org/choices</a>.</p>
 
 <h2 id="p4">How we share it</h2>
 <ul>
@@ -476,17 +493,18 @@ page("privacy", "Privacy Policy", "How Somehow Scents collects, uses and protect
   <li><strong>With your consent</strong> or at your direction.</li>
 </ul>
 <p>Mobile phone numbers and SMS opt-in consent are never shared with third parties for their own marketing purposes.</p>
+<p><strong>Order tracking:</strong> if you use the tracking tool on our Contact page, your tracking number is sent to the carrier you choose (USPS, UPS, FedEx or DHL) so their site can show your parcel’s status. Their own privacy policies apply there.</p>
 
 <h2 id="your-choices">Your choices</h2>
 <ul>
   <li><strong>Marketing email:</strong> click “unsubscribe” in any email.</li>
   <li><strong>Text messages:</strong> reply STOP to any message.</li>
   <li><strong>Opt out of targeted advertising / “sharing”:</strong> email {PEMAIL} with the subject “Do Not Sell or Share.” We also honor the <strong>Global Privacy Control (GPC)</strong> signal sent by supported browsers and extensions as an opt-out for that browser.</li>
-  <li><strong>Cookies:</strong> adjust your browser settings to block or delete cookies.</li>
+  <li><strong>Cookies & stored data:</strong> block or delete them in your browser settings.</li>
 </ul>
 
 <h2 id="p6">State privacy rights</h2>
-<p>Depending on where you live (including California, Colorado, Connecticut, Virginia, Utah, Texas, Oregon and other states with consumer privacy laws), you may have the right to:</p>
+<p>Residents of California, Colorado, Connecticut, Virginia, Utah, Texas, Oregon and other states with consumer privacy laws may have the right to:</p>
 <ul>
   <li>Know or access the personal information we hold about you;</li>
   <li>Correct inaccurate information;</li>
@@ -496,16 +514,19 @@ page("privacy", "Privacy Policy", "How Somehow Scents collects, uses and protect
   <li>Not be discriminated against for exercising these rights.</li>
 </ul>
 <p>To make a request, email {PEMAIL}. We’ll need to verify your identity, typically by matching information you provide with what we have on file. You may use an authorized agent with signed permission. If we decline your request, you may appeal by replying to our decision; if we deny the appeal, you can contact your state attorney general.</p>
-<p><strong>California notice:</strong> In the last 12 months we collected the categories described in “Information we collect” (identifiers, commercial information, internet activity, approximate geolocation, and inferences about product preferences) for the purposes described above. We have not sold personal information for money, but we have “shared” identifiers and internet activity with advertising partners for cross-context behavioral advertising. We don’t knowingly sell or share the personal information of consumers under 16. We don’t use sensitive personal information to infer characteristics about you.</p>
+<p><strong>California notice:</strong> In the last 12 months we collected the categories described in “Information we collect” (identifiers, commercial information, internet activity, approximate geolocation, and inferences about product preferences) for the purposes described above. We have not sold personal information. When advertising pixels are active on the Site, identifiers and internet activity may be “shared” with advertising partners for cross-context behavioral advertising, and you can opt out as described above. We don’t knowingly sell or share the personal information of consumers under 16. We don’t use sensitive personal information to infer characteristics about you.</p>
 
 <h2 id="p7">Retention & security</h2>
 <p>We keep personal information for as long as needed for the purposes above — for example, order records are typically kept for as long as required for tax and accounting purposes — and then delete or de-identify it. We use reasonable administrative, technical and physical safeguards, but no system is completely secure.</p>
 
 <h2 id="p8">Children</h2>
-<p>Our Site is intended for adults and isn’t directed to children under 13. We don’t knowingly collect personal information from children. If you believe a child has provided us information, contact {PEMAIL} and we’ll delete it.</p>
+<p>Somehow Scents is meant for adults, and we don’t direct the Site to children under 13 or knowingly collect their personal information. If you think a child has given us their details, email {PEMAIL} and we’ll delete them.</p>
+
+<h2 id="p10">Other sites & where we operate</h2>
+<p>Links to other websites — including carriers, payment providers and social networks — are governed by those sites’ own privacy policies. We operate in the United States, and the information we collect is stored and processed there.</p>
 
 <h2 id="p9">Changes & contact</h2>
-<p>We may update this policy and will revise the “Last updated” date when we do. If changes are material, we’ll provide additional notice where required.</p>
+<p>When we update this policy, we’ll change the “Last updated” date. For significant changes, we’ll give extra notice where the law requires it.</p>
 <p>Questions or requests: {PEMAIL}<br/>{LEGAL}, {ADDR}</p>
 """, UPD)
 
