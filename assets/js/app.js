@@ -491,8 +491,24 @@
   function renderGrid(el, list) { el.innerHTML = list.map(productCard).join(""); observeReveal(); }
 
   /* ---------------- Star ratings (from REAL reviews in data.js only) ---------------- */
+  // Mockup preview: open any page with ?demo=1 to show sample ratings (4.0–5.0)
+  // for this browser tab only; ?demo=0 turns it off. The public site never shows them.
+  const DEMO = (() => {
+    try {
+      const q = new URLSearchParams(location.search).get("demo");
+      if (q === "1") sessionStorage.setItem("sh_demo", "1");
+      if (q === "0") sessionStorage.removeItem("sh_demo");
+      return sessionStorage.getItem("sh_demo") === "1";
+    } catch (e) { return false; }
+  })();
+  function demoRating(id) { // stable per product, so it doesn't change on reload
+    let h = 2166136261; for (const ch of id) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+    const r = (n) => ((h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0) % n);
+    return { avg: 4 + r(11) / 10, count: 18 + r(160), list: [], demo: true };
+  }
   function ratingFor(id) {
     const rs = (C.reviews || []).filter((r) => r.scent === id && Number(r.rating) > 0);
+    if (!rs.length && DEMO) return demoRating(id);
     return { count: rs.length, avg: rs.length ? rs.reduce((s, r) => s + Number(r.rating), 0) / rs.length : 0, list: rs };
   }
   const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.9 6.45.75-4.78 4.4 1.3 6.37L12 17.02l-5.72 3.2 1.3-6.37L2.8 9.45l6.45-.75z"/></svg>';
@@ -633,6 +649,7 @@
     observeReveal();
     track("PageView");
     initPopup();
+    if (DEMO) document.body.insertAdjacentHTML("beforeend", `<a class="demo-pill" href="?demo=0" title="Turn off preview mode">Preview · sample ratings ×</a>`);
   }
 
   window.SH = { ingredientsFor, stars, ratingFor, ICON, heroScene, tileScene, giftBox, C, P, byId, $, $$, money, esc, shortName, bottle, cart, renderGrid, productCard, meter, toast, openDrawer, track, observeReveal, renderCartUI };
