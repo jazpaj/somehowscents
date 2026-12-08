@@ -131,7 +131,14 @@ window.SH_CONFIG = {
 window.SH_PRODUCTS = [
   // ========== HER ==========
   {
-    id: "somehow-after-you", image: "somehowscents-assets/somehow-after-you.webp?v=2", square: true, keys: "Floral • Musk • Soft", name: "Somehow After You", gender: "women", family: "Floral Musk",
+    id: "somehow-after-you", image: "somehowscents-assets/somehow-after-you.webp?v=2", square: true,
+    gallery: [
+      { src: "somehowscents-assets/products/somehow-after-you-angled.webp", alt: "Somehow After You bottle lying at an angle on a warm clay background" },
+      { src: "somehowscents-assets/products/somehow-after-you-open.webp", alt: "Somehow After You with its gold cap off, showing the gold spray nozzle" },
+      { src: "somehowscents-assets/products/somehow-after-you-label.webp", alt: "Close-up of the cream and gold Somehow After You label: Eau de Parfum for women, 30 mL" },
+      { src: "somehowscents-assets/products/somehow-after-you-three-quarter.webp", alt: "Somehow After You bottle from a three-quarter angle" },
+    ],
+    keys: "Floral • Musk • Soft", name: "Somehow After You", gender: "women", family: "Floral Musk",
     tagline: "The room still smells like them.", mood: "Soft, lingering, quietly devastating.",
     description: "A skin-close bloom of white peony and pear blossom that softens into clean musk and warm cashmere wood. Designed to be noticed only when someone leans in — and remembered long after they’ve gone.",
     notes: { top: ["Pear Blossom", "Pink Pepper"], heart: ["White Peony", "Jasmine Sambac"], base: ["White Musk", "Cashmere Wood", "Ambrette"] },
