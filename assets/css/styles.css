@@ -676,7 +676,7 @@ details.acc .acc-body { padding: 0 0 22px; color: var(--ink-2); font-size: 15px;
 
 /* Collection page banner */
 .coll-banner { margin: -10px 0 36px; border-radius: var(--radius-lg); overflow: hidden; background: #161514; }
-.coll-banner img { width: 100%; height: auto; aspect-ratio: 835 / 288; object-fit: cover; }
+.coll-banner img { width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; }
 
 /* Category tiles with lifestyle photos */
 .cat-tile .cat-art { object-position: 70% 30%; }

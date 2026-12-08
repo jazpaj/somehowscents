@@ -56,8 +56,8 @@ window.SH_CONFIG = {
     men: "somehowscents-assets/men-lifestyle.webp",          // "For Men" tile
     women: "somehowscents-assets/women-lifestyle.webp",      // "For Women" tile
     giftbox: "somehowscents-assets/five-fragrance-gift-box.webp",
-    mensCollection: "somehowscents-assets/mens-collection.webp",
-    womensCollection: "somehowscents-assets/womens-collection.webp",
+    mensCollection: "somehowscents-assets/mens-collection.webp?v=2",
+    womensCollection: "somehowscents-assets/womens-collection.webp?v=2",
   },
 
   // Ingredient photography, matched to note names on product pages
