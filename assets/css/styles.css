@@ -1003,5 +1003,3 @@ html.popup-lock { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .popup-scrim, .popup-card { transition: none; } }
 
-/* Preview-mode marker (only with ?demo=1) */
-.demo-pill { position: fixed; left: 14px; bottom: 14px; z-index: 150; padding: 7px 12px; border-radius: 999px; background: #0c0b0a; color: var(--gold-2); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; box-shadow: inset 0 0 0 1px rgba(201,176,127,.5); }

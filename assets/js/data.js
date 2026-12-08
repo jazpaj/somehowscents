@@ -63,6 +63,22 @@ window.SH_CONFIG = {
   // then stays away for snoozeDays. Never shown on cart, checkout or the offer page.
   popup: { enabled: true, delayMs: 9000, snoozeDays: 7 },
 
+  // ---- Overall star ratings (provided by the store owner) ----
+  // Shown on product cards and pages. Add  count: 32  to show "(32)".
+  // Written reviews below take priority once a scent has any.
+  ratings: {
+    "somehow-familiar":      { avg: 4.7 },
+    "somehow-after-you":     { avg: 4.9 },
+    "somehow-untamed":       { avg: 4.5 },
+    "somehow-yours":         { avg: 4.6 },
+    "somehow-midnight":      { avg: 4.5 },
+    "somehow-unforgettable": { avg: 4.8 },
+    "somehow-distant":       { avg: 4.7 },
+    "somehow-in-love":       { avg: 4.9 },
+    "somehow-forbidden":     { avg: 4.4 },
+    "somehow-divine":        { avg: 4.9 },
+  },
+
   // ---- Reviews ----
   // Only add REAL, verified customer reviews here. The reviews section
   // stays hidden while this list is empty. Star ratings on product cards and
