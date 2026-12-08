@@ -180,10 +180,35 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
     if (C.checkoutUrl) { location.href = C.checkoutUrl; return; }
+    if (C.testOrders) { placeTestOrder(d, t); return; }
     // Shown to shoppers until a payment provider is connected (data.js → shopify)
     console.warn("Payments not connected: add shopify.domain and shopify.storefrontToken in assets/js/data.js");
     showNotice(`Online payment is opening soon. To place this order now, email <a href="mailto:${esc(C.supportEmail)}?subject=${encodeURIComponent("Order request")}">${esc(C.supportEmail)}</a> and we’ll send you a secure payment link. Your bag is saved.`);
   });
+
+  /* ---------- Test order (no payment provider connected) ----------
+     Saves the order in this browser tab only, empties the bag and shows the
+     confirmation page. Nothing is charged, sent or stored on a server. */
+  function placeTestOrder(d, t) {
+    submit.disabled = true; submit.textContent = "Placing order…";
+    const n = "SS-" + String(Date.now()).slice(-6);
+    const order = {
+      number: n, placedAt: new Date().toISOString(), test: true,
+      email: d.email, ship: { firstName: d.firstName, lastName: d.lastName, address1: d.address1, address2: d.address2, city: d.city, province: d.province, zip: d.zip },
+      method: methods.find((m) => m.id === method),
+      items: cart.items.map((i) => ({ ...i })), sub: t.sub, shipCost: t.ship, total: t.total,
+    };
+    try { sessionStorage.setItem("sh_last_order", JSON.stringify(order)); sessionStorage.removeItem(STORE); } catch (e) {}
+    cart.items = []; cart.save();
+    setTimeout(() => location.replace("order-confirmed.html"), 600);
+  }
+
+  // Test-order mode: say plainly that no payment is taken
+  if (C.testOrders && !(C.shopify?.domain && C.shopify?.storefrontToken) && !C.checkoutUrl) {
+    submit.textContent = "Place Order";
+    $(".co-pay-box p").textContent = "Test mode: payments aren’t connected yet, so placing this order won’t charge you and no order is sent.";
+    $(".co-legal").firstChild.textContent = "By placing your order you agree to our ";
+  }
 
   track("InitiateCheckout", { value: cart.subtotal(), currency: C.currency, num_items: cart.count() });
 });

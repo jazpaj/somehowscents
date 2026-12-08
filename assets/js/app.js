@@ -330,10 +330,7 @@
           <a class="foot-logo" href="index.html"><img src="somehowscents-assets/logo/logo-full.webp?v=2" alt="Somehow Scents" width="744" height="481" loading="lazy" /></a>
           <p>Luxury fragrances for everyday moments and lasting impressions.</p>
           <div class="socials">
-            <a href="${s.instagram}" aria-label="Instagram" target="_blank" rel="noopener">${ICON.instagram}</a>
-            <a href="${s.facebook}" aria-label="Facebook" target="_blank" rel="noopener">${ICON.facebook}</a>
-            <a href="${s.tiktok}" aria-label="TikTok" target="_blank" rel="noopener">${ICON.tiktok}</a>
-            <a href="${s.youtube}" aria-label="YouTube" target="_blank" rel="noopener">${ICON.youtube}</a>
+            <a href="${s.instagram}" aria-label="Somehow Scents on Instagram" target="_blank" rel="noopener">${ICON.instagram}</a>
           </div>
         </div>
         <div class="foot-dome" aria-hidden="true">
@@ -514,7 +511,7 @@
   function initPopup() {
     const cfg = C.popup || {};
     const page = location.pathname.split("/").pop() || "index.html";
-    if (cfg.enabled === false || ["cart.html", "checkout.html", "offer.html"].includes(page)) return;
+    if (cfg.enabled === false || ["cart.html", "checkout.html", "offer.html", "order-confirmed.html"].includes(page)) return;
     const KEY = "sh_popup_v1", days = cfg.snoozeDays ?? 7;
     try { const t = Number(localStorage.getItem(KEY) || 0); if (t && Date.now() - t < days * 864e5) return; } catch (e) { return; }
     let shown = false, lastFocus = null;

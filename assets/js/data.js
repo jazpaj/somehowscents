@@ -48,6 +48,13 @@ window.SH_CONFIG = {
   // 2. Paste your store domain and that public token below.
   // 3. Map each product/size to its Shopify variant ID (the number in the admin URL).
   //    "five" is a single Shopify product for The Somehow Five priced at $119.99.
+  // ---- Test orders ----
+  // While payments aren't connected, "Place Order" runs a test order: it shows
+  // the order confirmation page but takes no payment and sends the order nowhere.
+  // The confirmation page says so. Connecting Shopify below switches checkout to
+  // real payment automatically.
+  testOrders: true,
+
   shopify: {
     domain: "",            // e.g. "somehow-scents.myshopify.com"
     storefrontToken: "",   // public Storefront API token (safe to expose; NOT the Admin token)
@@ -114,9 +121,6 @@ window.SH_CONFIG = {
 
   social: {
     instagram: "https://instagram.com/",
-    facebook: "https://facebook.com/",
-    tiktok: "https://tiktok.com/",
-    youtube: "https://youtube.com/",
   },
 };
 
