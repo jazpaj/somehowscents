@@ -369,7 +369,6 @@
             <a href="privacy.html">Privacy Policy</a>
             <a href="returns.html">Refund Policy</a>
             <a href="shipping.html">Shipping Policy</a>
-            <a href="cookies.html">Cookie Policy</a>
           </nav>
         </div>
         <nav class="foot-fine" aria-label="Help">

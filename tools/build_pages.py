@@ -1,5 +1,5 @@
 """Regenerates the content/legal pages (about, contact, faq, shipping, returns,
-terms, privacy, accessibility, cookies). Run:  python3 tools/build_pages.py
+terms, privacy, accessibility). Run:  python3 tools/build_pages.py
 Business details (legal name, address, emails, state) are filled in at runtime
 from assets/js/data.js, so normally you only edit data.js."""
 import os
@@ -446,7 +446,7 @@ page("privacy", "Privacy Policy", "How Somehow Scents collects, uses and protect
 
 <h2 id="p3">Cookies, pixels & analytics</h2>
 <p>We and our partners use cookies, pixels, SDKs and similar tools to keep your bag working, remember your preferences, measure site performance, and measure and personalize advertising. These may include tools from Meta (Facebook/Instagram), TikTok, Google and our e-commerce and email platforms. These partners may collect information about your activity on our Site and across other sites over time.</p>
-<p>Our <a href="cookies.html">Cookie Policy</a> describes these technologies in more detail. You can control cookies through your browser settings and, where offered, our cookie preference tools. Blocking some cookies may affect how the Site works (for example, your bag). Learn more about interest-based advertising at <a href="https://optout.aboutads.info" rel="noopener" target="_blank">optout.aboutads.info</a> and <a href="https://www.networkadvertising.org/choices/" rel="noopener" target="_blank">networkadvertising.org/choices</a>.</p>
+<p>You can control cookies through your browser settings and, where offered, our cookie preference tools. Blocking some cookies may affect how the Site works (for example, your bag). Learn more about interest-based advertising at <a href="https://optout.aboutads.info" rel="noopener" target="_blank">optout.aboutads.info</a> and <a href="https://www.networkadvertising.org/choices/" rel="noopener" target="_blank">networkadvertising.org/choices</a>.</p>
 
 <h2 id="p4">How we share it</h2>
 <ul>
@@ -497,55 +497,6 @@ page("accessibility", "Accessibility", "Somehow Scents accessibility statement."
 <p>Accessibility is ongoing work, and some parts of the Site — including content from third-party providers — may not yet fully meet these standards. We review the Site regularly and fix issues as we find them.</p>
 <h2>Need help or found a barrier?</h2>
 <p>If you have trouble using any part of the Site, email {EMAIL} with the page and a description of the issue. We’ll respond within two business days and can help you place an order directly.</p>
-""", UPD)
-
-# ---------------------------------------------------------------- COOKIES
-page("cookies", "Cookie Policy", "How Somehow Scents uses cookies, pixels and similar technologies, and how to control them.",
-"Legal", "Cookie <em class=\"it\">policy.</em>", """
-<p>This Cookie Policy explains how {LEGAL} (“Somehow,” “we,” “us”) uses cookies, pixels and similar technologies on somehowscents.com, and the choices you have. It sits alongside our <a href="privacy.html">Privacy Policy</a>, which explains more broadly how we handle personal information.</p>
-<nav class="toc">
-<a href="#c1">What cookies & pixels are</a><a href="#c2">How we use them</a><a href="#c3">Examples</a><a href="#c4">Managing your choices</a><a href="#c5">Changes & contact</a>
-</nav>
-
-<h2 id="c1">What cookies and pixels are</h2>
-<p><strong>Cookies</strong> are small text files a website saves in your browser so it can recognize your device on a later visit. Some last only until you close your browser (session cookies); others stay for a set period (persistent cookies). Cookies set by the site you are visiting are “first-party”; cookies set by another company’s service on that site are “third-party.”</p>
-<p><strong>Pixels</strong> (sometimes called tags or web beacons) are small pieces of code that tell a partner when a page loads or an action happens, such as adding an item to your bag. <strong>Local storage</strong> is a similar browser feature that lets a site keep information on your device without sending it to a server with every request. In this policy we refer to all of these as “cookies.”</p>
-
-<h2 id="c2">How we use them</h2>
-<h3>Strictly necessary</h3>
-<p>These make the Site work and can’t be switched off in our systems. For example, the contents of your bag are saved in your browser’s local storage so they’re still there when you move between pages or come back later. Checkout and payment providers may also set cookies needed to complete a secure purchase and prevent fraud. If you block these, parts of the Site — like your bag — may not work.</p>
-<h3>Analytics</h3>
-<p>These help us understand how visitors use the Site — which pages are viewed, how people arrive, and where they get stuck — so we can improve it. Tools such as Google Analytics collect this information in aggregated or pseudonymous form.</p>
-<h3>Advertising</h3>
-<p>We use advertising pixels from partners such as <strong>Meta</strong> (Facebook and Instagram), <strong>TikTok</strong> and <strong>Google</strong> to measure whether our ads work and to show you more relevant ads on other sites and apps. These partners may record events like page views, items added to your bag and checkouts, and may combine that with information they already hold about you under their own privacy policies. Some state privacy laws treat this as “sharing” personal information or “targeted advertising” — you can opt out as described below.</p>
-
-<h2 id="c3">Examples of the cookies we use</h2>
-<p>The specific cookies on the Site can change as we update our tools and partners. The table below shows typical examples by category.</p>
-<div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
-<table style="min-width:520px">
-  <tr><th>Category</th><th>Example & provider</th><th>Purpose</th><th>Typical duration</th></tr>
-  <tr><td>Strictly necessary</td><td><strong>sh_cart_v1</strong> (local storage)<br/>Somehow, first-party</td><td>Remembers the items in your bag</td><td>Until you empty your bag or clear site data</td></tr>
-  <tr><td>Strictly necessary</td><td><strong>Checkout session cookies</strong><br/>Our checkout & payment providers</td><td>Secure checkout and fraud prevention</td><td>Session to 1 year</td></tr>
-  <tr><td>Analytics</td><td><strong>_ga, _ga_*</strong><br/>Google Analytics</td><td>Distinguishes visitors and measures how the Site is used</td><td>Up to 2 years</td></tr>
-  <tr><td>Advertising</td><td><strong>_fbp</strong><br/>Meta</td><td>Measures and personalizes Facebook and Instagram ads</td><td>Up to 90 days</td></tr>
-  <tr><td>Advertising</td><td><strong>_ttp</strong><br/>TikTok</td><td>Measures and personalizes TikTok ads</td><td>Up to 13 months</td></tr>
-  <tr><td>Advertising</td><td><strong>_gcl_au</strong><br/>Google Ads</td><td>Connects purchases to the ads that led to them</td><td>Up to 90 days</td></tr>
-</table>
-</div>
-
-<h2 id="c4">Managing your choices</h2>
-<ul>
-  <li><strong>Browser settings.</strong> Most browsers let you view, block and delete cookies and site data, either for all sites or for specific ones. Look for “Privacy,” “Cookies” or “Site data” in your browser’s settings. Clearing site data for somehowscents.com will also empty your bag.</li>
-  <li><strong>Global Privacy Control (GPC).</strong> If your browser or extension sends a GPC signal, we treat it as a request to opt out of the sale or sharing of your personal information and of targeted advertising for that browser.</li>
-  <li><strong>Opt out by email.</strong> You can also email {PEMAIL} with the subject “Do Not Sell or Share.” See the “Your choices” section of our <a href="privacy.html#your-choices">Privacy Policy</a>.</li>
-  <li><strong>Industry tools.</strong> Learn more about interest-based advertising, and opt out of participating companies, at <a href="https://optout.aboutads.info" rel="noopener" target="_blank">optout.aboutads.info</a> and <a href="https://www.networkadvertising.org/choices/" rel="noopener" target="_blank">networkadvertising.org/choices</a>.</li>
-  <li><strong>Platform ad settings.</strong> Meta, TikTok and Google each offer ad-preference settings within your account on their platforms.</li>
-</ul>
-<p>Opting out of advertising cookies doesn’t mean you’ll stop seeing ads — they just may be less relevant to you. Opt-outs are tied to the browser and device you use, so you may need to repeat them on each one.</p>
-
-<h2 id="c5">Changes & contact</h2>
-<p>We may update this Cookie Policy when our tools or the law change, and we’ll revise the “Last updated” date when we do. Questions? Contact {PEMAIL}.</p>
-<p>{LEGAL}<br/>{ADDR}</p>
 """, UPD)
 
 print("Pages built.")
