@@ -58,9 +58,15 @@ window.SH_CONFIG = {
     },
   },
 
+  // ---- Welcome popup ----
+  // Shows once, after delayMs (or when a desktop visitor heads for the tab bar),
+  // then stays away for snoozeDays. Never shown on cart, checkout or the offer page.
+  popup: { enabled: true, delayMs: 9000, snoozeDays: 7 },
+
   // ---- Reviews ----
   // Only add REAL, verified customer reviews here. The reviews section
-  // stays hidden while this list is empty.
+  // stays hidden while this list is empty. Star ratings on product cards and
+  // product pages are calculated from this list (use the product id as "scent").
   // Example: { name: "Alex R.", rating: 5, scent: "somehow-familiar", text: "..." }
   reviews: [],
 

@@ -64,6 +64,7 @@
           <span class="eyebrow">${esc(p.family)} · Eau de Parfum</span>
           <h1>${esc(p.name)}</h1>
           <div class="tagline">${esc(p.tagline)}</div>
+          ${(() => { const r = SH.ratingFor(p.id); return `<a class="pdp-rating" href="#pdp-reviews">${SH.stars(r.avg, { count: r.count, empty: "No reviews yet" })}</a>`; })()}
           <p>${esc(p.description)}</p>
           <div class="price" id="price">${money(C.sizes[0].price)}</div>
 
@@ -102,9 +103,14 @@
           <div style="margin-top:20px">
             <details class="acc"><summary>How to wear</summary><div class="acc-body">Spray 2–4 times on pulse points — neck, wrists, behind the ears — from about 6 inches away. Don’t rub; let it settle. For more trail, mist once over clothing.</div></details>
             <details class="acc"><summary>Ingredients</summary><div class="acc-body">Alcohol Denat., Parfum (Fragrance), Aqua (Water). May contain naturally occurring allergens such as Limonene, Linalool, Citronellol, Geraniol and Coumarin. Full ingredient list printed on packaging. For external use only. Patch-test if you have sensitive skin.</div></details>
+            ${(() => { const r = SH.ratingFor(p.id); return `<details class="acc" id="pdp-reviews"><summary>Reviews (${r.count})</summary><div class="acc-body">${
+              r.count ? r.list.map((v) => `<div class="pdp-review">${SH.stars(Number(v.rating), { size: "sm" })}<p>${esc(v.text || "")}</p><small>${esc(v.name || "Verified buyer")}</small></div>`).join("")
+              : `No reviews for ${esc(p.name)} yet. Tried it? We’d love to hear — email <a href="mailto:${esc(C.supportEmail)}" style="border-bottom:1px solid">${esc(C.supportEmail)}</a>.`}</div></details>`; })()}
             <details class="acc"><summary>Shipping & Returns</summary><div class="acc-body">Free U.S. shipping on orders over $${C.freeShippingThreshold}. Ships in 1–2 business days. Not in love? Our 30-day scent guarantee has you covered — see <a href="returns.html" style="border-bottom:1px solid">Returns</a>.</div></details>
           </div>
         </div>`;
+
+      document.querySelector(".pdp-rating").addEventListener("click", () => { document.getElementById("pdp-reviews").open = true; });
 
       const priceEl = document.getElementById("price");
       const update = () => {

@@ -479,6 +479,7 @@
         <span class="card-family">${esc(p.family)}</span>
         <a class="card-name" href="product.html?id=${p.id}">${esc(p.name)}</a>
         <span class="card-tag">${esc(p.tagline)}</span>
+        ${cardRating(p.id)}
         <div class="card-foot">
           <span class="card-price">From ${money(C.sizes[0].price)}</span>
           <button class="card-add" data-quick-add="${p.id}">Add 30ml</button>
@@ -488,6 +489,79 @@
   }
 
   function renderGrid(el, list) { el.innerHTML = list.map(productCard).join(""); observeReveal(); }
+
+  /* ---------------- Star ratings (from REAL reviews in data.js only) ---------------- */
+  function ratingFor(id) {
+    const rs = (C.reviews || []).filter((r) => r.scent === id && Number(r.rating) > 0);
+    return { count: rs.length, avg: rs.length ? rs.reduce((s, r) => s + Number(r.rating), 0) / rs.length : 0, list: rs };
+  }
+  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.9 6.45.75-4.78 4.4 1.3 6.37L12 17.02l-5.72 3.2 1.3-6.37L2.8 9.45l6.45-.75z"/></svg>';
+  function stars(avg, opts = {}) {
+    const pct = Math.max(0, Math.min(100, (avg / 5) * 100));
+    const label = opts.count ? `Rated ${avg.toFixed(1)} out of 5 from ${opts.count} review${opts.count === 1 ? "" : "s"}` : opts.empty ? "No reviews yet" : `Rated ${avg} out of 5`;
+    return `<span class="stars${opts.size ? " stars--" + opts.size : ""}" role="img" aria-label="${label}">
+      <span class="stars-track">${STAR.repeat(5)}<span class="stars-fill" style="width:${pct}%">${STAR.repeat(5)}</span></span>${
+      opts.count ? `<span class="stars-num">${avg.toFixed(1)}</span><span class="stars-count">(${opts.count})</span>` : opts.empty ? `<span class="stars-count">${opts.empty}</span>` : ""}</span>`;
+  }
+  function cardRating(id) { const r = ratingFor(id); return r.count ? `<div class="card-rating">${stars(r.avg, { count: r.count, size: "sm" })}</div>` : ""; }
+
+  /* ---------------- Welcome popup ---------------- */
+  function initPopup() {
+    const cfg = C.popup || {};
+    const page = location.pathname.split("/").pop() || "index.html";
+    if (cfg.enabled === false || ["cart.html", "checkout.html", "offer.html"].includes(page)) return;
+    const KEY = "sh_popup_v1", days = cfg.snoozeDays ?? 7;
+    try { const t = Number(localStorage.getItem(KEY) || 0); if (t && Date.now() - t < days * 864e5) return; } catch (e) { return; }
+    let shown = false, lastFocus = null;
+    const el = document.createElement("div");
+    el.className = "popup"; el.hidden = true;
+    el.innerHTML = `
+      <div class="popup-scrim" data-popup-close></div>
+      <div class="popup-card" role="dialog" aria-modal="true" aria-labelledby="popup-title" tabindex="-1">
+        <button class="popup-x" data-popup-close aria-label="Close">${ICON.close || "×"}</button>
+        <div class="popup-media">${C.images.giftbox ? `<img src="${C.images.giftbox}" alt="" />` : giftBox()}</div>
+        <div class="popup-body">
+          <span class="eyebrow">Welcome to Somehow</span>
+          <h2 id="popup-title">Find your <em class="it">five.</em></h2>
+          <p>Any five 30ml scents, gift-boxed, for ${money(C.offer.price)}. Join the Scent Circle for new releases and private offers.</p>
+          <form class="popup-form" data-newsletter>
+            <label class="sr-only" for="popup-email">Email</label>
+            <input id="popup-email" type="email" required placeholder="Your email address" autocomplete="email" />
+            <button class="btn btn--gold" type="submit">Join the Circle</button>
+          </form>
+          <a class="popup-link" href="offer.html">Build your set →</a>
+          <button class="popup-no" data-popup-close>No thanks</button>
+        </div>
+      </div>`;
+    document.body.append(el);
+    const card = el.querySelector(".popup-card");
+    const snooze = () => { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} };
+    const close = () => {
+      el.classList.remove("open"); document.documentElement.classList.remove("popup-lock");
+      setTimeout(() => (el.hidden = true), 350); snooze(); lastFocus?.focus?.();
+    };
+    const open = () => {
+      if (shown || document.querySelector(".drawer.open, .search.open, .mobile-nav.open")) return;
+      shown = true; lastFocus = document.activeElement; el.hidden = false;
+      requestAnimationFrame(() => { el.classList.add("open"); card.focus(); });
+      document.documentElement.classList.add("popup-lock"); track("ViewContent", { content_name: "Welcome popup" });
+    };
+    el.addEventListener("click", (e) => { if (e.target.closest("[data-popup-close]")) close(); });
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") close();
+      if (e.key === "Tab") { // keep focus inside the dialog
+        const f = [...card.querySelectorAll("button, input, a[href]")];
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    el.querySelector("form").addEventListener("submit", () => setTimeout(close, 50));
+    const start = Date.now();
+    setTimeout(open, cfg.delayMs ?? 9000);
+    // Desktop exit intent: pointer leaves through the top of the window
+    document.addEventListener("mouseout", (e) => { if (!e.relatedTarget && e.clientY < 8 && Date.now() - start > 3000) open(); });
+  }
 
   function meter(n) { return `<span class="meter" aria-label="${n} of 5">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`; }
 
@@ -558,9 +632,10 @@
     renderCartUI();
     observeReveal();
     track("PageView");
+    initPopup();
   }
 
-  window.SH = { ingredientsFor, ICON, heroScene, tileScene, giftBox, C, P, byId, $, $$, money, esc, shortName, bottle, cart, renderGrid, productCard, meter, toast, openDrawer, track, observeReveal, renderCartUI };
+  window.SH = { ingredientsFor, stars, ratingFor, ICON, heroScene, tileScene, giftBox, C, P, byId, $, $$, money, esc, shortName, bottle, cart, renderGrid, productCard, meter, toast, openDrawer, track, observeReveal, renderCartUI };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
