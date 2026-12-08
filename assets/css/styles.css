@@ -1002,3 +1002,13 @@ html.popup-lock { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .popup-scrim, .popup-card { transition: none; } }
 
+
+/* Hero headline: upright high-contrast display serif, italic gold accent */
+.hero-copy h1.hero-title {
+  font-family: var(--serif); font-style: normal; font-weight: 400;
+  font-optical-sizing: none; font-variation-settings: "opsz" 96; /* hairline-contrast display cut */
+  font-size: clamp(44px, 6vw, 84px); line-height: .98; letter-spacing: -.025em;
+  color: #f3ede3; margin: 20px 0 26px; text-wrap: balance;
+}
+.hero-title .ht-line { display: block; }
+.hero-title em { font-style: italic; font-weight: 500; letter-spacing: -.01em; padding-right: .06em; }
