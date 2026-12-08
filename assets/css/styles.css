@@ -1100,3 +1100,12 @@ html.popup-lock { overflow: hidden; }
   .pdp-thumbs::-webkit-scrollbar { display: none; }
   .pdp-thumb { flex: 0 0 64px; scroll-snap-align: start; }
 }
+
+/* Fit main photo + thumbnails on shorter laptop screens.
+   Gallery height ≈ 1.2 × its width; it starts ~159px down the page, plus 28px breathing room. */
+@media (min-width: 901px) {
+  .pdp-gallery { width: min(100%, max(380px, calc((100vh - 187px) / 1.2))); justify-self: center; }
+  @supports (height: 100dvh) {
+    .pdp-gallery { width: min(100%, max(380px, calc((100dvh - 187px) / 1.2))); }
+  }
+}
