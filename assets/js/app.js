@@ -573,8 +573,82 @@
   let io;
   function observeReveal() {
     if (!("IntersectionObserver" in window)) { $$(".reveal").forEach((e) => e.classList.add("in")); return; }
-    io = io || new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    // Items that come into view together fade in one after another (a gentle stagger)
+    io = io || new IntersectionObserver((ents) => {
+      ents.filter((e) => e.isIntersecting).forEach((e, i) => {
+        const el = e.target, delay = Math.min(i, 5) * 90;
+        if (delay) { el.style.transitionDelay = delay + "ms"; setTimeout(() => (el.style.transitionDelay = ""), delay + 1000); }
+        el.classList.add("in");
+        io.unobserve(el);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
     $$(".reveal:not(.in)").forEach((e) => io.observe(e));
+  }
+
+  /* ---------------- Smooth scrolling for in-page links ----------------
+     Buttons and links that point to a section on the same page glide there
+     slowly (ease in and out) instead of jumping, and stop below the sticky
+     header. Visitors who ask their device for reduced motion get an instant jump. */
+  const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let scrollRaf = 0;
+  function headerOffset() {
+    const h = $(".site-header");
+    return (h ? h.getBoundingClientRect().height : 0) + 20;
+  }
+  function glideTo(targetY, done) {
+    cancelAnimationFrame(scrollRaf);
+    const root = document.documentElement;
+    const maxY = root.scrollHeight - window.innerHeight;
+    const to = Math.max(0, Math.min(targetY, maxY)), from = window.scrollY, dist = to - from;
+    if (reduceMotion() || Math.abs(dist) < 2) { window.scrollTo(0, to); done && done(); return; }
+    // Slow and calm: 0.9s for short hops, up to 1.6s for long trips down the page
+    const dur = Math.min(1600, Math.max(900, Math.abs(dist) * 0.55));
+    const prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    const stop = () => { cancelAnimationFrame(scrollRaf); root.style.scrollBehavior = prev; off(); };
+    const off = () => ["wheel", "touchstart", "keydown"].forEach((ev) => window.removeEventListener(ev, stop));
+    ["wheel", "touchstart", "keydown"].forEach((ev) => window.addEventListener(ev, stop, { passive: true }));
+    let t0 = null;
+    const step = (now) => {
+      if (t0 === null) t0 = now;
+      const p = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, from + dist * easeInOut(p));
+      if (p < 1) scrollRaf = requestAnimationFrame(step);
+      else { stop(); done && done(); }
+    };
+    scrollRaf = requestAnimationFrame(step);
+  }
+  function scrollToEl(el, opts = {}) {
+    const y = el.getBoundingClientRect().top + window.scrollY - headerOffset() - (opts.extra || 0);
+    glideTo(y, () => {
+      // Move keyboard focus to the section too, without a second jump
+      if (opts.focus !== false) {
+        if (!el.matches("a,button,input,select,textarea,summary,[tabindex]")) el.setAttribute("tabindex", "-1");
+        el.focus({ preventScroll: true });
+      }
+    });
+  }
+  function initSmoothScroll() {
+    document.addEventListener("click", (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest('a[href*="#"]');
+      if (!a || a.target === "_blank") return;
+      const url = new URL(a.getAttribute("href"), location.href);
+      if (url.pathname !== location.pathname || url.search !== location.search || url.hash.length < 2) return;
+      const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (!el) return;
+      e.preventDefault();
+      closeMenuIfOpen();
+      if (el.tagName === "DETAILS") el.open = true;
+      if (location.hash !== url.hash) history.pushState(null, "", url.hash);
+      scrollToEl(el);
+    });
+  }
+  function closeMenuIfOpen() {
+    const nav = $(".mobile-nav");
+    if (nav?.classList.contains("open")) { nav.classList.remove("open"); $(".menu-toggle")?.setAttribute("aria-expanded", "false"); }
+    $("#search-panel")?.classList.remove("open");
   }
 
   /* ---------------- Boot ---------------- */
@@ -641,11 +715,12 @@
 
     renderCartUI();
     observeReveal();
+    initSmoothScroll();
     track("PageView");
     initPopup();
   }
 
-  window.SH = { ingredientsFor, stars, ratingFor, ICON, heroScene, tileScene, giftBox, C, P, byId, $, $$, money, esc, shortName, bottle, cart, renderGrid, productCard, meter, toast, openDrawer, track, observeReveal, renderCartUI };
+  window.SH = { ingredientsFor, stars, ratingFor, ICON, heroScene, tileScene, giftBox, C, P, byId, $, $$, money, esc, shortName, bottle, cart, renderGrid, productCard, meter, toast, openDrawer, track, observeReveal, renderCartUI, glideTo, scrollToEl };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();

@@ -1119,3 +1119,22 @@ html.popup-lock { overflow: hidden; }
 }
 .form input:focus, .form textarea:focus, .form select:focus { outline: 0; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,176,127,.22); }
 .track-row .btn { height: 52px; min-height: 0; }
+
+/* ---------- Motion polish: slower, smoother feedback ---------- */
+/* Native jumps (links from other pages, keyboard focus) also stop below the sticky header */
+html { scroll-padding-top: 96px; }
+/* Buttons ease into their hover colour and glow, and press in softly */
+.btn { transition: background-color .45s var(--ease), color .45s var(--ease), border-color .45s var(--ease), box-shadow .5s var(--ease), filter .45s var(--ease), opacity .3s var(--ease), transform .35s var(--ease); }
+.btn:active { transform: scale(.97); transition-duration: .12s; }
+.btn--gold:hover { transform: translateY(-1px); }
+.btn--gold:active { transform: translateY(0) scale(.97); }
+.btn[disabled]:hover, .btn[disabled]:active { transform: none; }
+.icon-btn, .chip, .size, .pdp-thumb, .nav-pill { transition-duration: .4s; }
+/* Each page fades in gently as it opens */
+@keyframes sh-page-in { from { opacity: 0; } to { opacity: 1; } }
+/* No fill-mode: once finished the animation is removed, so it never changes how overlays stack */
+main { animation: sh-page-in .7s var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  main { animation: none; }
+  .btn, .btn:active, .btn--gold:hover { transition: none; transform: none; }
+}

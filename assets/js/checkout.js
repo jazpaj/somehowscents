@@ -162,7 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     notice.classList.remove("show");
     const bad = [...form.querySelectorAll("input[required], select[required], input[pattern]")].filter((el) => !check(el));
-    if (bad.length) { bad[0].focus(); bad[0].scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+    if (bad.length) { bad[0].focus({ preventScroll: true }); SH.scrollToEl(bad[0], { extra: 60, focus: false }); return; }
 
     saveDetails();
     const d = Object.fromEntries(fields.map((f) => [f, form.elements[f].value.trim()]));
