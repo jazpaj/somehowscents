@@ -176,7 +176,14 @@ window.SH_PRODUCTS = [
     palette: ["#ecc6c8", "#c48e98"], cap: "gold", bestseller: true,
   },
   {
-    id: "somehow-in-love", image: "somehowscents-assets/somehow-in-love.webp?v=2", square: true, keys: "Fruity • Floral • Fresh", name: "Somehow In Love", gender: "women", family: "Fruity Floral",
+    id: "somehow-in-love", image: "somehowscents-assets/somehow-in-love.webp?v=2", square: true,
+    gallery: [
+      { src: "somehowscents-assets/products/somehow-in-love-angled.webp", alt: "Somehow In Love bottle lying at an angle on a warm clay background" },
+      { src: "somehowscents-assets/products/somehow-in-love-open.webp", alt: "Somehow In Love with its gold cap off, showing the gold spray nozzle" },
+      { src: "somehowscents-assets/products/somehow-in-love-label.webp", alt: "Close-up of the cream and gold Somehow In Love label: Eau de Parfum for women, 30 mL" },
+      { src: "somehowscents-assets/products/somehow-in-love-three-quarter.webp", alt: "Somehow In Love bottle from a three-quarter angle" },
+    ],
+    keys: "Fruity • Floral • Fresh", name: "Somehow In Love", gender: "women", family: "Fruity Floral",
     tagline: "Butterflies, bottled.", mood: "Bright, flirtatious, effortless.",
     description: "Juicy lychee and blood orange open onto freesia and peony petals, settling into a soft trail of sheer musk and cedar. Light on its feet and impossible not to smile in.",
     notes: { top: ["Lychee", "Blood Orange"], heart: ["Freesia", "Peony"], base: ["Sheer Musk", "Virginia Cedar"] },
