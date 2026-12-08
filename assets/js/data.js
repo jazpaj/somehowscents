@@ -161,7 +161,14 @@ window.SH_PRODUCTS = [
     palette: ["#f6e0d8", "#ddb2a6"], cap: "gold",
   },
   {
-    id: "somehow-unforgettable", image: "somehowscents-assets/somehow-unforgettable.webp?v=2", square: true, keys: "Rose • Cherry • Praline", name: "Somehow Unforgettable", gender: "women", family: "Gourmand Rose",
+    id: "somehow-unforgettable", image: "somehowscents-assets/somehow-unforgettable.webp?v=2", square: true,
+    gallery: [
+      { src: "somehowscents-assets/products/somehow-unforgettable-angled.webp", alt: "Somehow Unforgettable bottle lying at an angle on a warm clay background" },
+      { src: "somehowscents-assets/products/somehow-unforgettable-open.webp", alt: "Somehow Unforgettable with its gold cap off, showing the gold spray nozzle" },
+      { src: "somehowscents-assets/products/somehow-unforgettable-label.webp", alt: "Close-up of the cream and gold Somehow Unforgettable label: Eau de Parfum for women, 30 mL" },
+      { src: "somehowscents-assets/products/somehow-unforgettable-three-quarter.webp", alt: "Somehow Unforgettable bottle from a three-quarter angle" },
+    ],
+    keys: "Rose • Cherry • Praline", name: "Somehow Unforgettable", gender: "women", family: "Gourmand Rose",
     tagline: "Dark rose, worn like a secret.", mood: "Sultry, plush, after-hours.",
     description: "Black cherry and Turkish rose wrapped in praline, patchouli and smoked vanilla. A deep evening signature for the woman who arrives late and leaves an impression.",
     notes: { top: ["Black Cherry", "Saffron"], heart: ["Turkish Rose", "Violet Leaf"], base: ["Praline", "Patchouli", "Smoked Vanilla"] },
