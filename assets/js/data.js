@@ -85,7 +85,7 @@ window.SH_CONFIG = {
 window.SH_PRODUCTS = [
   // ========== HER ==========
   {
-    id: "somehow-after-you", image: "somehowscents-assets/somehow-after-you.webp", keys: "Floral • Musk • Soft", name: "Somehow After You", gender: "women", family: "Floral Musk",
+    id: "somehow-after-you", image: "somehowscents-assets/somehow-after-you.webp?v=2", square: true, keys: "Floral • Musk • Soft", name: "Somehow After You", gender: "women", family: "Floral Musk",
     tagline: "The room still smells like them.", mood: "Soft, lingering, quietly devastating.",
     description: "A skin-close bloom of white peony and pear blossom that softens into clean musk and warm cashmere wood. Designed to be noticed only when someone leans in — and remembered long after they’ve gone.",
     notes: { top: ["Pear Blossom", "Pink Pepper"], heart: ["White Peony", "Jasmine Sambac"], base: ["White Musk", "Cashmere Wood", "Ambrette"] },
@@ -93,7 +93,7 @@ window.SH_PRODUCTS = [
     palette: ["#f7d6d4", "#e4a7ab"], cap: "gold", bestseller: true,
   },
   {
-    id: "somehow-yours", image: "somehowscents-assets/somehow-yours.webp", keys: "Vanilla • Tonka • Creamy", name: "Somehow Yours", gender: "women", family: "Woody Vanilla",
+    id: "somehow-yours", image: "somehowscents-assets/somehow-yours.webp?v=2", square: true, keys: "Vanilla • Tonka • Creamy", name: "Somehow Yours", gender: "women", family: "Woody Vanilla",
     tagline: "A promise you can wear.", mood: "Comforting, intimate, timeless.",
     description: "Creamy tonka, Madagascan vanilla and blonde woods lifted by a whisper of iris and salted skin. The kind of scent people ask about — and you never quite want to tell them.",
     notes: { top: ["Iris", "Sea Salt"], heart: ["Heliotrope", "Almond Milk"], base: ["Madagascan Vanilla", "Tonka Bean", "Blonde Woods"] },
@@ -101,7 +101,7 @@ window.SH_PRODUCTS = [
     palette: ["#f6e0d8", "#ddb2a6"], cap: "gold",
   },
   {
-    id: "somehow-unforgettable", image: "somehowscents-assets/somehow-unforgettable.webp", keys: "Rose • Cherry • Praline", name: "Somehow Unforgettable", gender: "women", family: "Gourmand Rose",
+    id: "somehow-unforgettable", image: "somehowscents-assets/somehow-unforgettable.webp?v=2", square: true, keys: "Rose • Cherry • Praline", name: "Somehow Unforgettable", gender: "women", family: "Gourmand Rose",
     tagline: "Dark rose, worn like a secret.", mood: "Sultry, plush, after-hours.",
     description: "Black cherry and Turkish rose wrapped in praline, patchouli and smoked vanilla. A deep evening signature for the woman who arrives late and leaves an impression.",
     notes: { top: ["Black Cherry", "Saffron"], heart: ["Turkish Rose", "Violet Leaf"], base: ["Praline", "Patchouli", "Smoked Vanilla"] },
@@ -109,7 +109,7 @@ window.SH_PRODUCTS = [
     palette: ["#ecc6c8", "#c48e98"], cap: "gold", bestseller: true,
   },
   {
-    id: "somehow-in-love", image: "somehowscents-assets/somehow-in-love.webp", keys: "Fruity • Floral • Fresh", name: "Somehow In Love", gender: "women", family: "Fruity Floral",
+    id: "somehow-in-love", image: "somehowscents-assets/somehow-in-love.webp?v=2", square: true, keys: "Fruity • Floral • Fresh", name: "Somehow In Love", gender: "women", family: "Fruity Floral",
     tagline: "Butterflies, bottled.", mood: "Bright, flirtatious, effortless.",
     description: "Juicy lychee and blood orange open onto freesia and peony petals, settling into a soft trail of sheer musk and cedar. Light on its feet and impossible not to smile in.",
     notes: { top: ["Lychee", "Blood Orange"], heart: ["Freesia", "Peony"], base: ["Sheer Musk", "Virginia Cedar"] },
@@ -117,7 +117,7 @@ window.SH_PRODUCTS = [
     palette: ["#f8cdb8", "#e79a7e"], cap: "gold",
   },
   {
-    id: "somehow-divine", image: "somehowscents-assets/somehow-divine.webp", keys: "Amber • Neroli • Warm", name: "Somehow Divine", gender: "women", family: "Amber Floral",
+    id: "somehow-divine", image: "somehowscents-assets/somehow-divine.webp?v=2", square: true, keys: "Amber • Neroli • Warm", name: "Somehow Divine", gender: "women", family: "Amber Floral",
     tagline: "Sunlight caught on bare shoulders.", mood: "Warm, glowing, radiant.",
     description: "Orange blossom and solar neroli melt into honeyed amber and vanilla orchid. It wears like the last hour of light — golden, flattering, impossible to rush.",
     notes: { top: ["Bergamot", "Neroli"], heart: ["Orange Blossom", "Tiaré Flower"], base: ["Amber", "Vanilla Orchid", "Sandalwood"] },
