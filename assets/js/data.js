@@ -173,7 +173,15 @@ window.SH_PRODUCTS = [
 
   // ========== HIM ==========
   {
-    id: "somehow-familiar", image: "somehowscents-assets/somehow-familiar.webp?v=2", square: true, keys: "Fresh • Lavender • Woody", name: "Somehow Familiar", gender: "men", family: "Aromatic Woody",
+    id: "somehow-familiar", image: "somehowscents-assets/somehow-familiar.webp?v=2", square: true,
+    // Extra photos for the product page gallery (shown after the main image)
+    gallery: [
+      { src: "somehowscents-assets/products/somehow-familiar-angled.webp", alt: "Somehow Familiar bottle lying at an angle on a warm clay background" },
+      { src: "somehowscents-assets/products/somehow-familiar-open.webp", alt: "Somehow Familiar with its black cap off, showing the gold spray nozzle" },
+      { src: "somehowscents-assets/products/somehow-familiar-label.webp", alt: "Close-up of the black and gold Somehow Familiar label: Eau de Parfum for men, 30 mL" },
+      { src: "somehowscents-assets/products/somehow-familiar-three-quarter.webp", alt: "Somehow Familiar bottle from a three-quarter angle" },
+    ],
+    keys: "Fresh • Lavender • Woody", name: "Somehow Familiar", gender: "men", family: "Aromatic Woody",
     tagline: "You’ve never met. It feels like you have.", mood: "Magnetic, clean, confident.",
     description: "Cool bergamot and cardamom over a heart of lavender and vetiver, grounded by ambroxan and smooth cedar. A modern signature that reads as instantly trustworthy — and strangely unforgettable.",
     notes: { top: ["Calabrian Bergamot", "Green Cardamom"], heart: ["French Lavender", "Haitian Vetiver"], base: ["Ambroxan", "Atlas Cedar", "Grey Musk"] },

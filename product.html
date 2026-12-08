@@ -56,9 +56,19 @@
 
       let size = C.sizes[0].id, qty = 1;
       const perBottleInSet = (C.offer.price / C.offer.picks).toFixed(2);
+      // Main photo first, then any extra gallery photos
+      const gallery = p.image ? [{ src: p.image, alt: p.name }, ...(p.gallery || [])] : [];
 
       document.getElementById("pdp").innerHTML = `
-        <div class="pdp-media">${tileScene(p)}</div>
+        ${gallery.length > 1 ? `<div class="pdp-gallery">
+          <div class="pdp-media pdp-media--photo" id="pdp-main" tabindex="0" aria-roledescription="carousel" aria-label="${esc(p.name)} photos. Use the arrow keys to browse.">
+            <img class="pdp-main-img" id="pdp-main-img" src="${gallery[0].src}" alt="${esc(gallery[0].alt)}" fetchpriority="high" />
+            <span class="pdp-count" id="pdp-count" aria-hidden="true">1 / ${gallery.length}</span>
+          </div>
+          <div class="pdp-thumbs" role="group" aria-label="Choose a photo">
+            ${gallery.map((g, i) => `<button type="button" class="pdp-thumb" data-i="${i}" aria-label="Show photo ${i + 1} of ${gallery.length}" aria-pressed="${i === 0}"><img src="${g.src}" alt="" loading="lazy" decoding="async" /></button>`).join("")}
+          </div>
+        </div>` : `<div class="pdp-media">${tileScene(p)}</div>`}
         <div>
           <nav class="crumbs"><a href="index.html">Home</a> / <a href="${coll.href}">${coll.label}</a> / ${esc(p.name)}</nav>
           <span class="eyebrow">${esc(p.family)} · Eau de Parfum</span>
@@ -116,6 +126,41 @@
         priceEl.textContent = money(s.price * qty);
         document.getElementById("qval").textContent = qty;
       };
+      // Photo gallery: thumbnails, arrow keys and swipe
+      if (gallery.length > 1) {
+        const main = document.getElementById("pdp-main"), img = document.getElementById("pdp-main-img");
+        const count = document.getElementById("pdp-count"), thumbs = [...document.querySelectorAll(".pdp-thumb")];
+        let cur = 0;
+        const show = (i) => {
+          i = (i + gallery.length) % gallery.length;
+          if (i === cur) return;
+          cur = i;
+          img.classList.add("is-swapping");
+          const next = new Image();
+          next.src = gallery[i].src;
+          next.decode().catch(() => {}).then(() => {
+            img.src = gallery[i].src; img.alt = gallery[i].alt;
+            img.classList.remove("is-swapping");
+          });
+          count.textContent = `${i + 1} / ${gallery.length}`;
+          thumbs.forEach((t, k) => t.setAttribute("aria-pressed", k === i));
+          thumbs[i].scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+        };
+        thumbs.forEach((t) => t.addEventListener("click", () => show(+t.dataset.i)));
+        main.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+          if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+        });
+        let x0 = null, y0 = 0;
+        main.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+        main.addEventListener("touchend", (e) => {
+          if (x0 === null) return;
+          const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+          x0 = null;
+        });
+      }
+
       document.getElementById("sizes").addEventListener("click", (e) => {
         const b = e.target.closest(".size"); if (!b) return;
         size = b.dataset.size;
