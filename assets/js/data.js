@@ -191,7 +191,14 @@ window.SH_PRODUCTS = [
     palette: ["#f8cdb8", "#e79a7e"], cap: "gold",
   },
   {
-    id: "somehow-divine", image: "somehowscents-assets/somehow-divine.webp?v=2", square: true, keys: "Amber • Neroli • Warm", name: "Somehow Divine", gender: "women", family: "Amber Floral",
+    id: "somehow-divine", image: "somehowscents-assets/somehow-divine.webp?v=2", square: true,
+    gallery: [
+      { src: "somehowscents-assets/products/somehow-divine-angled.webp", alt: "Somehow Divine bottle lying at an angle on a warm clay background" },
+      { src: "somehowscents-assets/products/somehow-divine-open.webp", alt: "Somehow Divine with its gold cap off, showing the gold spray nozzle" },
+      { src: "somehowscents-assets/products/somehow-divine-label.webp", alt: "Close-up of the cream and gold Somehow Divine label: Eau de Parfum for women, 30 mL" },
+      { src: "somehowscents-assets/products/somehow-divine-three-quarter.webp", alt: "Somehow Divine bottle from a three-quarter angle" },
+    ],
+    keys: "Amber • Neroli • Warm", name: "Somehow Divine", gender: "women", family: "Amber Floral",
     tagline: "Sunlight caught on bare shoulders.", mood: "Warm, glowing, radiant.",
     description: "Orange blossom and solar neroli melt into honeyed amber and vanilla orchid. It wears like the last hour of light — golden, flattering, impossible to rush.",
     notes: { top: ["Bergamot", "Neroli"], heart: ["Orange Blossom", "Tiaré Flower"], base: ["Amber", "Vanilla Orchid", "Sandalwood"] },
