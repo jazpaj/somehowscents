@@ -146,7 +146,14 @@ window.SH_PRODUCTS = [
     palette: ["#f7d6d4", "#e4a7ab"], cap: "gold", bestseller: true,
   },
   {
-    id: "somehow-yours", image: "somehowscents-assets/somehow-yours.webp?v=2", square: true, keys: "Vanilla • Tonka • Creamy", name: "Somehow Yours", gender: "women", family: "Woody Vanilla",
+    id: "somehow-yours", image: "somehowscents-assets/somehow-yours.webp?v=2", square: true,
+    gallery: [
+      { src: "somehowscents-assets/products/somehow-yours-angled.webp", alt: "Somehow Yours bottle lying at an angle on a warm clay background" },
+      { src: "somehowscents-assets/products/somehow-yours-open.webp", alt: "Somehow Yours with its gold cap off, showing the gold spray nozzle" },
+      { src: "somehowscents-assets/products/somehow-yours-label.webp", alt: "Close-up of the cream and gold Somehow Yours label: Eau de Parfum for women, 30 mL" },
+      { src: "somehowscents-assets/products/somehow-yours-three-quarter.webp", alt: "Somehow Yours bottle from a three-quarter angle" },
+    ],
+    keys: "Vanilla • Tonka • Creamy", name: "Somehow Yours", gender: "women", family: "Woody Vanilla",
     tagline: "A promise you can wear.", mood: "Comforting, intimate, timeless.",
     description: "Creamy tonka, Madagascan vanilla and blonde woods lifted by a whisper of iris and salted skin. The kind of scent people ask about — and you never quite want to tell them.",
     notes: { top: ["Iris", "Sea Salt"], heart: ["Heliotrope", "Almond Milk"], base: ["Madagascan Vanilla", "Tonka Bean", "Blonde Woods"] },
