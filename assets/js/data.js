@@ -55,7 +55,7 @@ window.SH_CONFIG = {
     satin: "somehowscents-assets/satin-background.webp",     // bundle bar / promo backdrop
     men: "somehowscents-assets/men-lifestyle.webp",          // "For Men" tile
     women: "somehowscents-assets/women-lifestyle.webp",      // "For Women" tile
-    giftbox: "somehowscents-assets/five-fragrance-gift-box.webp?v=2",
+    giftbox: "somehowscents-assets/five-fragrance-gift-box.webp?v=3",
     mensCollection: "somehowscents-assets/mens-collection.webp?v=3",
     womensCollection: "somehowscents-assets/womens-collection.webp?v=3",
   },
