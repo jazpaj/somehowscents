@@ -708,6 +708,19 @@ details.acc .acc-body { padding: 0 0 22px; color: var(--ink-2); font-size: 15px;
 .dark-hero .scene:has(.hero-photo--full) { left: 0; }
 .dark-hero .hero-photo--full { object-position: 85% 50%; }
 .dark-hero:has(.hero-photo--full)::after { background: linear-gradient(90deg, rgba(19,18,17,.85) 0%, rgba(19,18,17,.45) 38%, rgba(19,18,17,0) 58%); }
+/* Wide screens: keep the photo at its natural shape, pinned right, instead of
+   stretching it edge to edge (which zoomed in and cropped the bottles). The
+   left edge fades into the hero's dark background. */
+@media (min-width: 901px) {
+  .dark-hero:has(.hero-photo--full) { background: #130b09; }
+  .dark-hero .hero-photo--full {
+    left: auto; right: 0; width: auto; max-width: none;
+    aspect-ratio: 1672 / 941; object-position: 100% 50%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 22%);
+  }
+  .home-hero .hero-copy { padding-top: clamp(70px, 6vw, 120px); padding-bottom: clamp(80px, 6.5vw, 130px); }
+}
 @media (max-width: 900px) {
   .dark-hero .hero-photo--full { object-position: 88% 50%; }
   .dark-hero:has(.hero-photo--full)::after { background: linear-gradient(180deg, rgba(19,18,17,0) 45%, rgba(19,18,17,.7) 100%); height: 340px; bottom: auto; }
