@@ -1259,3 +1259,19 @@ h2.lined::after { background: linear-gradient(270deg, transparent, var(--gold-2)
 @media (prefers-reduced-motion: reduce) {
   .offer-band-photo img, .sig-img, .sig-img img, .cat-tile .cat-art { transition: none; transform: none !important; }
 }
+
+/* Home: feature strip between hero and Signature Offer */
+.feat-strip { background: var(--sand); border-bottom: 1px solid var(--line); }
+.feat-strip-row { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 30px; padding-bottom: 30px; }
+.fs-item { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 4px 20px; color: var(--ink); }
+.fs-item + .fs-item { border-left: 1px solid rgba(166,139,91,.35); }
+.fs-item .ic { width: 34px; height: 34px; flex: none; color: var(--gold); stroke-width: 1.1; }
+.fs-item strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 19px; line-height: 1.2; }
+.fs-item small { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+@media (max-width: 760px) {
+  .feat-strip-row { padding-top: 22px; padding-bottom: 22px; }
+  .fs-item { flex-direction: column; text-align: center; gap: 8px; padding: 0 8px; }
+  .fs-item .ic { width: 28px; height: 28px; }
+  .fs-item strong { font-size: 15px; }
+  .fs-item small { font-size: 9.5px; letter-spacing: .08em; }
+}
