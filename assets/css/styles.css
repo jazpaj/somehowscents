@@ -1275,3 +1275,23 @@ h2.lined::after { background: linear-gradient(270deg, transparent, var(--gold-2)
   .fs-item strong { font-size: 15px; }
   .fs-item small { font-size: 9.5px; letter-spacing: .08em; }
 }
+
+/* Home: Ingredients as a full-width band */
+.ing-band { margin: 0 0 50px; padding: 78px 0 0; background: radial-gradient(60% 90% at 50% 0%, #2a1d15 0%, #140e0b 60%, #0d0907 100%); color: #ebe4d8; border-top: 1px solid rgba(201,176,127,.25); border-bottom: 1px solid rgba(201,176,127,.25); }
+.ing-band .ing-head { margin-bottom: 40px; }
+.ing-band .ing-head .eyebrow { color: var(--gold-2); letter-spacing: .4em; }
+.ing-band .ing-head h2 { color: #faf6ef; font-size: clamp(32px, 3.8vw, 52px); }
+.ing-band .ing-head h2 .it { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+.ing-band .ing-row { gap: 2px; }
+.ing-band .ing { border-radius: 0; aspect-ratio: 3 / 4; }
+.ing-band .ing img { transition: transform 1.4s var(--ease); }
+.ing-band .ing figcaption { left: 26px; right: 26px; bottom: 26px; font-size: 14px; }
+.ing-band .ing figcaption strong { font-size: clamp(22px, 1.9vw, 30px); margin-bottom: 4px; }
+@media (max-width: 760px) {
+  .ing-band { padding-top: 56px; }
+  .ing-band .ing-head { margin-bottom: 28px; }
+  .ing-band .ing-row { grid-template-columns: repeat(5, 78%); padding-bottom: 0; scrollbar-width: none; }
+  .ing-band .ing-row::-webkit-scrollbar { display: none; }
+  .ing-band .ing { aspect-ratio: 4 / 5; }
+  .ing-band .ing figcaption { left: 18px; right: 18px; bottom: 18px; }
+}
