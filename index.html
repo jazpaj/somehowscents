@@ -21,29 +21,16 @@
     .home-hero h1 { margin-top: 18px; }
     .home-hero .cta-row .btn .ic { width: 16px; height: 16px; }
 
-    /* Offer card */
-    .offer-card .ribbon { width: 210px; right: -6px; top: -14px; filter: drop-shadow(0 6px 8px rgba(64,60,56, .18)); z-index: 1; }
-    .offer-card-visual { padding-top: 34px; padding-bottom: 34px; }
-    .offer-card-copy .btn { margin-top: 10px; }
-    .offer-card-copy .btn .ic { width: 16px; height: 16px; }
 
     /* Category tiles: illustrated stand-in for photography */
     .cat-tile .cat-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .cat-tile .cat-bottles { right: 92px; bottom: -22px; }
     .cat-tile h3, .cat-tile p { z-index: 1; }
-    .cat-tile .circle-arrow { transition: background .3s, transform .4s var(--ease); }
-    .cat-tile:hover .circle-arrow { background: rgba(235,231,226, .14); transform: translateX(3px); }
     .cat-tile .cat-art + .cat-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,15,14, .65) 0%, rgba(16,15,14, .15) 60%, rgba(16,15,14, 0) 100%); }
 
-    .coll-rows { margin-bottom: 44px; }
     /* Stop .foot-arch's negative margin collapsing through the footer's margin-top
        (otherwise the curved footer overlaps the trust row). Safe to drop once fixed in styles.css. */
     .site-footer { display: flow-root; overflow-x: clip; } /* ::before is 130% wide and caused sideways scroll on phones */
-    .mini span { color: var(--ink); }
-    /* equal columns even when a name (UNFORGETTABLE) is wider than its cell; it overflows centered */
-    .mini-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .mini { min-width: 0; }
-    .mini span { white-space: nowrap; }
 
     /* Reviews (only shown when C.reviews has entries) */
     .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -69,15 +56,11 @@
       .cat-tile h3 { font-size: 30px; }
     }
     @media (max-width: 520px) {
-      .explore-head { margin-top: 60px; }
+      .sig-head { margin-top: 56px; }
       .hero-copy .cta-row .btn { flex: 1 1 100%; }
       .feats { gap: 14px; justify-content: space-between; }
       .feat { font-size: 13px; flex: 1; }
-      .offer-card .ribbon { width: 130px; }
       .cat-tile .cat-bottles { display: none; }
-      .mini-row { gap: 4px; }
-      .mini span { font-size: 9px; letter-spacing: .03em; }
-      .mini svg { width: 82%; }
       .trust-row > div { gap: 10px; padding: 4px 10px; font-size: 13.5px; }
       .trust-row .ic { width: 28px; height: 28px; }
     }
@@ -108,61 +91,53 @@
       </div>
     </section>
 
-    <!-- 2. Offer card -->
-    <div class="wrap">
-      <section class="offer-card reveal" aria-labelledby="offer-title">
-        <svg class="ribbon" viewBox="0 0 220 200" aria-hidden="true">
-          <defs>
-            <linearGradient id="satinA" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#bda87e"/><stop offset=".3" stop-color="#e4dcd0"/>
-              <stop offset=".55" stop-color="#b6a176"/><stop offset=".8" stop-color="#e3d3b3"/><stop offset="1" stop-color="#9c875e"/>
-            </linearGradient>
-          </defs>
-          <path d="M60 -10 C 78 40, 150 34, 142 78 C 136 110, 96 104, 106 78 C 116 52, 168 66, 188 106 C 202 136, 212 170, 236 196" stroke="#806e4a" stroke-opacity=".25" stroke-width="20" fill="none" transform="translate(3 5)"/>
-          <path d="M60 -10 C 78 40, 150 34, 142 78 C 136 110, 96 104, 106 78 C 116 52, 168 66, 188 106 C 202 136, 212 170, 236 196" stroke="url(#satinA)" stroke-width="20" fill="none"/>
-          <path d="M60 -10 C 78 40, 150 34, 142 78 C 136 110, 96 104, 106 78 C 116 52, 168 66, 188 106 C 202 136, 212 170, 236 196" stroke="#f8f4ef" stroke-opacity=".55" stroke-width="2.5" fill="none" transform="translate(-4 -2)"/>
-        </svg>
-        <div class="offer-card-visual" id="offer-visual"></div>
-        <div class="offer-card-copy">
-          <span class="eyebrow">Signature Offer</span>
-          <h2 id="offer-title">Choose Any 5<br>Fragrances for $119.99</h2>
-          <p>Mix and match from our 10 signature scents — 5 for him, 5 for her.</p>
-          <a class="btn" href="offer.html" data-icon="arrow">Build Your Set Now</a>
+    <!-- 2. Signature offer (full-width band) -->
+    <section class="offer-band" aria-labelledby="offer-title">
+      <div class="offer-band-photo" id="offer-visual"></div>
+      <div class="wrap offer-band-inner">
+        <div class="offer-band-copy reveal">
+          <span class="eyebrow">Signature Offer · The Somehow Five</span>
+          <h2 id="offer-title">Choose any <em class="gold-text">five.</em></h2>
+          <div class="ob-price"><span class="ob-amount" id="ob-price">$119.99</span><span class="ob-was" id="ob-was"></span></div>
+          <p>Mix and match from our 10 signature scents — 5 for him, 5 for her. Every bottle is a full 30ml eau de parfum.</p>
+          <ul class="ob-perks">
+            <li data-icon="diamond"><span>Any 5 of<br>our 10 scents</span></li>
+            <li data-icon="flask"><span>Full 30ml<br>bottles</span></li>
+            <li data-icon="truck"><span>Free U.S.<br>shipping</span></li>
+          </ul>
+          <div class="ob-ctas">
+            <a class="btn btn--champ" href="offer.html" data-icon="arrow">Build Your Set</a>
+            <a class="ob-link" href="#collection">Meet the ten</a>
+          </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
     <!-- 3–6. Collection explorer -->
     <section class="wrap" id="collection">
-      <div class="explore-head reveal">
-        <span class="eyebrow">Explore the Collection</span>
-        <h2>10 Signature Fragrances</h2>
-        <p>Two collections. One story — yours.</p>
+      <div class="sig-head reveal">
+        <h2 class="lined">10 Signature Fragrances</h2>
+        <p>A curated collection of ten distinctive scents — five for men and five for women — made for every mood, moment and version of you.</p>
       </div>
 
       <div class="cat-tiles reveal">
         <a class="cat-tile cat-tile--men" href="men.html" id="tile-men">
           <h3>For Men</h3>
           <p>Bold. Refined. Distinct.</p>
-          <span class="circle-arrow" data-icon="arrow"></span>
+          <span class="cat-btn">Explore Men’s Collection <span data-icon="chevron"></span></span>
         </a>
         <a class="cat-tile cat-tile--women" href="women.html" id="tile-women">
           <h3>For Women</h3>
           <p>Elegant. Confident. Alluring.</p>
-          <span class="circle-arrow" data-icon="arrow"></span>
+          <span class="cat-btn">Explore Women’s Collection <span data-icon="chevron"></span></span>
         </a>
       </div>
 
-      <div class="coll-rows reveal">
-        <div class="coll-row">
-          <div class="row-title">Men’s Collection (5)</div>
-          <div class="mini-row" id="mini-men"></div>
-        </div>
-        <div class="coll-row">
-          <div class="row-title">Women’s Collection (5)</div>
-          <div class="mini-row" id="mini-women"></div>
-        </div>
+      <div class="sig-head sig-head--sub reveal">
+        <h2 class="lined">Our Fragrances</h2>
+        <p>Ten signature scents. Endless ways to wear your story.</p>
       </div>
+      <div class="sig-grid" id="sig-grid"></div>
 
       <div class="ingredients reveal" id="ingredients">
         <div class="ing-head"><span class="eyebrow">The Ingredients</span><h2>Crafted from <em class="it">rare, beautiful things.</em></h2></div>
@@ -230,9 +205,9 @@
 
       // Hero + offer visuals
       $("#hero-scene").innerHTML = heroScene(["somehow-untamed", "somehow-after-you"]);
-      $("#offer-visual").innerHTML = giftBox([
-        "somehow-familiar", "somehow-after-you", "somehow-in-love", "somehow-divine", "somehow-midnight",
-      ]);
+      $("#offer-visual").innerHTML = C.images.giftbox
+        ? `<img src="${esc(C.images.giftbox)}" alt="The Somehow Five gift box holding five 30ml fragrances" loading="lazy" />`
+        : giftBox(["somehow-familiar", "somehow-after-you", "somehow-in-love", "somehow-divine", "somehow-midnight"]);
 
       // Category tiles: photo if provided, else illustrated backdrop + bottles
       const tileBg = (g) => g === "men"
@@ -260,10 +235,20 @@
         tile.insertAdjacentHTML("afterbegin", art);
       });
 
-      // Mini collection rows
-      const mini = (p) => `<a class="mini" href="product.html?id=${p.id}">${bottle(p, { label: false })}<span>${esc(p.name).replace(/^Somehow\s+/i, "Somehow<br>")}</span></a>`;
-      $("#mini-men").innerHTML = P.filter((p) => p.gender === "men").map(mini).join("");
-      $("#mini-women").innerHTML = P.filter((p) => p.gender === "women").map(mini).join("");
+      // Signature grid: men first, then women
+      const size = (C.sizes || [])[0] || { price: 48, label: "30ml" };
+      const card = (p) => `<a class="sig-card reveal" href="product.html?id=${p.id}">
+          <span class="sig-img"><img src="${esc(p.image)}" alt="${esc(p.name)} eau de parfum, 30ml bottle" loading="lazy" width="600" height="600" /></span>
+          <span class="sig-name">${esc(p.name)}</span>
+          <span class="sig-meta">Eau de Parfum · 30 mL</span>
+          <span class="sig-price">${SH.money(size.price)}</span>
+        </a>`;
+      $("#sig-grid").innerHTML = [...P.filter((p) => p.gender === "men"), ...P.filter((p) => p.gender === "women")].map(card).join("");
+
+      // Offer price, and what five bottles cost on their own
+      $("#ob-price").textContent = SH.money(C.offer.price);
+      const worth = size.price * (C.offer.picks || 5);
+      if (worth > C.offer.price) $("#ob-was").innerHTML = `<s>${SH.money(worth)}</s> if bought separately`;
 
       // Reviews (real, verified only — see data.js)
       if (C.reviews && C.reviews.length) {
