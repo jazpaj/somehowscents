@@ -1317,3 +1317,18 @@ h2.lined::after { background: linear-gradient(270deg, transparent, var(--gold-2)
   .hero-btn { flex: 1 1 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-btn--gold:hover { transform: none; } }
+
+/* Signature Offer: content spans the full width — photo bleeds to the left edge */
+.offer-band::before { display: none; }
+.offer-band-inner { grid-template-columns: 56% 1fr; gap: 0; padding: 0; align-items: stretch; min-height: clamp(460px, 40vw, 640px); }
+.offer-band-photo::before { display: none; }
+.offer-band-photo { overflow: hidden; }
+.offer-band-photo img { height: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; object-position: 55% 50%; }
+.offer-band-photo:hover img { transform: scale(1.03); }
+.offer-band-copy { align-self: center; max-width: 700px; padding: 64px clamp(28px, 4.5vw, 96px); }
+.offer-band-copy h2 { white-space: nowrap; }
+@media (max-width: 900px) {
+  .offer-band-inner { grid-template-columns: 1fr; min-height: 0; }
+  .offer-band-photo img { aspect-ratio: 2000 / 930; height: auto; }
+  .offer-band-copy { max-width: none; padding: 40px 20px 56px; }
+}
