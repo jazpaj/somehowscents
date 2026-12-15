@@ -1559,6 +1559,16 @@ a.rv-scent:hover { color: var(--ink); }
 a.rv-scent:hover span { margin-left: 4px; }
 .rv-scent--plain { color: var(--muted); }
 
+/* Black cards */
+.rv-card { background: #0f0c0a; background-image: radial-gradient(120% 80% at 100% 0%, rgba(201,176,127,.13) 0%, transparent 55%); border-color: #2a241d; box-shadow: 0 18px 38px -24px rgba(20,12,4,.7); }
+.rv-card:hover { border-color: rgba(201,176,127,.55); box-shadow: 0 26px 44px -24px rgba(20,12,4,.8); }
+.rv-card h3 { color: #f6efe3; }
+.rv-card p { color: #c9bfae; }
+.rv-mark { fill: #d6b77c; opacity: 1; }
+.rv-scent { color: #e0c58f; border-top-color: rgba(239,231,217,.14); }
+a.rv-scent:hover { color: #f6efe3; }
+.rv-scent--plain { color: #9a8f7e; }
+
 @media (max-width: 640px) {
   .rv-nav { display: none; }
   .rv-head { margin-bottom: 26px; }
