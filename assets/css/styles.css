@@ -1725,3 +1725,14 @@ html.hero-cine .hero-light .hero-title em { animation: none; }
   .dark-hero.home-hero.hero-light .hero-copy > p { font-size: 15.5px; line-height: 1.55; }
   .dark-hero.home-hero.hero-light .hero-btn--line { background: transparent; border-color: #1c1714; color: #1c1714; }
 }
+
+/* Light hero on wide screens (27" monitors etc.): copy hugs the left edge
+   like the reference instead of sitting in the centred 1240px column,
+   and the headline keeps growing with the screen. */
+@media (min-width: 1500px) {
+  .dark-hero.home-hero.hero-light > .wrap { max-width: none; padding-left: 5.5vw; padding-right: 5.5vw; }
+  .dark-hero.hero-light .scene:has(.hero-photo--full) { left: 40%; }
+  .dark-hero.home-hero.hero-light .hero-copy h1.hero-title { font-size: min(7.4vw, 190px); }
+  .dark-hero.home-hero.hero-light .hero-copy .eyebrow { font-size: max(12.5px, .62vw); }
+  .dark-hero.home-hero.hero-light .hero-copy > p { font-size: max(19px, 1.05vw); max-width: max(450px, 24vw); }
+}
