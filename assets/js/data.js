@@ -8,12 +8,12 @@ window.SH_CONFIG = {
   brand: "Somehow Scents",
   domain: "somehowscents.com",
 
-  // ---- Business details used in legal pages (address and state still to fill in) ----
+  // ---- Business details used in legal pages ----
   legalName: "Allied Industrial Ventures, LLC",
-  address: "[Street Address], [City], [State] [ZIP], United States",
+  address: "191 Vassar Rd, Poughkeepsie, NY 12603, United States",
   supportEmail: "care@somehowscents.com",
   privacyEmail: "privacy@somehowscents.com",
-  governingState: "[State]",
+  governingState: "New York",
   policyUpdated: "December 9, 2026",
 
   currency: "USD",
