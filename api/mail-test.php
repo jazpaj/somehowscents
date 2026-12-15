@@ -11,6 +11,7 @@
                                                              support email to support@
 
    Without &to= every test goes to the support inbox.
+   Add &details=1 to see the mail server's replies (passwords hidden).
    ========================================================= */
 define('SH_MAIL', 1);
 require __DIR__ . '/lib/order-mail.php';
@@ -44,8 +45,10 @@ if (!empty($_GET['send']) || !empty($_POST['send'])) {
     foreach (['customer' => sh_customer_email($o, $cfg), 'support' => sh_support_email($o, $cfg)] as $k => $m) {
         $m['to'] = $k === 'customer' ? $customerTo : $cfg['support_email'];
         $m['subject'] = '[TEST] ' . $m['subject'];
-        try { (new ShSmtp($cfg))->send($m); $out[] = "$k email: sent to {$m['to']}"; }
+        $smtp = new ShSmtp($cfg);
+        try { $smtp->send($m); $out[] = "$k email: sent to {$m['to']}"; }
         catch (Throwable $e) { $out[] = "$k email: FAILED - " . $e->getMessage(); sh_log($cfg, "Test $k failed: " . $e->getMessage()); }
+        if (!empty($_GET['details'])) $out[] = "---- $k: mail server conversation ----\n" . $smtp->transcript() . "\n";
     }
     exit(implode("\n", $out) . "\n");
 }

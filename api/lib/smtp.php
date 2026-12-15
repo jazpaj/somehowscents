@@ -17,6 +17,9 @@ class ShSmtp
 
     public function __construct(array $cfg) { $this->cfg = $cfg; }
 
+    /** The conversation with the mail server (password lines hidden). */
+    public function transcript() { return implode("\n", $this->log); }
+
     /**
      * @param array $msg  to, to_name, subject, html, text, reply_to (optional), reply_to_name (optional)
      */
