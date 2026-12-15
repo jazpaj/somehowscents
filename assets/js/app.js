@@ -268,12 +268,10 @@
 
   function header(variant) {
     const here = location.pathname.split("/").pop() || "index.html";
-    // A product page belongs to its collection, so Women/Men stay highlighted there.
-    const pid = here === "product.html" ? new URLSearchParams(location.search).get("id") : null;
-    const section = pid ? `${(byId[pid] || P[0]).gender}.html` : here;
-    const cur = (f) => (here === f ? ' aria-current="page"' : section === f ? ' aria-current="true"' : "");
+    // Only "Build Your Set" shows an active state, and only on its own page.
+    const cur = (f) => (f === "offer.html" && here === f ? ' aria-current="page"' : "");
     const dd = (g) => `<div class="dd">${P.filter((p) => p.gender === g)
-      .map((p) => `<a href="product.html?id=${p.id}"${p.id === pid ? ' aria-current="page"' : ""}>${bottle(p, { label: false })}<span>${esc(p.name)}<small>${esc(p.family)}</small></span></a>`).join("")}
+      .map((p) => `<a href="product.html?id=${p.id}">${bottle(p, { label: false })}<span>${esc(p.name)}<small>${esc(p.family)}</small></span></a>`).join("")}
       <a class="dd-all" href="${g}.html">Shop all ${g === "women" ? "women’s" : "men’s"} ${ICON.arrow}</a></div>`;
     return `
     <div class="announce">
@@ -285,7 +283,7 @@
         <span>${ICON.shield} 30-Day Hassle-Free Returns</span>
       </div>
     </div>
-    <header class="site-header${variant === "dark" ? " site-header--dark" : ""}">
+    <header class="site-header site-header--dark">
       <div class="wrap bar">
         <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
         ${logo()}
