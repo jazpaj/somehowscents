@@ -204,7 +204,7 @@
 
   <div id="sh-footer"></div>
 
-  <script src="assets/js/data.js"></script>
+  <script src="assets/js/data.js?v=r2"></script>
   <script src="assets/js/app.js?v=a1"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -333,7 +333,7 @@
       }
 
       // Home reviews (title + text) from data.js: scrolling row of cards
-      const HR = C.homeReviews || [];
+      const HR = (C.homeReviews || []).filter((r) => !r.hidden);
       if (!(C.reviews && C.reviews.length) && HR.length) {
         const track = $("#rv-track");
         $("#reviews-section").hidden = false;
