@@ -187,13 +187,24 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* ---------- Test order (no payment provider connected) ----------
-     Saves the order in this browser tab only, empties the bag and shows the
-     confirmation page. Nothing is charged, sent or stored on a server. */
-  function placeTestOrder(d, t) {
+     Nothing is charged. Sends the order to api/order.php, which emails the
+     customer and support@, then empties the bag and shows the confirmation page. */
+  async function placeTestOrder(d, t) {
     submit.disabled = true; submit.textContent = "Placing order…";
-    const n = "SS-" + String(Date.now()).slice(-6);
+    let n = "SS-" + String(Date.now()).slice(-6), emailed = false;
+    // Send the order emails through the server (api/order.php). If the server
+    // can't be reached (e.g. on GitHub Pages), the order still completes locally.
+    try {
+      const res = await fetch("api/order.php", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...d, shipping: method, marketing: form.elements.marketing.checked,
+          items: cart.items.map((i) => ({ type: i.type, id: i.id, size: i.size, picks: i.picks, qty: i.qty })) }),
+      });
+      const r = await res.json();
+      if (r.ok) { n = r.number; emailed = !!r.emailed; }
+    } catch (e) {}
     const order = {
-      number: n, placedAt: new Date().toISOString(), test: true,
+      number: n, placedAt: new Date().toISOString(), test: !emailed,
       email: d.email, ship: { firstName: d.firstName, lastName: d.lastName, address1: d.address1, address2: d.address2, city: d.city, province: d.province, zip: d.zip },
       method: methods.find((m) => m.id === method),
       items: cart.items.map((i) => ({ ...i })), sub: t.sub, shipCost: t.ship, total: t.total,
