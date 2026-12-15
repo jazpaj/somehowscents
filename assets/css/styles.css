@@ -1736,3 +1736,36 @@ html.hero-cine .hero-light .hero-title em { animation: none; }
   .dark-hero.home-hero.hero-light .hero-copy .eyebrow { font-size: max(12.5px, .62vw); }
   .dark-hero.home-hero.hero-light .hero-copy > p { font-size: max(19px, 1.05vw); max-width: max(450px, 24vw); }
 }
+
+/* Build Your Set hero on wide screens (1500px+): same fix as the home hero —
+   copy moves out to the left edge instead of the centred 1240px column, and
+   the type scales with the screen. Design otherwise unchanged. */
+@media (min-width: 1500px) {
+  .dark-hero.offer-hero > .wrap { max-width: none; padding-left: 5.5vw; padding-right: 5.5vw; }
+  .dark-hero.offer-hero .hero-copy { max-width: max(560px, 38vw); padding-top: max(60px, 4.4vw); padding-bottom: max(64px, 4.6vw); }
+  .dark-hero.offer-hero .hero-copy .eyebrow { font-size: max(10.5px, .58vw); }
+  .dark-hero.offer-hero .hero-copy h1 { font-size: min(3.9vw, 100px); }
+  .dark-hero.offer-hero .big-price { font-size: min(7.2vw, 184px); }
+  .dark-hero.offer-hero .hero-copy > p { font-size: max(18px, 1vw); max-width: max(430px, 24vw); }
+  .dark-hero.offer-hero .feats--row .feat { font-size: max(13px, .72vw); }
+  .dark-hero.offer-hero .feats--row .feat .ic { width: max(26px, 1.4vw); height: max(26px, 1.4vw); }
+}
+
+/* Build Your Set hero headline: same type as the home "Some scents / stay with
+   you." — upright heavy display cut for the heading, the "you." italic for the
+   price. Colours stay as they are (light heading, gold price). */
+.dark-hero.offer-hero .hero-copy h1 {
+  font-style: normal; font-weight: 600;
+  font-optical-sizing: none; font-variation-settings: "opsz" 96;
+  font-size: clamp(40px, 4.9vw, 72px); line-height: .92; letter-spacing: -.045em;
+}
+.dark-hero.offer-hero .big-price {
+  font-weight: 500; font-optical-sizing: none; font-variation-settings: "opsz" 96;
+  letter-spacing: -.03em; line-height: .95;
+}
+@media (min-width: 1500px) {
+  .dark-hero.offer-hero .hero-copy h1 { font-size: min(4.9vw, 126px); }
+}
+@media (max-width: 480px) {
+  .dark-hero.offer-hero .hero-copy h1 { font-size: clamp(36px, 10.6vw, 42px); }
+}
