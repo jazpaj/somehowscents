@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="somehowscents-assets/logo/favicon-64.png" />
   <link rel="apple-touch-icon" href="somehowscents-assets/logo/apple-touch-icon.png" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=cine2" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=rv1" />
   <script>
     /* Cinematic hero intro: once per visit, never for reduced-motion users. Set before first paint. */
     try {
@@ -167,12 +167,19 @@
       </div>
     </section>
 
-    <!-- 7. Reviews: hidden until real reviews are added in data.js -->
-    <section class="section" id="reviews-section" hidden>
+    <!-- 7. Reviews: filled from homeReviews in data.js (hidden while empty) -->
+    <section class="section rv-section" id="reviews-section" aria-labelledby="rv-title" hidden>
       <div class="wrap">
-        <div class="section-head"><div><span class="eyebrow">Worn &amp; Loved</span><h2>What people are <em class="it">noticing.</em></h2></div></div>
+        <div class="section-head rv-head">
+          <div><span class="eyebrow">Worn &amp; Loved</span><h2 id="rv-title">What people are <em class="it">noticing.</em></h2></div>
+          <div class="rv-nav">
+            <button class="rv-arrow" type="button" id="rv-prev" aria-label="Previous reviews" aria-controls="reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="rv-arrow" type="button" id="rv-next" aria-label="Next reviews" aria-controls="reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
         <div class="reviews" id="reviews"></div>
       </div>
+      <div class="rv-track" id="rv-track" role="region" aria-label="Customer reviews" tabindex="0" hidden></div>
     </section>
     <!-- 8. FAQ: top questions; full list lives on faq.html -->
     <section class="section home-faq" aria-labelledby="home-faq-title">
@@ -323,6 +330,34 @@
         $("#reviews").innerHTML = C.reviews.slice(0, 6).map((r) => `
           <div class="review reveal"><div class="stars" aria-label="${r.rating} out of 5 stars">${"★".repeat(r.rating)}</div><p>“${esc(r.text)}”</p>
           <div class="who">${esc(r.name)}${r.scent && byId[r.scent] ? " · " + esc(byId[r.scent].name) : ""} · Verified buyer</div></div>`).join("");
+      }
+
+      // Home reviews (title + text) from data.js: scrolling row of cards
+      const HR = C.homeReviews || [];
+      if (!(C.reviews && C.reviews.length) && HR.length) {
+        const track = $("#rv-track");
+        $("#reviews-section").hidden = false;
+        $("#reviews").hidden = true;
+        track.hidden = false;
+        track.innerHTML = HR.map((r, i) => {
+          const p = r.scent && byId[r.scent];
+          return `<article class="rv-card" aria-label="Review ${i + 1} of ${HR.length}">
+            <svg class="rv-mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14.4C0 6.6 4.3 1.8 12.4 0l1.4 3.3C9.4 4.6 7.2 7.3 7 11.2h6V24H0zm18.2 0V14.4C18.2 6.6 22.5 1.8 30.6 0L32 3.3c-4.4 1.3-6.6 4-6.8 7.9h6V24H18.2z"/></svg>
+            <h3>${esc(r.title)}</h3>
+            <p>${esc(r.text)}</p>
+            ${p ? `<a class="rv-scent" href="product.html?id=${encodeURIComponent(p.id)}">${esc(p.name)} <span aria-hidden="true">›</span></a>` : `<span class="rv-scent rv-scent--plain">The Somehow Five</span>`}
+          </article>`;
+        }).join("");
+        const step = () => { const c = track.querySelector(".rv-card"); return c ? c.getBoundingClientRect().width + 20 : 320; };
+        const sync = () => {
+          $("#rv-prev").disabled = track.scrollLeft < 4;
+          $("#rv-next").disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+        };
+        $("#rv-prev").addEventListener("click", () => track.scrollBy({ left: -step() * 2, behavior: "smooth" }));
+        $("#rv-next").addEventListener("click", () => track.scrollBy({ left: step() * 2, behavior: "smooth" }));
+        track.addEventListener("scroll", sync, { passive: true });
+        addEventListener("resize", sync);
+        sync();
       }
 
       observeReveal();

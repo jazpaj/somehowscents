@@ -94,6 +94,28 @@ window.SH_CONFIG = {
   // Example: { name: "Alex R.", rating: 5, scent: "somehow-familiar", text: "..." }
   reviews: [],
 
+  // ---- Home page reviews (shown just before the FAQs) ----
+  // Recent customer reviews: title + text. "scent" (optional, a product id)
+  // adds a link to that fragrance. Add new ones at the top of the list.
+  homeReviews: [
+    { title: "My new signature scent", text: "Somehow Familiar has that warm, sophisticated scent that's perfect for everyday wear without being overpowering.", scent: "somehow-familiar" },
+    { title: "Absolutely obsessed", text: "Somehow After You is elegant, feminine, and effortlessly beautiful. Definitely my favorite from the collection.", scent: "somehow-after-you" },
+    { title: "Great value for the price", text: "I love the idea of choosing five different fragrances instead of committing to just one. Perfect for switching things up." },
+    { title: "Smells expensive", text: "Somehow Midnight has that luxurious, mysterious character you'd expect from a high-end fragrance.", scent: "somehow-midnight" },
+    { title: "Perfect everyday perfume", text: "Somehow Yours is soft, subtle, and elegant. Exactly the kind of fragrance I'd wear every day.", scent: "somehow-yours" },
+    { title: "Beautiful presentation", text: "The bottles look incredibly premium. I especially love the gold details and minimalist packaging." },
+    { title: "Bold and sophisticated", text: "Somehow Forbidden has a rich, masculine character that's perfect for evening occasions.", scent: "somehow-forbidden" },
+    { title: "Perfect for gifting", text: "The five-fragrance bundle is such a thoughtful gift idea, especially for someone who loves discovering new scents." },
+    { title: "Fresh and refined", text: "Somehow Distant is perfect for anyone who appreciates a clean, understated fragrance.", scent: "somehow-distant" },
+    { title: "Romantic and elegant", text: "Somehow In Love has such a lovely, feminine character. Perfect for date nights and special occasions.", scent: "somehow-in-love" },
+    { title: "Something different", text: "Somehow Untamed stands out with its bold personality without feeling too overwhelming.", scent: "somehow-untamed" },
+    { title: "A beautiful fragrance collection", text: "I love how each fragrance has its own personality. There's something for every mood and occasion." },
+    { title: "Soft yet memorable", text: "Somehow Unforgettable is the perfect balance of elegance and warmth. Such a beautiful scent.", scent: "somehow-unforgettable" },
+    { title: "Luxury without the luxury price", text: "Five 30 mL fragrances for $119.99 is an attractive offer for anyone looking to build their fragrance collection." },
+    { title: "Simply beautiful", text: "Somehow Divine has an elegant, timeless character that feels suitable for any occasion.", scent: "somehow-divine" },
+    { title: "Finally, some variety", text: "I love being able to switch between fragrances depending on my mood, outfit, or plans for the day." },
+  ],
+
   // ---- Photography (optional) ----
   // Drop your own images in assets/img/ and put the paths here.
   // While empty, the site uses its built-in illustrated artwork.
