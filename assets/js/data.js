@@ -8,8 +8,8 @@ window.SH_CONFIG = {
   brand: "Somehow Scents",
   domain: "somehowscents.com",
 
-  // ---- Business details used in legal pages (FILL THESE IN) ----
-  legalName: "[Your Company Legal Name, LLC]",
+  // ---- Business details used in legal pages (address and state still to fill in) ----
+  legalName: "Allied Industrial Ventures, LLC",
   address: "[Street Address], [City], [State] [ZIP], United States",
   supportEmail: "care@somehowscents.com",
   privacyEmail: "privacy@somehowscents.com",

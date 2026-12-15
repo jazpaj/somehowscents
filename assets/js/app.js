@@ -365,7 +365,7 @@
       </div>
       <div class="wrap">
         <div class="foot-bottom">
-          <div>© ${y} Somehow Scents. All rights reserved.</div>
+          <div>© ${y} Allied Industrial Ventures, LLC, doing business as Somehow Scents. All rights reserved.</div>
           <nav class="legal-links" aria-label="Legal">
             <a href="terms.html">Terms of Service</a>
             <a href="privacy.html">Privacy Policy</a>
