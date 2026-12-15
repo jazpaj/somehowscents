@@ -1660,3 +1660,68 @@ a.rv-scent:hover { color: #f6efe3; }
 @media (max-width: 640px) and (max-height: 720px) {
   .dark-hero.home-hero .hero-copy h1.hero-title { font-size: clamp(38px, 10.4vw, 44px); }
 }
+
+/* =========================================================
+   Home hero — light version (.hero-light)
+   Cream page on the left with a heavy display headline; the
+   bottle photograph sits on the right and dissolves into the
+   cream. Buttons keep their design (the outline one switches
+   to ink so it can be read on cream).
+   ========================================================= */
+.dark-hero.home-hero.hero-light { background: #f1ebe2; color: #1c1714; }
+.dark-hero.home-hero.hero-light::after { display: none; }
+.hero-light .hero-copy .eyebrow { color: #221c18; font-size: 12.5px; font-weight: 500; letter-spacing: .3em; }
+.dark-hero.home-hero.hero-light .hero-copy h1.hero-title {
+  color: #1c1714; font-weight: 600; font-size: clamp(56px, 7.1vw, 106px);
+  line-height: .9; letter-spacing: -.045em; margin: 30px 0 34px; text-wrap: nowrap; text-shadow: none;
+}
+.hero-light .hero-title em.gold-text {
+  background: none; -webkit-text-fill-color: currentColor; color: #9a7048;
+  font-weight: 500; letter-spacing: -.03em; padding-right: .06em;
+}
+html.hero-cine .hero-light .hero-title em { animation: none; }
+.dark-hero.home-hero.hero-light .hero-copy > p { color: #2b2521; font-size: 19px; line-height: 1.6; max-width: 450px; }
+.hero-light .hero-btn--line { background: transparent; border-color: #1c1714; color: #1c1714; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.hero-light .hero-btn--line:hover { background: #1c1714; border-color: #1c1714; color: #f6f1e8; }
+.hero-caption { display: none; }
+
+@media (min-width: 901px) {
+  .dark-hero.home-hero.hero-light { min-height: clamp(580px, 44vw, 880px); display: flex; align-items: center; }
+  .dark-hero.home-hero.hero-light > .wrap { width: 100%; }
+  .hero-light .hero-copy { max-width: none; }
+  .dark-hero.hero-light .scene:has(.hero-photo--full) { left: max(40%, calc(50% - 110px)); overflow: hidden; }
+  .dark-hero.hero-light .hero-photo--full {
+    inset: 0; width: 100%; height: 100%; max-width: none; aspect-ratio: auto;
+    object-fit: cover; object-position: 100% 50%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 14%, rgba(0,0,0,.7) 30%, #000 44%);
+            mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 14%, rgba(0,0,0,.7) 30%, #000 44%);
+  }
+  .hero-caption {
+    display: block; position: absolute; right: clamp(20px, 1.8vw, 36px); bottom: clamp(18px, 1.8vw, 30px); z-index: 2;
+    font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #fbf6ee;
+    text-shadow: 0 1px 6px rgba(0,0,0,.55);
+  }
+}
+@media (min-width: 901px) and (max-width: 1240px) {
+  .dark-hero.home-hero.hero-light .hero-copy h1.hero-title { font-size: clamp(54px, 7.2vw, 88px); }
+  .dark-hero.hero-light .scene:has(.hero-photo--full) { left: 42%; }
+}
+
+/* Tablets and phones: photo on top dissolving into cream, copy below */
+@media (max-width: 900px) {
+  .dark-hero.home-hero.hero-light .scene { height: clamp(300px, 50svh, 460px); overflow: hidden; }
+  .dark-hero.hero-light .hero-photo--full {
+    object-position: 88% 45%;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  }
+  .dark-hero.home-hero.hero-light .hero-copy { position: relative; margin-top: -40px; padding: 0 0 44px; }
+  .dark-hero.home-hero.hero-light .hero-copy h1.hero-title { font-size: clamp(46px, 11.6vw, 96px); margin: 16px 0 20px; }
+}
+@media (max-width: 640px) {
+  .dark-hero.home-hero.hero-light .scene { height: clamp(250px, 40svh, 360px); }
+  .dark-hero.home-hero.hero-light .hero-copy .eyebrow { color: #221c18; font-size: 11px; letter-spacing: .26em; }
+  .dark-hero.home-hero.hero-light .hero-copy h1.hero-title { font-size: clamp(42px, 12.6vw, 54px); line-height: .92; margin: 12px 0 14px; }
+  .dark-hero.home-hero.hero-light .hero-copy > p { font-size: 15.5px; line-height: 1.55; }
+  .dark-hero.home-hero.hero-light .hero-btn--line { background: transparent; border-color: #1c1714; color: #1c1714; }
+}
