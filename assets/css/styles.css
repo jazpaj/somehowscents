@@ -1649,6 +1649,5 @@ a.rv-scent:hover { color: #f6efe3; }
 /* Checkout: accepted cards row */
 .co-cards { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
 .co-cards-label { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
-.co-cardlogo { display: inline-flex; border-radius: 4px; box-shadow: 0 0 0 1px #e4ded4, 0 2px 6px -3px rgba(0,0,0,.18); }
-.co-cardlogo svg { width: 44px; height: 28px; display: block; }
+.co-cardlogo { display: block; width: 44px; height: 28px; border-radius: 3px; background: #fff; box-shadow: 0 2px 6px -3px rgba(0,0,0,.18); }
 .co2 .co-legal { margin-top: 12px; }
