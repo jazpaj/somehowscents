@@ -11,10 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="somehowscents-assets/logo/favicon-64.png" />
   <link rel="apple-touch-icon" href="somehowscents-assets/logo/apple-touch-icon.png" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=co2" />
   <!-- Paste Meta Pixel / TikTok Pixel / GA4 base code here -->
 </head>
-<body class="checkout-body">
+<body class="checkout-body co2">
   <!-- Distraction-free header: no menus, just the brand and a way back -->
   <header class="co-header">
     <div class="wrap co-header-bar">
@@ -24,69 +24,84 @@
     </div>
   </header>
 
-  <main class="wrap co-main" id="checkout">
-    <!-- Mobile: collapsible order summary -->
-    <details class="co-summary-toggle" id="co-toggle">
-      <summary><span><b class="co-show">Show</b><b class="co-hide">Hide</b> order summary <i aria-hidden="true"></i></span><strong id="co-toggle-total"></strong></summary>
-      <div class="co-summary-inner" id="co-summary-mobile"></div>
-    </details>
+  <main class="co-shell" id="checkout">
+    <div class="co-left">
+      <div class="co-left-inner">
+        <!-- Mobile: collapsible order summary -->
+        <details class="co-summary-toggle" id="co-toggle">
+          <summary><span><b class="co-show">Show</b><b class="co-hide">Hide</b> order summary <i aria-hidden="true"></i></span><strong id="co-toggle-total"></strong></summary>
+          <div class="co-summary-inner" id="co-summary-mobile"></div>
+        </details>
 
-    <form class="co-form" id="co-form" novalidate>
-      <ol class="co-steps" aria-label="Checkout progress">
-        <li class="done"><a href="cart.html">Bag</a></li>
-        <li class="current" aria-current="step">Details</li>
-        <li>Payment</li>
-      </ol>
+        <ol class="co-steps" aria-label="Checkout progress">
+          <li class="done"><a href="cart.html"><span class="co-dot" aria-hidden="true">&#10003;</span>Bag</a></li>
+          <li class="current" aria-current="step"><span class="co-dot" aria-hidden="true">2</span>Details</li>
+          <li><span class="co-dot" aria-hidden="true">3</span>Payment</li>
+        </ol>
 
-      <section class="co-sec">
-        <div class="co-sec-head"><h2>Contact</h2></div>
-        <div class="field">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required />
-          <p class="field-hint">For your order confirmation and tracking.</p>
+        <div class="co-intro">
+          <span class="eyebrow">Secure checkout</span>
+          <h1>Almost <em class="gold-text">yours.</em></h1>
+          <p>A few details and your scents are on their way.</p>
         </div>
-        <label class="check-row"><input type="checkbox" name="marketing" /> <span>Email me about new scents and private offers</span></label>
-      </section>
 
-      <section class="co-sec">
-        <div class="co-sec-head"><h2>Delivery</h2><span class="co-note">Ships within the U.S.</span></div>
-        <div class="field">
-          <label for="country">Country / region</label>
-          <select id="country" name="country" autocomplete="country" disabled><option value="US">United States</option></select>
-        </div>
-        <div class="field-row">
-          <div class="field"><label for="first">First name</label><input id="first" name="firstName" autocomplete="given-name" required /></div>
-          <div class="field"><label for="last">Last name</label><input id="last" name="lastName" autocomplete="family-name" required /></div>
-        </div>
-        <div class="field"><label for="address1">Address</label><input id="address1" name="address1" autocomplete="address-line1" required /></div>
-        <div class="field"><label for="address2">Apartment, suite, etc. <span class="opt">(optional)</span></label><input id="address2" name="address2" autocomplete="address-line2" /></div>
-        <div class="field-row field-row--3">
-          <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required /></div>
-          <div class="field"><label for="state">State</label><select id="state" name="province" autocomplete="address-level1" required><option value="">Select</option></select></div>
-          <div class="field"><label for="zip">ZIP code</label><input id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" pattern="\d{5}(-\d{4})?" maxlength="10" required /></div>
-        </div>
-        <div class="field"><label for="phone">Phone <span class="opt">(optional, for delivery updates)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" /></div>
-      </section>
+        <form class="co-form" id="co-form" novalidate>
+          <section class="co-sec co-card">
+            <div class="co-sec-head"><span class="co-num" aria-hidden="true">01</span><h2>Contact</h2></div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required />
+              <p class="field-hint">For your order confirmation and tracking.</p>
+            </div>
+            <label class="check-row"><input type="checkbox" name="marketing" /> <span>Email me about new scents and private offers</span></label>
+          </section>
 
-      <section class="co-sec">
-        <div class="co-sec-head"><h2>Shipping method</h2></div>
-        <div class="ship-opts" id="ship-opts" role="radiogroup" aria-label="Shipping method"></div>
-        <p class="field-hint">Delivery estimates start once your order ships (1–2 business days). Perfume ships by ground only.</p>
-      </section>
+          <section class="co-sec co-card">
+            <div class="co-sec-head"><span class="co-num" aria-hidden="true">02</span><h2>Delivery</h2><span class="co-note">Ships within the U.S.</span></div>
+            <div class="field">
+              <label for="country">Country / region</label>
+              <select id="country" name="country" autocomplete="country" disabled><option value="US">United States</option></select>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="first">First name</label><input id="first" name="firstName" autocomplete="given-name" required /></div>
+              <div class="field"><label for="last">Last name</label><input id="last" name="lastName" autocomplete="family-name" required /></div>
+            </div>
+            <div class="field"><label for="address1">Address</label><input id="address1" name="address1" autocomplete="address-line1" required /></div>
+            <div class="field"><label for="address2">Apartment, suite, etc. <span class="opt">(optional)</span></label><input id="address2" name="address2" autocomplete="address-line2" /></div>
+            <div class="field-row field-row--3">
+              <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required /></div>
+              <div class="field"><label for="state">State</label><select id="state" name="province" autocomplete="address-level1" required><option value="">Select</option></select></div>
+              <div class="field"><label for="zip">ZIP code</label><input id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" pattern="\d{5}(-\d{4})?" maxlength="10" required /></div>
+            </div>
+            <div class="field"><label for="phone">Phone <span class="opt">(optional, for delivery updates)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" /></div>
+          </section>
 
-      <section class="co-sec co-pay">
-        <div class="co-sec-head"><h2>Payment</h2></div>
-        <div class="co-pay-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="1.5"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg>
-          <p>On the next step you’ll pay on our payment partner’s secure, encrypted page. Your card details are never entered or stored on this site.</p>
-        </div>
-        <div class="notice co-notice" id="co-notice" role="alert"></div>
-        <button class="btn btn--block btn--gold co-submit" type="submit" id="co-submit">Continue to payment</button>
-        <p class="co-legal">By continuing you agree to our <a href="terms.html">Terms of Service</a> and acknowledge our <a href="privacy.html">Privacy Policy</a>.</p>
-      </section>
-    </form>
+          <section class="co-sec co-card">
+            <div class="co-sec-head"><span class="co-num" aria-hidden="true">03</span><h2>Shipping</h2></div>
+            <div class="ship-opts" id="ship-opts" role="radiogroup" aria-label="Shipping method"></div>
+            <p class="field-hint">Delivery estimates start once your order ships (1–2 business days). Perfume ships by ground only.</p>
+          </section>
 
-    <aside class="co-summary" id="co-summary" aria-label="Order summary"></aside>
+          <section class="co-sec co-card co-pay">
+            <div class="co-sec-head"><span class="co-num" aria-hidden="true">04</span><h2>Complete order</h2></div>
+            <div class="co-pay-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="1.5"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg>
+              <p>On the next step you’ll pay on our payment partner’s secure, encrypted page. Your card details are never entered or stored on this site.</p>
+            </div>
+            <div class="notice co-notice" id="co-notice" role="alert"></div>
+            <button class="btn btn--block btn--gold co-submit" type="submit" id="co-submit">Continue to payment</button>
+            <p class="co-legal">By continuing you agree to our <a href="terms.html">Terms of Service</a> and acknowledge our <a href="privacy.html">Privacy Policy</a>.</p>
+          </section>
+        </form>
+      </div>
+    </div>
+
+    <div class="co-right">
+      <div class="co-right-inner">
+        <aside class="co-summary" id="co-summary" aria-label="Order summary"></aside>
+        <p class="co-help">Questions about your order? <a href="mailto:support@somehowscents.com">support@somehowscents.com</a></p>
+      </div>
+    </div>
   </main>
 
   <footer class="co-footer">
