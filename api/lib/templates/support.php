@@ -189,7 +189,7 @@
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="sans" style="font-size:14px; line-height:20px; color:#3d3b38; border-top:1px solid #ece5d9;">
           <tr><td style="padding:9px 0 4px;">Subtotal <span style="color:#8a857c;">&middot; <?= $bottles ?> bottles</span></td><td align="right" style="padding:9px 0 4px;"><?= sh_money($o['subtotal']) ?></td></tr>
           <tr><td style="padding:4px 0;">Shipping <span style="color:#8a857c;">&middot; <?= sh_e($o['method']['name']) ?></span></td><td align="right" style="padding:4px 0;"><?= sh_money($o['shipping']) ?></td></tr>
-          <tr><td style="padding:4px 0 10px;">Sales tax</td><td align="right" style="padding:4px 0 10px;"><?= sh_money($o['tax']) ?></td></tr>
+          <?php if ((float)$o['tax'] > 0): ?><tr><td style="padding:4px 0 10px;">Sales tax</td><td align="right" style="padding:4px 0 10px;"><?= sh_money($o['tax']) ?></td></tr><?php endif; ?>
           <tr>
             <td style="padding:10px 0 0; border-top:1px solid #ece5d9; color:#111111; font-weight:500;">Total paid<?php if (!empty($o['payment'])): ?> <span style="color:#8a857c; font-weight:400;">&middot; <?= sh_e($o['payment']) ?></span><?php endif; ?></td>
             <td align="right" class="serif" style="padding:10px 0 0; border-top:1px solid #ece5d9; font-size:20px; color:#111111;"><?= sh_money($o['total']) ?></td>

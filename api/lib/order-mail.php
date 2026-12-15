@@ -106,7 +106,7 @@ function sh_customer_email(array $o, array $cfg)
     $text = "Thank you, {$o['customer']['first_name']}.\n\nYour Somehow Scents order {$o['number']} is confirmed ({$t['date']}). "
         . "We'll email you a tracking link as soon as it ships.\n\n" . sh_text_lines($o)
         . "\n\nSubtotal: " . sh_money($o['subtotal']) . "\nShipping: " . ($o['shipping'] > 0 ? sh_money($o['shipping']) : 'Free')
-        . "\nSales tax: " . sh_money($o['tax']) . "\nTotal: " . sh_money($o['total']) . " USD\n\nShipping to:\n" . sh_address_text($o['ship'])
+        . ((float)$o['tax'] > 0 ? "\nSales tax: " . sh_money($o['tax']) : "") . "\nTotal: " . sh_money($o['total']) . " USD\n\nShipping to:\n" . sh_address_text($o['ship'])
         . "\n\nDelivery: {$o['method']['name']} - ships in 1-2 business days, then arrives in {$o['method']['eta']}.\n\n"
         . "Need to change something? Reply within 2 hours of ordering, or email {$cfg['support_email']}.\n\n"
         . "Allied Industrial Ventures, LLC, doing business as Somehow Scents\n191 Vassar Rd, Poughkeepsie, NY 12603, United States";
@@ -129,7 +129,7 @@ function sh_support_email(array $o, array $cfg)
         . "PICK LIST\n" . sh_text_lines($o) . "\n\nCUSTOMER\n{$c['first_name']} {$c['last_name']}\n{$c['email']}\n" . ($c['phone'] ?? '')
         . "\n\nSHIP TO ({$o['method']['name']})\n" . sh_address_text($o['ship'])
         . (!empty($o['note']) ? "\n\nCUSTOMER NOTE\n{$o['note']}" : '')
-        . "\n\nSubtotal " . sh_money($o['subtotal']) . " | Shipping " . sh_money($o['shipping']) . " | Tax " . sh_money($o['tax']) . " | Total " . sh_money($o['total']);
+        . "\n\nSubtotal " . sh_money($o['subtotal']) . " | Shipping " . sh_money($o['shipping']) . ((float)$o['tax'] > 0 ? " | Tax " . sh_money($o['tax']) : "") . " | Total " . sh_money($o['total']);
     return [
         'to' => $cfg['support_email'], 'to_name' => 'Somehow Scents Support',
         'subject' => "New order {$o['number']} · " . sh_money($o['total']) . " · {$c['first_name']} {$c['last_name']}",

@@ -44,7 +44,7 @@
   <div id="sh-footer"></div>
 
   <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/app.js?v=a1"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const { P, byId, C, bottle, tileScene, money, esc, meter, cart, toast, openDrawer, renderGrid, track } = SH;
@@ -116,7 +116,7 @@
             ${(() => { const r = SH.ratingFor(p.id); return `<details class="acc" id="pdp-reviews"><summary>Reviews${r.list.length || r.count ? ` (${r.list.length || r.count})` : ""}</summary><div class="acc-body">${
               r.list.length ? r.list.map((v) => `<div class="pdp-review">${SH.stars(Number(v.rating), { size: "sm", bare: true })}<p>${esc(v.text || "")}</p><small>${esc(v.name || "Verified buyer")}</small></div>`).join("")
               : r.avg > 0 ? `Rated ${r.avg.toFixed(1)} out of 5${r.count ? ` from ${r.count} customer reviews` : " by our customers"}${C.ratingsSource ? ` on ${esc(C.ratingsSource)}` : ""}. Tried it? We’d love to hear — email <a href="mailto:${esc(C.supportEmail)}" style="border-bottom:1px solid">${esc(C.supportEmail)}</a>.` : `No reviews for ${esc(p.name)} yet. Tried it? We’d love to hear — email <a href="mailto:${esc(C.supportEmail)}" style="border-bottom:1px solid">${esc(C.supportEmail)}</a>.`}</div></details>`; })()}
-            <details class="acc"><summary>Shipping & Returns</summary><div class="acc-body">Free U.S. shipping on orders over $${C.freeShippingThreshold}. Ships in 1–2 business days. Not in love? Our 30-day scent guarantee has you covered — see <a href="returns.html" style="border-bottom:1px solid">Returns</a>.</div></details>
+            <details class="acc"><summary>Shipping & Returns</summary><div class="acc-body">Free U.S. shipping on orders of $${C.freeShippingThreshold}+. Ships in 1–2 business days. Not in love? Our 30-day scent guarantee has you covered — see <a href="returns.html" style="border-bottom:1px solid">Returns</a>.</div></details>
           </div>
         </div>`;
 

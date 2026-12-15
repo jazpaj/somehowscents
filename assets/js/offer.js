@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   $("#trust-row").innerHTML = [
     [ICON.truck, "Fast &amp; Reliable Shipping", "Ships within 1–2 business days."],
-    [ICON.refresh, "Easy Returns", "Hassle-free returns within 30 days."],
+    [ICON.refresh, "30-Day Returns", "Returns within 30 days of delivery."],
     [ICON.lock, "Secure Checkout", "Your payment is protected and encrypted."],
     [HEADSET, "Customer Support", "We’re here to help, every day."],
   ].map(([ic, b, s]) => `<div>${ic}<span><b>${b}</b><small>${s}</small></span></div>`).join("");

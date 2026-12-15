@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="co-totals">
         <div><span>Subtotal</span><span>${money(t.sub)}</span></div>
         <div><span>Shipping</span><span>${t.ship ? money(t.ship) : "Free"}</span></div>
-        <div><span>Taxes</span><span class="muted">Calculated at payment</span></div>
+        <div><span>Taxes</span><span class="muted">Calculated before payment</span></div>
         <div class="co-grand"><span>Total</span><span><small>${C.currency}</small>${money(t.total)}</span></div>
       </div>
       <ul class="co-assure">

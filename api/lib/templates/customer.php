@@ -184,7 +184,7 @@
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="sans" style="font-size:14px; line-height:20px; color:#3d3b38;">
           <tr><td style="padding:5px 0;">Subtotal</td><td align="right" style="padding:5px 0;"><?= sh_money($o['subtotal']) ?></td></tr>
           <tr><td style="padding:5px 0;">Shipping <span style="color:#8a857c;">&middot; <?= sh_e($o['method']['name']) ?></span></td><?php if ($o['shipping'] > 0): ?><td align="right" style="padding:5px 0;"><?= sh_money($o['shipping']) ?></td><?php else: ?><td align="right" style="padding:5px 0; color:#8a6a35;">Free</td><?php endif; ?></tr>
-          <tr><td style="padding:5px 0;">Sales tax</td><td align="right" style="padding:5px 0;"><?= sh_money($o['tax']) ?></td></tr>
+          <?php if ((float)$o['tax'] > 0): ?><tr><td style="padding:5px 0;">Sales tax</td><td align="right" style="padding:5px 0;"><?= sh_money($o['tax']) ?></td></tr><?php endif; ?>
           <tr><td colspan="2" style="padding:12px 0 0;"><div style="height:1px; background:#e4ded4; font-size:0; line-height:0;">&nbsp;</div></td></tr>
           <tr>
             <td style="padding:14px 0 0; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#111111; font-weight:500;">Total</td>

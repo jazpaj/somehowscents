@@ -282,7 +282,7 @@
         <span class="sep"></span>
         <a href="offer.html">${ICON.star} Choose Any 5 × 30ml for ${money(C.offer.price)}</a>
         <span class="sep"></span>
-        <span>${ICON.shield} 30-Day Hassle-Free Returns</span>
+        <span>${ICON.shield} 30-Day Scent Guarantee</span>
       </div>
     </div>
     <header class="site-header site-header--dark">
