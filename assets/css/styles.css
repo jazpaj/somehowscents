@@ -1366,4 +1366,3 @@ h2.lined::after { background: linear-gradient(270deg, transparent, var(--gold-2)
    Header: black on every page
    ========================================================= */
 .site-header--dark { background: #0b0a09; border-bottom-color: #26221e; }
-.site-header--dark .nav-pill[aria-current] { background: transparent; color: var(--gold-2); box-shadow: inset 0 0 0 1px var(--gold-2); }

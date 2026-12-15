@@ -268,10 +268,12 @@
 
   function header(variant) {
     const here = location.pathname.split("/").pop() || "index.html";
-    // Only "Build Your Set" shows an active state, and only on its own page.
-    const cur = (f) => (f === "offer.html" && here === f ? ' aria-current="page"' : "");
+    // A product page belongs to its collection, so Women/Men stay highlighted there.
+    const pid = here === "product.html" ? new URLSearchParams(location.search).get("id") : null;
+    const section = pid ? `${(byId[pid] || P[0]).gender}.html` : here;
+    const cur = (f) => (here === f ? ' aria-current="page"' : section === f ? ' aria-current="true"' : "");
     const dd = (g) => `<div class="dd">${P.filter((p) => p.gender === g)
-      .map((p) => `<a href="product.html?id=${p.id}">${bottle(p, { label: false })}<span>${esc(p.name)}<small>${esc(p.family)}</small></span></a>`).join("")}
+      .map((p) => `<a href="product.html?id=${p.id}"${p.id === pid ? ' aria-current="page"' : ""}>${bottle(p, { label: false })}<span>${esc(p.name)}<small>${esc(p.family)}</small></span></a>`).join("")}
       <a class="dd-all" href="${g}.html">Shop all ${g === "women" ? "women’s" : "men’s"} ${ICON.arrow}</a></div>`;
     return `
     <div class="announce">
@@ -290,7 +292,7 @@
         <nav class="nav" aria-label="Main">
           <div class="nav-item"><a href="women.html"${cur("women.html")}>Women ${ICON.chevron}</a>${dd("women")}</div>
           <div class="nav-item"><a href="men.html"${cur("men.html")}>Men ${ICON.chevron}</a>${dd("men")}</div>
-          <a href="offer.html" class="nav-pill"${cur("offer.html")}>Build Your Set</a>
+          <a href="offer.html"${cur("offer.html")}>Build Your Set</a>
           <a href="about.html"${cur("about.html")}>About</a>
           <a href="contact.html"${cur("contact.html")}>Contact</a>
         </nav>
