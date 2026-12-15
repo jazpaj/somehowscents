@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="somehowscents-assets/logo/favicon-64.png" />
   <link rel="apple-touch-icon" href="somehowscents-assets/logo/apple-touch-icon.png" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=cine" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=cine2" />
   <script>
     /* Cinematic hero intro: once per visit, never for reduced-motion users. Set before first paint. */
     try {
@@ -220,7 +220,7 @@
 
       // Hero + offer visuals
       $("#hero-scene").innerHTML = heroScene(["somehow-untamed", "somehow-after-you"]);
-      $("#hero-scene").insertAdjacentHTML("beforeend", '<span class="hero-sweep" aria-hidden="true"></span><canvas class="hero-specks" aria-hidden="true"></canvas>');
+      $("#hero-scene").insertAdjacentHTML("beforeend", '<canvas class="hero-specks" aria-hidden="true"></canvas>');
       SH.heroSpecks = startSpecks;
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) startSpecks();
 
