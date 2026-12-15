@@ -1366,3 +1366,9 @@ h2.lined::after { background: linear-gradient(270deg, transparent, var(--gold-2)
    Header: black on every page
    ========================================================= */
 .site-header--dark { background: #0b0a09; border-bottom-color: #26221e; }
+
+/* Announcement bar: warm champagne so it doesn't merge with the black header */
+.announce { background: linear-gradient(90deg, #d9c49a 0%, #ecdfc4 50%, #d9c49a 100%); color: #2b2117; border-bottom: 1px solid rgba(120,92,48,.25); }
+.announce a { color: inherit; }
+.announce .ic { color: #7a5c2e; }
+.announce .sep { background: rgba(60,44,22,.28); }
