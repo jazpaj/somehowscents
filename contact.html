@@ -32,14 +32,14 @@
   <form class="form track-form" id="track-form" novalidate>
     <div class="track-row">
       <label>Tracking number<input name="tn" id="track-tn" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 9400 1000 0000 0000 0000 00" aria-describedby="track-note"/></label>
-      <label>Carrier<select name="carrier" id="track-carrier"><option value="auto">Detect automatically</option><option value="usps">USPS</option><option value="ups">UPS</option><option value="fedex">FedEx</option><option value="dhl">DHL Express</option></select></label>
+      <label>Carrier<select name="carrier" id="track-carrier"><option value="auto">Detect automatically</option><option value="usps">USPS</option><option value="ups">UPS</option><option value="fedex">FedEx</option><option value="dhl">DHL Express</option><option value="dhlecom">DHL eCommerce</option></select></label>
       <button class="btn btn--gold" type="submit">Track</button>
     </div>
     <p class="notice" id="track-note" role="status"></p>
   </form>
   <p class="small track-help">No tracking number yet? We dispatch orders in 1–2 business days, and the carrier’s tracking may need a day before it shows movement. <a href="#contact-form">Ask us about your order</a>.</p>
 </section>
-<script src="assets/js/track.js?v=2" defer></script>
+<script src="assets/js/track.js?v=3" defer></script>
 <div class="callout">
   <strong>Email:</strong> <a data-cfg-mail="supportEmail" href="mailto:support@somehowscents.com">support@somehowscents.com</a><br/>
   <strong>Mailing address:</strong> <span data-cfg="legalName">Allied Industrial Ventures, LLC</span>, <span data-cfg="address">191 Vassar Rd, Poughkeepsie, NY 12603, United States</span><br/>
