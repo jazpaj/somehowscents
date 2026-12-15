@@ -5,9 +5,12 @@
    Open in a browser, using the test_key from mail-config.php:
      /api/mail-test.php?key=YOUR_TEST_KEY&preview=customer   show the customer email
      /api/mail-test.php?key=YOUR_TEST_KEY&preview=support    show the support email
-     /api/mail-test.php?key=YOUR_TEST_KEY&send=1             email BOTH to support@ only
+     /api/mail-test.php?key=YOUR_TEST_KEY&send=1             email BOTH to support@
+     /api/mail-test.php?key=YOUR_TEST_KEY&send=1&to=you@gmail.com
+                                                             customer email to that address,
+                                                             support email to support@
 
-   Test sends always go to the support inbox, never to a customer.
+   Without &to= every test goes to the support inbox.
    ========================================================= */
 define('SH_MAIL', 1);
 require __DIR__ . '/lib/order-mail.php';
@@ -33,12 +36,15 @@ if ($preview === 'customer' || $preview === 'support') {
 
 header('Content-Type: text/plain; charset=utf-8');
 if (!empty($_GET['send']) || !empty($_POST['send'])) {
-    $o['customer']['email'] = $cfg['support_email'];        // test copy of the customer email goes to support@
+    $to = trim((string)($_GET['to'] ?? $_POST['to'] ?? ''));
+    if ($to !== '' && !filter_var($to, FILTER_VALIDATE_EMAIL)) exit("That &to= address isn't a valid email.\n");
+    $customerTo = $to !== '' ? $to : $cfg['support_email'];
+    $o['customer']['email'] = $customerTo;
     $out = [];
     foreach (['customer' => sh_customer_email($o, $cfg), 'support' => sh_support_email($o, $cfg)] as $k => $m) {
-        $m['to'] = $cfg['support_email'];
+        $m['to'] = $k === 'customer' ? $customerTo : $cfg['support_email'];
         $m['subject'] = '[TEST] ' . $m['subject'];
-        try { (new ShSmtp($cfg))->send($m); $out[] = "$k email: sent to {$cfg['support_email']}"; }
+        try { (new ShSmtp($cfg))->send($m); $out[] = "$k email: sent to {$m['to']}"; }
         catch (Throwable $e) { $out[] = "$k email: FAILED - " . $e->getMessage(); sh_log($cfg, "Test $k failed: " . $e->getMessage()); }
     }
     exit(implode("\n", $out) . "\n");
