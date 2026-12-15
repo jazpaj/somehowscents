@@ -8,8 +8,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = {
   "{LEGAL}": '<span data-cfg="legalName">[Your Company Legal Name, LLC]</span>',
   "{ADDR}": '<span data-cfg="address">[Business Address]</span>',
-  "{EMAIL}": '<a data-cfg-mail="supportEmail" href="mailto:care@somehowscents.com">care@somehowscents.com</a>',
-  "{PEMAIL}": '<a data-cfg-mail="privacyEmail" href="mailto:privacy@somehowscents.com">privacy@somehowscents.com</a>',
+  "{EMAIL}": '<a data-cfg-mail="supportEmail" href="mailto:support@somehowscents.com">support@somehowscents.com</a>',
+  "{PEMAIL}": '<a data-cfg-mail="privacyEmail" href="mailto:support@somehowscents.com">support@somehowscents.com</a>',
   "{STATE}": '<span data-cfg="governingState">[State]</span>',
   "{UPDATED}": '<span data-cfg="policyUpdated">December 9, 2026</span>',
 }
@@ -117,7 +117,7 @@ page("contact", "Contact Us", "Get in touch with the Somehow Scents care team.",
   document.getElementById("contact-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var f = new FormData(this);
-    var to = (window.SH_CONFIG && SH_CONFIG.supportEmail) || "care@somehowscents.com";
+    var to = (window.SH_CONFIG && SH_CONFIG.supportEmail) || "support@somehowscents.com";
     var subject = "[" + f.get("topic") + "] " + (f.get("order") ? "Order " + f.get("order") + " — " : "") + f.get("name");
     var body = f.get("message") + "\\n\\n— " + f.get("name") + " (" + f.get("email") + ")";
     location.href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
@@ -207,7 +207,7 @@ FAQ = [
 ]
 
 def _slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60]
-_plain = lambda h: re.sub(r"<[^>]+>", "", h.replace("{EMAIL}", "care@somehowscents.com"))
+_plain = lambda h: re.sub(r"<[^>]+>", "", h.replace("{EMAIL}", "support@somehowscents.com"))
 _ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": _plain(a)}}
     for _, _, qs in FAQ for q, a in qs]}

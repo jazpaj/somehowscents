@@ -11,8 +11,8 @@ window.SH_CONFIG = {
   // ---- Business details used in legal pages ----
   legalName: "Allied Industrial Ventures, LLC",
   address: "191 Vassar Rd, Poughkeepsie, NY 12603, United States",
-  supportEmail: "care@somehowscents.com",
-  privacyEmail: "privacy@somehowscents.com",
+  supportEmail: "support@somehowscents.com",
+  privacyEmail: "support@somehowscents.com",
   governingState: "New York",
   policyUpdated: "December 9, 2026",
 
