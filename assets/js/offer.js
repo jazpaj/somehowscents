@@ -66,10 +66,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const vis = $("#bb-visual");
     vis.classList.toggle("empty", n === 0);
-    vis.innerHTML = n === 0
-      ? P.slice(0, MAX).map((p) => bottle(p, { label: false })).join("")
-      : [...picks.map((id) => bottle(byId[id], { label: false })),
-         ...P.filter((p) => !picks.includes(p.id)).slice(0, left).map((p) => bottle(p, { label: false, cls: "ghost" }))].join("");
+    // One slot per bottle in the set: filled with the bottle once picked, empty (dashed) until then
+    vis.innerHTML = [...picks.map((id) => bottle(byId[id], { label: false })),
+      ...Array.from({ length: left }, () => `<span class="bb-slot"></span>`)].join("");
 
     $("#bb-dots").innerHTML = Array.from({ length: MAX }, (_, i) => `<span class="dot${i < n ? " on" : ""}">${CHECK}</span>`).join("");
     $("#bb-count").textContent = `${n} of ${MAX} selected`;
