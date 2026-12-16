@@ -70,9 +70,9 @@ window.SH_CONFIG = {
   // then stays away for snoozeDays. Never shown on cart, checkout or the offer page.
   popup: { enabled: true, delayMs: 9000, snoozeDays: 7 },
 
-  // ---- Overall star ratings (from customer reviews on our Shopify store) ----
+  // ---- Overall star ratings (from customer reviews) ----
   // Shown on product cards and pages. Shown as "4.7 (128)".
-  ratingsSource: "our Shopify store",
+  ratingsSource: "",
   // Written reviews below take priority once a scent has any.
   ratings: {
     "somehow-familiar":      { avg: 4.7, count: 128 },
