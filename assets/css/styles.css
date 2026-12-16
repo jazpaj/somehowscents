@@ -982,6 +982,7 @@ body { overflow-x: clip; }
    ========================================================= */
 html.popup-lock { overflow: hidden; }
 .popup { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; }
+.popup[hidden] { display: none; } /* while waiting to open (and after closing) it must not cover the page and catch clicks */
 .popup-scrim { position: absolute; inset: 0; background: rgba(12, 11, 10, .62); backdrop-filter: blur(3px); opacity: 0; transition: opacity .35s ease; }
 .popup-card {
   position: relative; display: grid; grid-template-columns: 1.05fr 1fr; width: min(860px, 100%); max-height: calc(100dvh - 40px); overflow: auto;
