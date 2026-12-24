@@ -12,6 +12,7 @@ window.SH_CONFIG = {
   legalName: "Allied Industrial Ventures, LLC",
   address: "191 Vassar Rd, Poughkeepsie, NY 12603, United States",
   supportEmail: "support@somehowscents.com",
+  supportPhone: "877-774-1382", // footer; also written in contact, checkout, terms and privacy pages
   privacyEmail: "support@somehowscents.com",
   governingState: "New York",
   policyUpdated: "December 9, 2026",
