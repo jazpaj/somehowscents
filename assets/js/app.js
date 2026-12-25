@@ -374,7 +374,7 @@
           </nav>
         </div>
         <nav class="foot-fine" aria-label="Help">
-          ${C.supportPhone ? `<a href="tel:+1${C.supportPhone.replace(/\D/g, "")}" aria-label="Call us at ${C.supportPhone}">${C.supportPhone}</a>` : ""}<a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="accessibility.html">Accessibility</a><a href="privacy.html#your-choices">Do Not Sell or Share My Personal Information</a>
+          ${C.supportPhone ? `<a href="tel:+1${C.supportPhone.replace(/\D/g, "")}">Customer Service: ${C.supportPhone}</a>` : ""}<a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="accessibility.html">Accessibility</a><a href="privacy.html#your-choices">Do Not Sell or Share My Personal Information</a>
         </nav>
       </div>
     </footer>
